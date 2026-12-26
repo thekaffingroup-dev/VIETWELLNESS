@@ -1,0 +1,46 @@
+# Việt Well
+
+A digital wellness and fitness magazine for Việt Nam and Asia, in English and Vietnamese.
+Published by The Clubhaus.
+
+## Where to change things
+
+| To change | Open |
+| --- | --- |
+| Events in the calendar | `data/events.ts` |
+| Stories (the first one leads the front page) | `data/stories.ts` |
+| City guides | `data/cities.ts` |
+| Menus, buttons and short texts | `data/copy.ts` |
+| Photos | `public/images/` |
+| Colours and fonts | `tailwind.config.js` |
+
+Every text has an English version (`en`) and a Vietnamese version (`vi`). Always change both.
+
+## Before going live
+
+- Check every event date with its organiser, then set `confirmed: true` in `data/events.ts`.
+- Ask the people in the photos, and the photographer, for permission to use them here.
+- Connect the forms: see `docs/forms/README.md`.
+- Set `SITE_URL` to the public address. Until then the site asks Google not to list it.
+
+## House rules
+
+- The Clubhaus is listed like every other organiser. The footer and About page say who publishes the site.
+- Use only photos we own or have written permission to use.
+- Health figures: Việt Nam's Ministry of Health first, then guidance for Asian adults, then international figures with a clear label.
+- No prices and no audience numbers.
+- This repository is public. Never add passwords, keys or people's contact details.
+
+## Google AI Studio
+
+The project runs on port 3000 with `npm run dev`. To publish it: `npm run build`, then `npm start`.
+The code on the `main` branch is the current version.
+
+## Run it on a computer
+
+```
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000. `npm run lint` checks the code for mistakes.
