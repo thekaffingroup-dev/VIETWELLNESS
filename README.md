@@ -8,7 +8,8 @@ Published by The Clubhaus.
 | To change | Open |
 | --- | --- |
 | Events in the calendar | `data/events.ts` |
-| Stories (the first one leads the front page) | `data/stories.ts` |
+| Sport tabs on the front page | `data/sports.ts` |
+| Stories | `data/stories.ts` |
 | Beginner guides on the Learn page | `data/guides.ts` |
 | City guides | `data/cities.ts` |
 | Menus, buttons and short texts | `data/copy.ts` |

@@ -15,7 +15,7 @@ export interface Story {
   body: { heading?: Text; text: Text }[];
 }
 
-/** The first story is the lead story on the front page. */
+/** Stories linked from a sport tab (data/sports.ts) show there; the first two others show under "Fresh this week". */
 export const STORIES: Story[] = [
   {
     id: 'water',
