@@ -16,9 +16,9 @@ export function useLang() {
 }
 
 /** A link inside the site. Opens without reloading the page. */
-export function Go({ to, children, ...rest }: { to: Route } & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href'>) {
+export function Go({ to, hash, children, ...rest }: { to: Route; hash?: string } & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href'>) {
   const { navigate } = useContext(Site);
-  const href = pathFor(to);
+  const href = pathFor(to) + (hash ? `#${hash}` : '');
   return (
     <a
       {...rest}
@@ -59,9 +59,10 @@ export function Nav() {
   const other = lang === 'en' ? 'vi' : 'en';
   const items = [
     ['home', COPY.home],
-    ['events', COPY.events],
+    ['learn', COPY.learn],
     ['stories', COPY.stories],
     ['cities', COPY.cities],
+    ['events', COPY.events],
   ] as const;
   const active = route.kind === 'story' ? 'stories' : route.kind === 'city' ? 'cities' : route.kind;
   return (
@@ -134,7 +135,8 @@ export function Footer() {
       <div className="flex flex-wrap justify-between gap-x-16 gap-y-8">
         <div className="max-w-[540px] flex-[1_1_340px]">
           <p lang="vi" className="font-serif text-[54px] font-medium leading-none tracking-[-0.035em]">Việt Well</p>
-          <p className="mt-5 text-[15px]">{t(COPY.healthNote)}</p>
+          <p className="mt-5 text-[15px]">{t(COPY.infoOnly)}</p>
+          <p className="mt-3 text-[15px]">{t(COPY.healthNote)}</p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap content-start gap-x-7 text-base">
           <Go to={{ kind: 'about', lang }} className={link}>{t(COPY.about)}</Go>

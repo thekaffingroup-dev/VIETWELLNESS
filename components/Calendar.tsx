@@ -47,7 +47,7 @@ export default function Calendar({ heading = true }: { heading?: boolean }) {
   const [view, setView] = useState<View>('calendar');
   const [month, setMonth] = useState(months[0]);
   const [kind, setKind] = useState<Kind | 'all'>('all');
-  const [where, setWhere] = useState<Where>('all');
+  const [where, setWhere] = useState<Where>('vietnam');
   const [selectedId, setSelectedId] = useState('');
   const [saved, setSaved] = useState<string[]>([]);
 
@@ -81,12 +81,14 @@ export default function Calendar({ heading = true }: { heading?: boolean }) {
   for (let day = first - ((fromDay(first).getUTCDay() + 6) % 7); day < end; day += 7) weeks.push(day);
 
   const open = (e: WellEvent) => {
-    if (!here.includes(e)) setMonth(monthOf(toDay(e.start)));
+    // A saved event may be hidden by the filters, so clear them first
+    if (!events.includes(e)) { setKind('all'); setWhere('all'); }
+    if (!here.includes(e)) setMonth(Math.max(monthOf(toDay(e.start)), months[0]));
     setSelectedId(e.id);
     setView('calendar');
   };
   const count = (n: number) => (lang === 'vi' ? `${n} sự kiện` : `${n} ${n === 1 ? 'event' : 'events'}`);
-  const listed = view === 'saved' ? events.filter((e) => saved.includes(e.id)) : events;
+  const listed = view === 'saved' ? EVENTS.filter((e) => saved.includes(e.id)) : events;
   const focusYear = yearOf(month);
 
   return (
@@ -124,9 +126,9 @@ export default function Calendar({ heading = true }: { heading?: boolean }) {
           onChange={(e) => setWhere(e.target.value as Where)}
           className="h-[46px] rounded-full border border-deep/60 bg-white px-4 text-[15px]"
         >
-          <option value="all">{t(COPY.anywhere)}</option>
           <option value="vietnam">{t(COPY.onlyVietnam)}</option>
           <option value="outside">{t(COPY.outsideVietnam)}</option>
+          <option value="all">{t(COPY.anywhere)}</option>
         </select>
       </div>
 
@@ -276,7 +278,7 @@ export default function Calendar({ heading = true }: { heading?: boolean }) {
       )}
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
-        <p className="text-sm">{t(COPY.datesChange)}</p>
+        <p className="max-w-[46em] text-sm">{t(COPY.infoOnly)} {t(COPY.datesChange)}</p>
         <Go to={{ kind: 'add', lang }} className="btn-line text-[15px]">{t(COPY.addEvent)}</Go>
       </div>
     </section>

@@ -2,17 +2,18 @@ import React from 'react';
 import Calendar, { placeOf } from '../components/Calendar';
 import Newsletter from '../components/Newsletter';
 import { Go, Hero, Title, useLang } from '../components/Site';
-import { CityTile, StoryRow } from '../components/Tiles';
+import { CityTile, GuideTile, StoryRow } from '../components/Tiles';
 import { CITIES } from '../data/cities';
 import { COPY } from '../data/copy';
 import { EVENTS } from '../data/events';
+import { GUIDES } from '../data/guides';
 import { STORIES } from '../data/stories';
 import { dateRange, toDay, today } from '../utils/dates';
 
 export default function Home() {
   const { lang, t } = useLang();
   const [lead, second, ...rest] = STORIES;
-  const next = EVENTS.find((e) => toDay(e.end) >= today()) || EVENTS[EVENTS.length - 1];
+  const next = EVENTS.find((e) => e.inVietnam && toDay(e.end) >= today());
   const tones = ['bg-foam', 'bg-sun'];
 
   return (
@@ -37,9 +38,9 @@ export default function Home() {
           <Go to={{ kind: 'events', lang }} className="group flex min-h-[clamp(270px,30vw,400px)] min-w-0 flex-[1_1_300px] flex-col justify-between gap-8 bg-seafoam px-[clamp(20px,3vw,40px)] py-9">
             <span className="font-medium">{t(COPY.nextUp)}</span>
             <span>
-              <span className="block whitespace-nowrap font-serif text-[clamp(60px,6.4vw,92px)] font-medium leading-[0.95] tracking-[-0.04em]">{dateRange(next, lang)}</span>
-              <span className="mt-4 block font-serif text-[28px] font-medium leading-[1.15] underline-offset-4 group-hover:underline">{next.name}</span>
-              <span className="mt-1.5 block">{placeOf(next, lang)}</span>
+              <span className="block whitespace-nowrap font-serif text-[clamp(60px,6.4vw,92px)] font-medium leading-[0.95] tracking-[-0.04em]">{next ? dateRange(next, lang) : t(COPY.calendar)}</span>
+              <span className="mt-4 block font-serif text-[28px] font-medium leading-[1.15] underline-offset-4 group-hover:underline">{next ? next.name : t(COPY.events)}</span>
+              {next && <span className="mt-1.5 block">{placeOf(next, lang)}</span>}
             </span>
           </Go>
           <img src={second.image} alt={t(second.imageAlt)} style={{ objectPosition: second.focus }} loading="lazy" className="block h-[clamp(360px,32.5vw,440px)] w-full min-w-0 flex-[1_1_300px] object-cover" />
@@ -51,7 +52,15 @@ export default function Home() {
           </Go>
         </section>
 
-        <Calendar />
+        <section>
+          <div className="pad flex flex-wrap items-end justify-between gap-x-12 gap-y-4 bg-mist py-[clamp(52px,6vw,84px)]">
+            <h2 className="text-[clamp(44px,6vw,84px)] leading-none tracking-[-0.03em]"><Title {...COPY.startHere} /></h2>
+            <p className="max-w-[26em]">{t(COPY.startHereText)}</p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3">
+            {GUIDES.map((guide) => <GuideTile key={guide.id} guide={guide} />)}
+          </div>
+        </section>
 
         <section>
           <div className="pad flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 bg-deep py-7 text-sand">
@@ -70,6 +79,8 @@ export default function Home() {
             {CITIES.map((city) => <CityTile key={city.id} city={city} />)}
           </div>
         </section>
+
+        <Calendar />
 
         <Newsletter />
       </main>

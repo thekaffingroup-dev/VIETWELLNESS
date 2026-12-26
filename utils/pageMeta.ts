@@ -10,7 +10,8 @@ export function pageMeta(route: Route): { title: string; description: string; im
   const page = (title: string, description: string, image = '/images/share.jpg') => ({ title: `${title} | Việt Well`, description, image });
   switch (route.kind) {
     case 'home': return { title: `Việt Well | ${t(COPY.tagline)}`, description: t(COPY.siteDescription), image: '/images/share.jpg' };
-    case 'events': return page(join(COPY.whatsOn), t({ en: 'Running, HYROX, pickleball, yoga and triathlon events in Việt Nam and across Asia, month by month.', vi: 'Lịch chạy bộ, HYROX, pickleball, yoga và ba môn phối hợp tại Việt Nam và khắp châu Á, theo từng tháng.' }));
+    case 'learn': return page(join(COPY.startHere), t(COPY.startHereText));
+    case 'events': return page(join(COPY.whatsOn), t({ en: 'Running, HYROX, pickleball and triathlon events in Việt Nam, month by month, with a few from around Asia.', vi: 'Lịch chạy bộ, HYROX, pickleball và ba môn phối hợp tại Việt Nam theo từng tháng, cùng vài sự kiện ở châu Á.' }));
     case 'stories': return page(t(COPY.stories), t(COPY.siteDescription));
     case 'cities': return page(t(COPY.cities), t(COPY.inTownText));
     case 'add': return page(t(COPY.addEvent), t(COPY.addText));

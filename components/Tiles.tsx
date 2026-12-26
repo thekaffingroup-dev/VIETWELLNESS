@@ -1,5 +1,6 @@
 import React from 'react';
 import type { City } from '../data/cities';
+import type { Guide } from '../data/guides';
 import type { Story } from '../data/stories';
 import { Go, useLang } from './Site';
 
@@ -34,6 +35,16 @@ export function CityTile({ city }: { city: City }) {
     <Go to={{ kind: 'city', lang, id: city.id }} className={`group flex min-h-[clamp(150px,18.4vw,250px)] flex-col justify-between gap-7 px-[clamp(20px,2.4vw,32px)] py-7 ${city.tone}`}>
       <span className="font-serif text-[42px] font-medium leading-[1.06] tracking-[-0.02em] decoration-2 underline-offset-8 group-hover:underline">{t(city.name)}</span>
       <span>{t(city.line)}</span>
+    </Go>
+  );
+}
+
+export function GuideTile({ guide }: { guide: Guide }) {
+  const { lang, t } = useLang();
+  return (
+    <Go to={{ kind: 'learn', lang }} hash={guide.id} className={`group flex min-h-[clamp(150px,17vw,230px)] flex-col justify-between gap-7 px-[clamp(20px,2.8vw,40px)] py-7 ${guide.tone}`}>
+      <span className="font-serif text-[clamp(32px,2.9vw,42px)] font-medium leading-[1.06] tracking-[-0.02em] decoration-2 underline-offset-8 group-hover:underline">{t(guide.name)}</span>
+      <span>{t(guide.line)}</span>
     </Go>
   );
 }

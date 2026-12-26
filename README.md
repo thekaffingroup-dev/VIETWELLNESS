@@ -1,6 +1,6 @@
 # Việt Well
 
-A digital wellness and fitness magazine for Việt Nam and Asia, in English and Vietnamese.
+A website where people learn about fitness and wellness in Việt Nam, in English and Vietnamese.
 Published by The Clubhaus.
 
 ## Where to change things
@@ -9,6 +9,7 @@ Published by The Clubhaus.
 | --- | --- |
 | Events in the calendar | `data/events.ts` |
 | Stories (the first one leads the front page) | `data/stories.ts` |
+| Beginner guides on the Learn page | `data/guides.ts` |
 | City guides | `data/cities.ts` |
 | Menus, buttons and short texts | `data/copy.ts` |
 | Photos | `public/images/` |
@@ -25,6 +26,8 @@ Every text has an English version (`en`) and a Vietnamese version (`vi`). Always
 
 ## House rules
 
+- Step 1 is information only: no tickets, bookings or payments. Events link to the organiser's own page.
+- Việt Nam comes first. The calendar opens on Việt Nam; other places in Asia are one tap away.
 - The Clubhaus is listed like every other organiser. The footer and About page say who publishes the site.
 - Use only photos we own or have written permission to use.
 - Health figures: Việt Nam's Ministry of Health first, then guidance for Asian adults, then international figures with a clear label.

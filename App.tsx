@@ -1,14 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { Footer, Site } from './components/Site';
 import { COPY } from './data/copy';
 import Home from './pages/Home';
-import { AboutPage, AddEventPage, CitiesPage, CityPage, EventsPage, NotFoundPage, StoriesPage, StoryPage } from './pages/Pages';
+import { AboutPage, AddEventPage, CitiesPage, CityPage, EventsPage, LearnPage, NotFoundPage, StoriesPage, StoryPage } from './pages/Pages';
 import { pageMeta } from './utils/pageMeta';
 import { resolveRoute, Route } from './utils/routes';
 
 function Page({ route }: { route: Route }) {
   switch (route.kind) {
     case 'home': return <Home />;
+    case 'learn': return <LearnPage />;
     case 'events': return <EventsPage />;
     case 'stories': return <StoriesPage />;
     case 'story': return <StoryPage id={route.id} />;
@@ -36,9 +38,12 @@ export default function App({ initialPath }: { initialPath: string }) {
   }, [route]);
 
   const navigate = (next: string) => {
-    if (next !== window.location.pathname) window.history.pushState(null, '', next);
-    setPath(next);
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    const [nextPath, hash] = next.split('#');
+    if (next !== window.location.pathname + window.location.hash) window.history.pushState(null, '', next);
+    flushSync(() => setPath(nextPath));
+    const target = hash && document.getElementById(hash);
+    if (target) target.scrollIntoView({ behavior: 'instant' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   return (

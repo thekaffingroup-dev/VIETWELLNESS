@@ -5,7 +5,7 @@ export type Lang = 'en' | 'vi';
 /** Text in both languages. */
 export type Text = Record<Lang, string>;
 
-export type Section = 'events' | 'stories' | 'cities' | 'add' | 'about';
+export type Section = 'learn' | 'events' | 'stories' | 'cities' | 'add' | 'about';
 export type Route =
   | { kind: 'home'; lang: Lang }
   | { kind: Section; lang: Lang }
@@ -13,6 +13,7 @@ export type Route =
   | { kind: 'not-found'; lang: Lang };
 
 const SLUGS: Record<Section, Text> = {
+  learn: { en: 'learn', vi: 'tim-hieu' },
   events: { en: 'events', vi: 'su-kien' },
   stories: { en: 'stories', vi: 'bai-viet' },
   cities: { en: 'cities', vi: 'thanh-pho' },

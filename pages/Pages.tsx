@@ -7,11 +7,43 @@ import { CityTile, StoryRow } from '../components/Tiles';
 import { CITIES } from '../data/cities';
 import { COPY } from '../data/copy';
 import { EVENTS, KINDS } from '../data/events';
+import { GUIDES } from '../data/guides';
 import { STORIES } from '../data/stories';
 import { dateRange, toDay, today } from '../utils/dates';
 
 const TONES = ['bg-foam', 'bg-sun', 'bg-aqua', 'bg-seafoam'];
 const h2 = 'text-[clamp(38px,4.4vw,60px)] leading-[1.05] tracking-[-0.025em]';
+
+export function LearnPage() {
+  const { lang, t } = useLang();
+  return (
+    <>
+      <PageHeader intro={t(COPY.startHereText)}><Title {...COPY.startHere} /></PageHeader>
+      <main id="content">
+        {GUIDES.map((g) => {
+          const story = STORIES.find((s) => s.id === g.story);
+          return (
+            <section key={g.id} id={g.id} className={`pad py-14 md:py-20 ${g.tone}`}>
+              <h2 className={h2}>{t(g.name)}</h2>
+              <p className="mt-3 text-lg">{t(g.line)}</p>
+              <div className="mt-9 grid gap-x-12 gap-y-8 md:grid-cols-3">
+                {([[COPY.why, g.why], [COPY.firstTime, g.first], [COPY.inVietnamTip, g.local]] as const).map(([label, text]) => (
+                  <div key={label.en} className="border-t border-deep pt-4">
+                    <h3 className="text-[25px] leading-tight">{t(label)}</h3>
+                    <p className="mt-2.5">{t(text)}</p>
+                  </div>
+                ))}
+              </div>
+              {story && <Go to={{ kind: 'story', lang, id: story.id }} className="btn mt-9">{t(COPY.readStory)}</Go>}
+            </section>
+          );
+        })}
+        <p className="pad bg-white py-9 text-[15px]">{t(COPY.careNote)}</p>
+        <Newsletter />
+      </main>
+    </>
+  );
+}
 
 export function EventsPage() {
   return (

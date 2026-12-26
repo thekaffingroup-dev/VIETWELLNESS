@@ -28,7 +28,7 @@ export const KINDS: Record<Kind, Text> = {
   hyrox: { en: 'HYROX', vi: 'HYROX' },
   pickleball: { en: 'Pickleball', vi: 'Pickleball' },
   wellness: { en: 'Yoga and wellness', vi: 'Yoga và wellness' },
-  triathlon: { en: 'Triathlon', vi: 'Ba môn phối hợp' },
+  triathlon: { en: 'Swim and triathlon', vi: 'Bơi và ba môn phối hợp' },
 };
 
 const VN: Text = { en: 'Việt Nam', vi: 'Việt Nam' };
@@ -38,8 +38,43 @@ const HYROX_ABOUT: Text = {
   vi: 'Đua thể lực trong nhà: tám chặng chạy 1 km, sau mỗi chặng là một trạm bài tập.',
 };
 
-/** To add an event, copy one block, change the details and keep the list in date order. */
-export const EVENTS: WellEvent[] = [
+/** To add an event, copy one block and change the details. The site puts them in date order. */
+const LIST: WellEvent[] = [
+  {
+    id: 'dat-thep-trail-2027', start: '2027-01-23', end: '2027-01-24', name: 'Đất Thép City Trail',
+    place: 'Củ Chi, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: false,
+    about: { en: 'City trail distances of 7, 10, 21 and 42 km in Củ Chi.', vi: 'Các cự ly city trail 7, 10, 21 và 42 km tại Củ Chi.' },
+  },
+  {
+    id: 'bac-son-marathon-2027', start: '2027-02-21', end: '2027-02-21', name: 'Bắc Sơn Marathon – Ná Nhèm Festival', short: 'Bắc Sơn Marathon',
+    place: 'Lạng Sơn', country: VN, inVietnam: true, kind: 'running', confirmed: false,
+    about: { en: 'A northern road race held with the Ná Nhèm village festival, soon after Tết.', vi: 'Giải chạy miền Bắc gắn với lễ hội Ná Nhèm, diễn ra sau Tết.' },
+  },
+  {
+    id: 'dinh-harvest-2027', start: '2027-02-27', end: '2027-02-27', name: 'Dinh Harvest Spring',
+    place: 'Núi Dinh, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: false,
+    about: { en: 'A trail race on Núi Dinh, the forested hills east of the city.', vi: 'Giải chạy địa hình trên Núi Dinh, vùng đồi rừng phía đông thành phố.' },
+  },
+  {
+    id: 'lala-trail-2027', start: '2027-03-05', end: '2027-03-07', name: 'Măng Đen LaLa Trail',
+    place: 'Măng Đen, Quảng Ngãi', country: VN, inVietnam: true, kind: 'running', confirmed: false,
+    about: { en: 'Trails from 5 to 50 km in the cool pine country around Măng Đen.', vi: 'Các cự ly từ 5 đến 50 km giữa vùng thông mát lành quanh Măng Đen.' },
+  },
+  {
+    id: 'dalat-ultra-2027', start: '2027-03-19', end: '2027-03-21', name: 'Dalat Ultra Trail',
+    place: 'Đà Lạt, Lâm Đồng', country: VN, inVietnam: true, city: 'lam-dong', kind: 'running', confirmed: false,
+    about: { en: 'A highland trail weekend with distances from 5 to 160 km.', vi: 'Cuối tuần chạy địa hình trên cao nguyên, cự ly từ 5 đến 160 km.' },
+  },
+  {
+    id: 'aqua-warriors-2027', start: '2027-04-03', end: '2027-04-04', name: 'Aqua Warriors Halong Bay',
+    place: 'Hạ Long, Quảng Ninh', country: VN, inVietnam: true, kind: 'triathlon', confirmed: false,
+    about: { en: 'Aquathlon weekend: a sea swim followed by a run.', vi: 'Cuối tuần aquathlon: bơi biển rồi chạy bộ.' },
+  },
+  {
+    id: 'explorer-trail-2027', start: '2027-04-17', end: '2027-04-17', name: 'The Explorer Trail',
+    place: 'Núi Dinh, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: false,
+    about: { en: 'Trail distances of 15, 25 and 35 km on Núi Dinh.', vi: 'Các cự ly chạy địa hình 15, 25 và 35 km trên Núi Dinh.' },
+  },
   {
     id: 'highlands-trail-2027', start: '2027-01-08', end: '2027-01-10', name: 'Vietnam Highlands Trail by UTMB',
     place: 'Lâm Đồng', country: VN, inVietnam: true, city: 'lam-dong', kind: 'running', confirmed: false,
@@ -126,3 +161,5 @@ export const EVENTS: WellEvent[] = [
     about: { en: 'The season finale, where qualified racers compete for the world titles.', vi: 'Chặng cuối mùa, nơi các vận động viên đủ chuẩn tranh danh hiệu thế giới.' },
   },
 ];
+
+export const EVENTS = [...LIST].sort((a, b) => a.start.localeCompare(b.start));
