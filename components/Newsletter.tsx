@@ -20,7 +20,14 @@ export default function Newsletter() {
     <section className="flex flex-wrap">
       <img
         src="/images/outdoor-class.webp"
-        alt={lang === 'vi' ? 'Một phụ nữ mỉm cười trong lớp tập ngoài trời' : 'A smiling woman at an outdoor group class'}
+        alt={t({
+          vi: 'Một phụ nữ mỉm cười trong lớp tập ngoài trời',
+          en: 'A smiling woman at an outdoor group class',
+          ko: '야외 그룹 클래스에서 미소 짓는 여성',
+          zh: '户外团体课上微笑的女士',
+          es: 'Una mujer sonriendo en una clase grupal al aire libre',
+          fr: 'Une femme souriante lors d’un cours collectif en plein air',
+        })}
         loading="lazy"
         className="block h-[clamp(360px,38vw,520px)] w-full min-w-0 flex-[1_1_380px] object-cover object-[50%_30%]"
       />

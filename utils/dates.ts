@@ -14,16 +14,48 @@ export const monthOf = (day: number) => fromDay(day).getUTCFullYear() * 12 + fro
 export const firstDayOf = (month: number) => Date.UTC(Math.floor(month / 12), month % 12, 1) / 864e5;
 
 const EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-export const monthName = (month: number, lang: Lang) => (lang === 'vi' ? `Tháng ${(month % 12) + 1}` : EN[month % 12]);
+const ES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+const FR = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+
+export function monthName(month: number, lang: Lang): string {
+  const m = month % 12;
+  switch (lang) {
+    case 'vi': return `Tháng ${m + 1}`;
+    case 'ko': return `${m + 1}월`;
+    case 'zh': return `${m + 1}月`;
+    case 'es': return ES[m];
+    case 'fr': return FR[m];
+    default: return EN[m];
+  }
+}
+
 export const yearOf = (month: number) => Math.floor(month / 12);
 
 export function dateRange(event: WellEvent, lang: Lang): string {
   const a = fromDay(toDay(event.start));
   const b = fromDay(toDay(event.end));
-  const month = (d: Date) => (lang === 'vi' ? `/${d.getUTCMonth() + 1}` : ` ${EN[d.getUTCMonth()].slice(0, 3)}`);
-  if (event.start === event.end) return a.getUTCDate() + month(a);
-  if (a.getUTCMonth() === b.getUTCMonth()) return `${a.getUTCDate()}–${b.getUTCDate()}${month(b)}`;
-  return `${a.getUTCDate()}${month(a)} – ${b.getUTCDate()}${month(b)}`;
+  const shortMonth = (d: Date) => {
+    const m = d.getUTCMonth();
+    switch (lang) {
+      case 'vi': return `/${m + 1}`;
+      case 'ko': return `${m + 1}월 `;
+      case 'zh': return `${m + 1}月`;
+      case 'es': return ` ${ES[m].slice(0, 3).toLowerCase()}`;
+      case 'fr': return ` ${FR[m].slice(0, 3).toLowerCase()}`;
+      default: return ` ${EN[m].slice(0, 3)}`;
+    }
+  };
+
+  if (lang === 'ko' || lang === 'zh') {
+    const unit = lang === 'ko' ? '일' : '日';
+    if (event.start === event.end) return `${shortMonth(a)}${a.getUTCDate()}${unit}`;
+    if (a.getUTCMonth() === b.getUTCMonth()) return `${shortMonth(a)}${a.getUTCDate()}–${b.getUTCDate()}${unit}`;
+    return `${shortMonth(a)}${a.getUTCDate()}${unit} – ${shortMonth(b)}${b.getUTCDate()}${unit}`;
+  }
+
+  if (event.start === event.end) return a.getUTCDate() + shortMonth(a);
+  if (a.getUTCMonth() === b.getUTCMonth()) return `${a.getUTCDate()}–${b.getUTCDate()}${shortMonth(b)}`;
+  return `${a.getUTCDate()}${shortMonth(a)} – ${b.getUTCDate()}${shortMonth(b)}`;
 }
 
 /** Link that opens Google Calendar with the event filled in. */

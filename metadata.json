@@ -2,5 +2,7 @@
   "name": "Việt Well",
   "description": "Learn about fitness and wellness in Việt Nam: beginner guides, stories, city guides and an events calendar, in English and Vietnamese.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

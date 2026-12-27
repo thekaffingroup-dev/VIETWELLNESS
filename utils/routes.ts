@@ -1,47 +1,93 @@
 import { STORIES } from '../data/stories';
 import { CITIES } from '../data/cities';
 
-export type Lang = 'en' | 'vi';
-/** Text in both languages. */
-export type Text = Record<Lang, string>;
+export type Lang = 'vi' | 'en' | 'ko' | 'zh' | 'es' | 'fr';
 
-export type Section = 'learn' | 'events' | 'stories' | 'cities' | 'add' | 'about';
+export const DEFAULT_LANG: Lang = 'vi';
+
+export interface LangInfo {
+  code: Lang;
+  short: string;
+  label: string;
+  locale: string;
+}
+
+/** Supported languages in toolbar order: Vietnamese primary, English secondary. */
+export const LANGS: LangInfo[] = [
+  { code: 'vi', short: 'VI', label: 'Tiếng Việt', locale: 'vi_VN' },
+  { code: 'en', short: 'EN', label: 'English', locale: 'en_US' },
+  { code: 'ko', short: 'KO', label: '한국어', locale: 'ko_KR' },
+  { code: 'zh', short: 'ZH', label: '中文', locale: 'zh_CN' },
+  { code: 'es', short: 'ES', label: 'Español', locale: 'es_ES' },
+  { code: 'fr', short: 'FR', label: 'Français', locale: 'fr_FR' },
+];
+
+export const LANG_CODES: Lang[] = LANGS.map((l) => l.code);
+const SECONDARY_LANGS: Lang[] = LANG_CODES.filter((c) => c !== DEFAULT_LANG);
+
+/** Text in Vietnamese and English, with optional translations for other languages. */
+export type Text = { vi: string; en: string } & Partial<Record<Exclude<Lang, 'vi' | 'en'>, string>>;
+
+/** Picks the best available string for a language, falling back to English then Vietnamese. */
+export function pickText(text: Text, lang: Lang): string {
+  return text[lang] || text.en || text.vi;
+}
+
+export type Section = 'events' | 'stories' | 'cities' | 'add' | 'about';
 export type Route =
   | { kind: 'home'; lang: Lang }
   | { kind: Section; lang: Lang }
   | { kind: 'story' | 'city'; lang: Lang; id: string }
   | { kind: 'not-found'; lang: Lang };
 
-const SLUGS: Record<Section, Text> = {
-  learn: { en: 'learn', vi: 'tim-hieu' },
-  events: { en: 'events', vi: 'su-kien' },
-  stories: { en: 'stories', vi: 'bai-viet' },
-  cities: { en: 'cities', vi: 'thanh-pho' },
-  add: { en: 'add-event', vi: 'gui-su-kien' },
-  about: { en: 'about', vi: 'gioi-thieu' },
+const VI_SLUGS: Record<Section, string> = {
+  events: 'su-kien',
+  stories: 'bai-viet',
+  cities: 'thanh-pho',
+  add: 'gui-su-kien',
+  about: 'gioi-thieu',
 };
-const SECTIONS = Object.keys(SLUGS) as Section[];
+
+const INTL_SLUGS: Record<Section, string> = {
+  events: 'events',
+  stories: 'stories',
+  cities: 'cities',
+  add: 'add-event',
+  about: 'about',
+};
+
+const slugFor = (section: Section, lang: Lang) => (lang === 'vi' ? VI_SLUGS[section] : INTL_SLUGS[section]);
+const SECTIONS = Object.keys(VI_SLUGS) as Section[];
 
 export function pathFor(route: Route): string {
-  const base = route.lang === 'vi' ? '/vi' : '';
+  const base = route.lang === DEFAULT_LANG ? '' : `/${route.lang}`;
   if (route.kind === 'home' || route.kind === 'not-found') return base || '/';
   if (route.kind === 'story') {
     const story = STORIES.find((s) => s.id === route.id);
-    return `${base}/${SLUGS.stories[route.lang]}/${story ? story.slug[route.lang] : route.id}`;
+    const slug = story ? pickText(story.slug, route.lang) : route.id;
+    return `${base}/${slugFor('stories', route.lang)}/${slug}`;
   }
-  if (route.kind === 'city') return `${base}/${SLUGS.cities[route.lang]}/${route.id}`;
-  return `${base}/${SLUGS[route.kind][route.lang]}`;
+  if (route.kind === 'city') return `${base}/${slugFor('cities', route.lang)}/${route.id}`;
+  return `${base}/${slugFor(route.kind, route.lang)}`;
 }
 
 export function resolveRoute(pathname: string): Route {
   const parts = pathname.split('/').filter(Boolean);
-  const lang: Lang = parts[0] === 'vi' ? 'vi' : 'en';
-  if (lang === 'vi') parts.shift();
+  let lang: Lang = DEFAULT_LANG;
+  if (parts[0] === 'vi') {
+    lang = 'vi';
+    parts.shift();
+  } else if (SECONDARY_LANGS.includes(parts[0] as Lang)) {
+    lang = parts[0] as Lang;
+    parts.shift();
+  }
+
   if (parts.length === 0) return { kind: 'home', lang };
-  const section = SECTIONS.find((s) => SLUGS[s][lang] === parts[0]);
+
+  const section = SECTIONS.find((s) => VI_SLUGS[s] === parts[0] || INTL_SLUGS[s] === parts[0]);
   if (section && parts.length === 1) return { kind: section, lang };
   if (section === 'stories' && parts.length === 2) {
-    const story = STORIES.find((s) => s.slug[lang] === parts[1]);
+    const story = STORIES.find((s) => LANG_CODES.some((code) => s.slug[code] === parts[1]));
     if (story) return { kind: 'story', lang, id: story.id };
   }
   if (section === 'cities' && parts.length === 2) {
@@ -51,9 +97,9 @@ export function resolveRoute(pathname: string): Route {
   return { kind: 'not-found', lang };
 }
 
-/** Every page, in both languages, for the sitemap. */
+/** Every page, in every language, for the sitemap. */
 export function allRoutes(): Route[] {
-  return (['en', 'vi'] as Lang[]).flatMap((lang): Route[] => [
+  return LANG_CODES.flatMap((lang): Route[] => [
     { kind: 'home', lang },
     ...SECTIONS.map((kind): Route => ({ kind, lang })),
     ...STORIES.map((s): Route => ({ kind: 'story', lang, id: s.id })),

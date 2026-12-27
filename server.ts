@@ -5,7 +5,7 @@ import path from 'path';
 import { handleForm } from './server/forms';
 import { renderPage, renderRobots, renderSitemap } from './server/renderPage';
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
@@ -33,7 +33,8 @@ function servePages(loadTemplate: (url: string) => Promise<string>) {
 }
 
 async function start() {
-  if (process.env.NODE_ENV !== 'production') {
+  const isBundledServer = path.basename(process.argv[1] || '') === 'server.cjs';
+  if (process.env.NODE_ENV !== 'production' && !isBundledServer) {
     const { createServer } = await import('vite');
     const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
     app.use(vite.middlewares);
@@ -53,6 +54,10 @@ async function start() {
     }));
     servePages(async () => template);
   }
+  app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+    console.error('Server error:', err);
+    if (!res.headersSent) res.status(500).type('text/plain').send('Something went wrong');
+  });
   app.listen(PORT, '0.0.0.0', () => console.log(`Việt Well is running on http://0.0.0.0:${PORT}`));
 }
 

@@ -5,7 +5,7 @@ import { COPY } from './data/copy';
 import Home from './pages/Home';
 import { AboutPage, AddEventPage, CitiesPage, CityPage, EventsPage, LearnPage, NotFoundPage, StoriesPage, StoryPage } from './pages/Pages';
 import { pageMeta } from './utils/pageMeta';
-import { resolveRoute, Route } from './utils/routes';
+import { pickText, resolveRoute, Route } from './utils/routes';
 
 function Page({ route }: { route: Route }) {
   switch (route.kind) {
@@ -48,7 +48,9 @@ export default function App({ initialPath }: { initialPath: string }) {
 
   return (
     <Site.Provider value={{ route, navigate }}>
-      <a href="#content" className="sr-only z-50 rounded-full bg-white px-5 py-3 focus:not-sr-only focus:absolute focus:left-3 focus:top-3">{COPY.skip[route.lang]}</a>
+      <a href="#content" className="sr-only z-50 rounded-full bg-white px-5 py-3 focus:not-sr-only focus:absolute focus:left-3 focus:top-3">
+        {pickText(COPY.skip, route.lang)}
+      </a>
       <Page key={path} route={route} />
       <Footer />
     </Site.Provider>

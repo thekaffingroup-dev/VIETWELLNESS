@@ -174,7 +174,7 @@ export function AddEventPage() {
           </div>
           <Field label={t(COPY.venue)}><input name="venue" required maxLength={300} className="field" /></Field>
           <Field label={t(COPY.activity)}>
-            <select name="activity" className="field">{Object.entries(KINDS).map(([k, label]) => <option key={k} value={k}>{t(label)}</option>)}<option value="other">{lang === 'vi' ? 'Khác' : 'Something else'}</option></select>
+            <select name="activity" className="field">{Object.entries(KINDS).map(([k, label]) => <option key={k} value={k}>{t(label)}</option>)}<option value="other">{t({ vi: 'Khác', en: 'Something else', ko: '기타', zh: '其他', es: 'Otra actividad', fr: 'Autre activité' })}</option></select>
           </Field>
           <Field label={t(COPY.link)}><input type="url" name="link" maxLength={500} placeholder="https://" className="field" /></Field>
           <Field label={t(COPY.details)}><textarea name="details" rows={5} maxLength={2000} className="field" /></Field>

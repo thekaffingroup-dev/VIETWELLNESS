@@ -1,18 +1,18 @@
 import React, { createContext, useContext } from 'react';
 import { COPY } from '../data/copy';
-import { pathFor, Route, Text } from '../utils/routes';
+import { DEFAULT_LANG, LANGS, pathFor, pickText, Route, Text } from '../utils/routes';
 
 interface SiteContext {
   route: Route;
   navigate: (path: string) => void;
 }
 
-export const Site = createContext<SiteContext>({ route: { kind: 'home', lang: 'en' }, navigate: () => {} });
+export const Site = createContext<SiteContext>({ route: { kind: 'home', lang: DEFAULT_LANG }, navigate: () => {} });
 
 /** The current language, and `t` to pick the right text. */
 export function useLang() {
   const { lang } = useContext(Site).route;
-  return { lang, t: (text: Text) => text[lang] };
+  return { lang, t: (text: Text) => pickText(text, lang) };
 }
 
 /** A link inside the site. Opens without reloading the page. */
@@ -53,10 +53,63 @@ export function Boat({ className = '' }: { className?: string }) {
   );
 }
 
+function GlobeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-sun" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18" />
+    </svg>
+  );
+}
+
+export function LanguageToolbar() {
+  const { route } = useContext(Site);
+  const { lang } = useLang();
+
+  return (
+    <div
+      role="navigation"
+      aria-label="Languages"
+      className="relative border-b border-white/15 bg-[#0C3846]/40 text-white backdrop-blur-sm"
+    >
+      <div
+        className="flex items-center justify-between gap-4 overflow-x-auto py-2"
+        style={{ paddingInline: 'clamp(20px, 3.4vw, 46px)', scrollbarWidth: 'none' }}
+      >
+        <span className="inline-flex shrink-0 items-center gap-2 text-xs font-medium tracking-wide text-white/85">
+          <GlobeIcon />
+          <span className="hidden sm:inline">VI · EN · KO · ZH · ES · FR</span>
+        </span>
+        <div className="flex items-center gap-1.5">
+          {LANGS.map((item) => {
+            const active = item.code === lang;
+            return (
+              <Go
+                key={item.code}
+                to={{ ...route, lang: item.code }}
+                lang={item.code}
+                hrefLang={item.code}
+                aria-current={active ? 'true' : undefined}
+                className={`inline-flex min-h-[32px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[13px] transition-colors ${
+                  active
+                    ? 'bg-sun font-semibold text-deep'
+                    : 'font-medium text-white/90 hover:bg-white/15 hover:text-white'
+                }`}
+              >
+                <span className="text-[11px] font-semibold opacity-75">{item.short}</span>
+                <span>{item.label}</span>
+              </Go>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Nav() {
   const { route } = useContext(Site);
   const { lang, t } = useLang();
-  const other = lang === 'en' ? 'vi' : 'en';
   const items = [
     ['home', COPY.home],
     ['learn', COPY.learn],
@@ -66,25 +119,25 @@ export function Nav() {
   ] as const;
   const active = route.kind === 'story' ? 'stories' : route.kind === 'city' ? 'cities' : route.kind;
   return (
-    <div className="relative flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-4 text-white" style={{ paddingInline: 'clamp(20px, 3.4vw, 46px)' }}>
-      <Go to={{ kind: 'home', lang }} aria-label="Việt Well" className="block py-1.5 text-creme">
-        <Boat className="h-9 w-[68px]" />
-      </Go>
-      <nav aria-label="Menu" className="flex flex-wrap gap-x-[clamp(16px,2vw,28px)] text-base font-medium">
-        {items.map(([kind, label]) => (
-          <Go
-            key={kind}
-            to={{ kind, lang }}
-            aria-current={active === kind ? 'page' : undefined}
-            className={`py-2.5 underline-offset-8 hover:underline ${active === kind ? 'underline' : ''}`}
-          >
-            {t(label)}
-          </Go>
-        ))}
-        <Go to={{ ...route, lang: other }} lang={other} className="py-2.5 underline-offset-8 hover:underline">
-          {t(COPY.otherLanguage)}
+    <div className="relative">
+      <LanguageToolbar />
+      <div className="relative flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-4 text-white" style={{ paddingInline: 'clamp(20px, 3.4vw, 46px)' }}>
+        <Go to={{ kind: 'home', lang }} aria-label="Việt Well" className="block py-1.5 text-creme">
+          <Boat className="h-9 w-[68px]" />
         </Go>
-      </nav>
+        <nav aria-label="Menu" className="flex flex-wrap gap-x-[clamp(16px,2vw,28px)] text-base font-medium">
+          {items.map(([kind, label]) => (
+            <Go
+              key={kind}
+              to={{ kind, lang }}
+              aria-current={active === kind ? 'page' : undefined}
+              className={`whitespace-nowrap py-2.5 underline-offset-8 hover:underline ${active === kind ? 'underline' : ''}`}
+            >
+              {t(label)}
+            </Go>
+          ))}
+        </nav>
+      </div>
     </div>
   );
 }
@@ -93,21 +146,29 @@ export function Nav() {
 export function Hero() {
   const { t } = useLang();
   return (
-    <header className="relative flex flex-col overflow-hidden bg-sea" style={{ height: 'clamp(640px, 62vw, 880px)' }}>
+    <header className="relative flex flex-col overflow-hidden bg-sea" style={{ height: 'clamp(500px, 52vw, 740px)' }}>
       <picture>
         <source media="(max-width: 700px)" srcSet="/images/sea-phone.webp" />
         <img src="/images/sea.webp" alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
       </picture>
       <div className="absolute inset-0 bg-[#0C3846]/15" />
+      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0C3846]/55 via-[#0C3846]/20 to-transparent" />
       <Nav />
-      <h1
-        lang="vi"
-        className="absolute inset-x-0 m-0 text-center font-semibold text-creme"
-        style={{ top: '53.5%', transform: 'translateY(-52%)', fontSize: 'clamp(132px, 18.5vw, 262px)', lineHeight: 0.94, letterSpacing: '-0.035em' }}
-      >
-        <span className="block">Việt</span> <span className="block">Well</span>
-      </h1>
-      <p className="absolute inset-x-5 bottom-[clamp(24px,3vw,42px)] text-center font-serif text-[clamp(18px,2vw,27px)] italic leading-snug text-white">{t(COPY.tagline)}</p>
+      <div className="relative flex flex-1 flex-col items-center justify-center px-5 pb-10 text-center">
+        <h1
+          lang="vi"
+          className="m-0 whitespace-nowrap font-semibold text-creme drop-shadow-sm"
+          style={{ fontSize: 'clamp(58px, 13.8vw, 210px)', lineHeight: 0.96, letterSpacing: '-0.035em' }}
+        >
+          Việt Well
+        </h1>
+        <p
+          className="mt-5 max-w-[34ch] font-serif font-medium italic leading-snug text-white drop-shadow-sm md:mt-6"
+          style={{ fontSize: 'clamp(22px, 2.8vw, 38px)' }}
+        >
+          {t(COPY.tagline)}
+        </p>
+      </div>
     </header>
   );
 }
