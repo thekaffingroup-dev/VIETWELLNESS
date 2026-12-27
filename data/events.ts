@@ -51,7 +51,7 @@ export const KINDS: Record<Kind, Text> = {
 
 const KIND_IMAGES: Record<Kind, EventPhoto> = {
   running: {
-    src: '/images/event-city-marathon.jpg',
+    src: '/images/event-city-marathon.webp',
     alt: {
       vi: 'Các vận động viên chạy dọc đại lộ rợp bóng cây lúc bình minh',
       en: 'Runners jogging along a tree-lined avenue at sunrise',
@@ -59,7 +59,7 @@ const KIND_IMAGES: Record<Kind, EventPhoto> = {
     focus: '50% 45%',
   },
   hyrox: {
-    src: '/images/event-hyrox.jpg',
+    src: '/images/event-hyrox.webp',
     alt: {
       vi: 'Các vận động viên đẩy xe trượt tạ trong nhà thi đấu thể lực',
       en: 'Athletes pushing a weighted sled inside an indoor fitness racing arena',
@@ -67,19 +67,12 @@ const KIND_IMAGES: Record<Kind, EventPhoto> = {
     focus: '50% 35%',
   },
   pickleball: {
-    src: '/images/ppa/ppa-action-hongkong.jpg',
-    alt: {
-      vi: 'Vận động viên pickleball chuyên nghiệp tung cú đánh trên sân xanh tại PPA Tour Asia',
-      en: 'Pro pickleball player lunging for a shot on the blue court at PPA Tour Asia',
-      ko: 'PPA 투어 아시아 블루 코트에서 샷을 날리는 프로 피클볼 선수',
-      zh: '职业匹克球选手在 PPA 亚洲巡回赛蓝色球场救球挥拍',
-      es: 'Jugador profesional lanzándose por la bola en la pista azul del PPA Tour Asia',
-      fr: 'Joueur professionnel en pleine extension sur le court bleu du PPA Tour Asia',
-    },
-    focus: '55% 38%',
+    src: '/images/pickleball-player.webp',
+    alt: { vi: 'Người chơi pickleball cầm vợt chờ bóng', en: 'A pickleball player waiting for the ball, paddle ready', ko: '패들을 들고 공을 기다리는 피클볼 선수', zh: '手持球拍等待来球的匹克球玩家', es: 'Una jugadora de pickleball espera la bola con la pala lista', fr: 'Une joueuse de pickleball attend la balle, raquette prête' },
+    focus: '50% 16%',
   },
   wellness: {
-    src: '/images/event-wellness.jpg',
+    src: '/images/event-wellness.webp',
     alt: {
       vi: 'Một nhóm tập yoga trong nhà tre mở giữa hàng cọ xanh mát',
       en: 'A group practising yoga in an open-air bamboo pavilion surrounded by palms',
@@ -87,7 +80,7 @@ const KIND_IMAGES: Record<Kind, EventPhoto> = {
     focus: '50% 45%',
   },
   triathlon: {
-    src: '/images/event-triathlon.jpg',
+    src: '/images/event-triathlon.webp',
     alt: {
       vi: 'Các vận động viên ba môn phối hợp đạp xe dọc cung đường ven biển đầy nắng',
       en: 'Triathletes cycling along a sunlit coastal road beside the sea',
@@ -119,7 +112,7 @@ const HYROX_ABOUT: Text = {
 };
 
 const TRAIL_PHOTO: Pick<WellEvent, 'image' | 'imageAlt' | 'focus'> = {
-  image: '/images/event-trail-highlands.jpg',
+  image: '/images/event-trail-highlands.webp',
   imageAlt: {
     vi: 'Các vận động viên chạy địa hình trên lối mòn giữa đồi thông mờ sương lúc bình minh',
     en: 'Trail runners climbing a dirt path through misty green highland hills at sunrise',
@@ -127,8 +120,61 @@ const TRAIL_PHOTO: Pick<WellEvent, 'image' | 'imageAlt' | 'focus'> = {
   focus: '50% 55%',
 };
 
-/** To add an event, copy one block, change the details and keep the list in date order. */
+const COAST_PHOTO: Pick<WellEvent, 'image' | 'imageAlt' | 'focus'> = {
+  image: '/images/event-coastal-marathon.webp',
+  imageAlt: { vi: 'Nhóm chạy bộ dọc bờ biển lúc bình minh', en: 'Runners beside the sea at sunrise' },
+  focus: '50% 55%',
+};
+
+/** To add an event, copy one block and change the details. The site puts them in date order. */
 const ALL_EVENTS: WellEvent[] = [
+  {
+    id: 'dat-thep-trail-2027', start: '2027-01-23', end: '2027-01-24', name: 'Đất Thép City Trail',
+    place: 'Củ Chi, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: false,
+    ...TRAIL_PHOTO,
+    about: { vi: 'Các cự ly city trail 7, 10, 21 và 42 km tại Củ Chi.', en: 'City trail distances of 7, 10, 21 and 42 km in Củ Chi.', ko: '꾸찌에서 열리는 7, 10, 21, 42km 시티 트레일.', zh: '在古芝举行的 7、10、21 和 42 公里城市越野跑。', es: 'City trail de 7, 10, 21 y 42 km en Củ Chi.', fr: 'City trail de 7, 10, 21 et 42 km à Củ Chi.' },
+  },
+  {
+    id: 'bac-son-marathon-2027', start: '2027-02-21', end: '2027-02-21', name: 'Bắc Sơn Marathon – Ná Nhèm Festival', short: 'Bắc Sơn Marathon',
+    place: 'Lạng Sơn', country: VN, inVietnam: true, kind: 'running', confirmed: false,
+    about: { vi: 'Giải chạy miền Bắc gắn với lễ hội Ná Nhèm, diễn ra sau Tết.', en: 'A northern race held with the Ná Nhèm village festival, soon after Tết.', ko: '뗏 이후 나넴 마을 축제와 함께 열리는 북부 지역 대회.', zh: '春节过后与 Ná Nhèm 民俗节同期举行的北部赛事。', es: 'Carrera del norte junto al festival Ná Nhèm, poco después del Tết.', fr: 'Course du nord organisée avec la fête de Ná Nhèm, peu après le Têt.' },
+  },
+  {
+    id: 'dinh-harvest-2027', start: '2027-02-27', end: '2027-02-27', name: 'Dinh Harvest Spring',
+    place: 'Núi Dinh, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: false,
+    ...TRAIL_PHOTO,
+    about: { vi: 'Giải chạy địa hình trên Núi Dinh, vùng đồi rừng phía đông thành phố.', en: 'A trail race on Núi Dinh, the forested hills east of the city.', ko: '도시 동쪽 숲이 우거진 딘산에서 열리는 트레일 대회.', zh: '在城市以东林木茂密的 Núi Dinh 山举行的越野赛。', es: 'Trail en Núi Dinh, las colinas boscosas al este de la ciudad.', fr: 'Trail sur le Núi Dinh, les collines boisées à l’est de la ville.' },
+  },
+  {
+    id: 'lala-trail-2027', start: '2027-03-05', end: '2027-03-07', name: 'Măng Đen LaLa Trail',
+    place: 'Măng Đen, Quảng Ngãi', country: VN, inVietnam: true, kind: 'running', confirmed: false,
+    ...TRAIL_PHOTO,
+    about: { vi: 'Các cự ly từ 5 đến 50 km giữa vùng thông mát lành quanh Măng Đen.', en: 'Trails from 5 to 50 km in the cool pine country around Măng Đen.', ko: '서늘한 소나무 숲 망덴에서 즐기는 5~50km 트레일.', zh: '在凉爽的 Măng Đen 松林间举行的 5 至 50 公里越野跑。', es: 'Rutas de 5 a 50 km entre los pinares frescos de Măng Đen.', fr: 'Parcours de 5 à 50 km dans les pinèdes fraîches de Măng Đen.' },
+  },
+  {
+    id: 'dalat-ultra-2027', start: '2027-03-19', end: '2027-03-21', name: 'Dalat Ultra Trail',
+    place: 'Đà Lạt, Lâm Đồng', country: VN, inVietnam: true, city: 'lam-dong', kind: 'running', confirmed: false,
+    ...TRAIL_PHOTO,
+    about: { vi: 'Cuối tuần chạy địa hình trên cao nguyên, cự ly từ 5 đến 160 km.', en: 'A highland trail weekend with distances from 5 to 160 km.', ko: '5km부터 160km까지, 고원에서 즐기는 트레일 주말.', zh: '高原越野周末，距离从 5 到 160 公里。', es: 'Un fin de semana de trail en el altiplano, de 5 a 160 km.', fr: 'Un week-end de trail en altitude, de 5 à 160 km.' },
+  },
+  {
+    id: 'aqua-warriors-2027', start: '2027-04-03', end: '2027-04-04', name: 'Aqua Warriors Halong Bay',
+    place: 'Hạ Long, Quảng Ninh', country: VN, inVietnam: true, kind: 'triathlon', confirmed: false,
+    ...COAST_PHOTO,
+    about: { vi: 'Cuối tuần aquathlon: bơi biển rồi chạy bộ.', en: 'Aquathlon weekend: a sea swim followed by a run.', ko: '바다 수영 후 달리는 아쿠아슬론 주말.', zh: '水陆两项周末：先海泳，再跑步。', es: 'Fin de semana de acuatlón: natación en el mar y carrera.', fr: 'Week-end aquathlon : natation en mer puis course à pied.' },
+  },
+  {
+    id: 'pilates-men-hanoi-2027', start: '2027-04-11', end: '2027-04-11', name: 'Pilates for Men Workshop',
+    place: 'Pilates House Hanoi, Hà Nội', country: VN, inVietnam: true, city: 'ha-noi', kind: 'wellness', confirmed: false,
+    url: 'https://allevents.in/hanoi/pilate',
+    about: { vi: 'Buổi workshop Pilates dành cho nam giới tại một phòng tập ở Hà Nội.', en: 'A Pilates workshop for men at a studio in Hà Nội.', ko: '하노이 스튜디오에서 열리는 남성 필라테스 워크숍.', zh: '在河内一家工作室举办的男士普拉提工作坊。', es: 'Taller de Pilates para hombres en un estudio de Hà Nội.', fr: 'Atelier de Pilates pour hommes dans un studio de Hà Nội.' },
+  },
+  {
+    id: 'explorer-trail-2027', start: '2027-04-17', end: '2027-04-17', name: 'The Explorer Trail',
+    place: 'Núi Dinh, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: false,
+    ...TRAIL_PHOTO,
+    about: { vi: 'Các cự ly chạy địa hình 15, 25 và 35 km trên Núi Dinh.', en: 'Trail distances of 15, 25 and 35 km on Núi Dinh.', ko: '딘산에서 달리는 15, 25, 35km 트레일.', zh: 'Núi Dinh 山上的 15、25 和 35 公里越野跑。', es: 'Trail de 15, 25 y 35 km en Núi Dinh.', fr: 'Trails de 15, 25 et 35 km sur le Núi Dinh.' },
+  },
   {
     id: 'highlands-trail-2027', start: '2027-01-08', end: '2027-01-10', name: 'Vietnam Highlands Trail by UTMB',
     place: 'Lâm Đồng', country: VN, inVietnam: true, city: 'lam-dong', kind: 'running', confirmed: false,
@@ -174,7 +220,7 @@ const ALL_EVENTS: WellEvent[] = [
       { platform: 'facebook', url: 'https://www.facebook.com/hcmcmarathon/' },
       { platform: 'instagram', url: 'https://www.instagram.com/hcmcmarathon/' },
     ],
-    image: '/images/event-city-marathon.jpg',
+    image: '/images/event-city-marathon.webp',
     imageAlt: {
       vi: 'Các vận động viên chạy trên đại lộ rợp bóng cây ở TP.HCM lúc bình minh',
       en: 'Runners jogging along a tree-lined Ho Chi Minh City avenue at sunrise',
@@ -197,16 +243,6 @@ const ALL_EVENTS: WellEvent[] = [
   {
     id: 'ppa-bangkok-2027', start: '2027-01-27', end: '2027-01-31', name: 'PPA Asia Bangkok Open',
     place: 'Bangkok', country: TH, inVietnam: false, kind: 'pickleball', confirmed: false, url: 'https://www.ppatour-asia.com/tournament/2027/bangkok-open-2027/',
-    image: '/images/ppa/ppa-bangkok-cover.png',
-    imageAlt: {
-      vi: 'Ấn phẩm chính thức giải PPA Asia 500 Bangkok Open 2027 với xe tuk-tuk xanh',
-      en: 'Official PPA Asia 500 Bangkok Open 2027 visual featuring a branded blue tuk-tuk',
-      ko: 'PPA 아시아 500 방콕 오픈 2027 공식 툭툭 키비주얼',
-      zh: 'PPA 亚洲 500 曼谷公开赛 2027 官方主题视觉',
-      es: 'Imagen oficial del PPA Asia 500 Bangkok Open 2027 con un tuk-tuk azul',
-      fr: 'Visuel officiel du PPA Asia 500 Bangkok Open 2027 avec un tuk-tuk bleu',
-    },
-    focus: '50% 50%',
     about: {
       vi: 'Giải pickleball chuyên nghiệp mở màn mùa 2027 tại châu Á, lần đầu dừng chân ở Thái Lan.',
       en: 'The professional pickleball tour opens its 2027 Asian season, with its first stop in Thailand.',
@@ -231,16 +267,6 @@ const ALL_EVENTS: WellEvent[] = [
   {
     id: 'ppa-manila-2027', start: '2027-02-24', end: '2027-02-28', name: 'PPA Asia Manila Open',
     place: 'Manila', country: { vi: 'Philippines', en: 'Philippines', ko: '필리핀', zh: '菲律宾', es: 'Filipinas', fr: 'Philippines' }, inVietnam: false, kind: 'pickleball', confirmed: false, url: 'https://www.ppatour-asia.com/tournament/2027/manila-open-2027/',
-    image: '/images/ppa/ppa-manila-kv.jpg',
-    imageAlt: {
-      vi: 'Áp phích chính thức giải PPA Asia 500 Manila Open 2027',
-      en: 'Official PPA Asia 500 Manila Open 2027 tournament poster',
-      ko: 'PPA 아시아 500 마닐라 오픈 2027 공식 포스터',
-      zh: 'PPA 亚洲 500 马尼拉公开赛 2027 官方海报',
-      es: 'Póster oficial del torneo PPA Asia 500 Manila Open 2027',
-      fr: 'Affiche officielle du tournoi PPA Asia 500 Manila Open 2027',
-    },
-    focus: '50% 42%',
     about: {
       vi: 'Pickleball chuyên nghiệp, lần đầu giải đấu đến Philippines.',
       en: 'Professional pickleball on the tour’s first visit to the Philippines.',
@@ -288,16 +314,6 @@ const ALL_EVENTS: WellEvent[] = [
   {
     id: 'ppa-penang-2027', start: '2027-03-16', end: '2027-03-20', name: 'PPA Asia Penang Open',
     place: 'Penang', country: { vi: 'Malaysia', en: 'Malaysia', ko: '말레이시아', zh: '马来西亚', es: 'Malasia', fr: 'Malaisie' }, inVietnam: false, kind: 'pickleball', confirmed: false, url: 'https://www.ppatour-asia.com/tournament/2027/penang-open-2027/',
-    image: '/images/ppa/ppa-asia-photo.png',
-    imageAlt: {
-      vi: 'Sân đấu PPA Tour Asia tại Malaysia với khán đài kín chỗ',
-      en: 'Packed stadium court at a PPA Tour Asia tournament in Malaysia',
-      ko: '말레이시아에서 열린 PPA 투어 아시아 만원 관중 코트',
-      zh: '马来西亚 PPA 亚洲巡回赛座无虚席的主球场',
-      es: 'Pista repleta de público en un torneo PPA Tour Asia en Malasia',
-      fr: 'Court comble lors d’un tournoi PPA Tour Asia en Malaisie',
-    },
-    focus: '50% 48%',
     about: {
       vi: 'Pickleball chuyên nghiệp đến miền bắc Malaysia.',
       en: 'Professional pickleball comes to the north of Malaysia.',
@@ -316,7 +332,7 @@ const ALL_EVENTS: WellEvent[] = [
       { platform: 'instagram', url: 'https://www.instagram.com/rundanang/' },
       { platform: 'youtube', url: 'https://www.youtube.com/@PulseActive' },
     ],
-    image: '/images/event-coastal-marathon.jpg',
+    image: '/images/event-coastal-marathon.webp',
     imageAlt: {
       vi: 'Các vận động viên chạy dọc bờ biển Đà Nẵng lúc bình minh',
       en: 'Runners moving along the beachfront promenade in Đà Nẵng at sunrise',
@@ -340,16 +356,6 @@ const ALL_EVENTS: WellEvent[] = [
       { platform: 'instagram', url: 'https://www.instagram.com/ppatourasia/' },
       { platform: 'youtube', url: 'https://www.youtube.com/@PPATourAsia' },
     ],
-    image: '/images/ppa/ppa-action-hongkong.jpg',
-    imageAlt: {
-      vi: 'Vận động viên pickleball chuyên nghiệp tung cú đánh trên sân xanh tại PPA Tour Asia',
-      en: 'Pro pickleball player lunging for a shot on the blue court at PPA Tour Asia',
-      ko: 'PPA 투어 아시아 블루 코트에서 샷을 날리는 프로 피클볼 선수',
-      zh: '职业匹克球选手在 PPA 亚洲巡回赛蓝色球场救球挥拍',
-      es: 'Jugador profesional lanzándose por la bola en la pista azul del PPA Tour Asia',
-      fr: 'Joueur professionnel en pleine extension sur le court bleu du PPA Tour Asia',
-    },
-    focus: '55% 38%',
     about: {
       vi: 'Giải pickleball chuyên nghiệp hàng đầu châu Á trở lại Việt Nam lần thứ năm.',
       en: 'Asia’s professional pickleball tour returns to Việt Nam for the fifth time.',
@@ -362,7 +368,7 @@ const ALL_EVENTS: WellEvent[] = [
   {
     id: 'bali-spirit-2027', start: '2027-04-22', end: '2027-04-25', name: 'Bali Spirit Festival',
     place: 'Ubud, Bali', country: { vi: 'Indonesia', en: 'Indonesia', ko: '인도네시아', zh: '印度尼西亚', es: 'Indonesia', fr: 'Indonésie' }, inVietnam: false, kind: 'wellness', confirmed: false, url: 'https://www.balispiritfestival.com/',
-    image: '/images/event-wellness.jpg',
+    image: '/images/event-wellness.webp',
     imageAlt: {
       vi: 'Mọi người tập yoga trong nhà tre mở giữa rừng cọ ở Ubud, Bali',
       en: 'Yoga practitioners in an open-air bamboo pavilion in Ubud, Bali',
@@ -384,7 +390,7 @@ const ALL_EVENTS: WellEvent[] = [
     socials: [
       { platform: 'instagram', url: 'https://www.instagram.com/ironman70.3danang/' },
     ],
-    image: '/images/event-triathlon.jpg',
+    image: '/images/event-triathlon.webp',
     imageAlt: {
       vi: 'Các vận động viên ba môn phối hợp đạp xe dọc bờ biển Đà Nẵng',
       en: 'Triathletes cycling along the sunlit coast of Đà Nẵng',
@@ -419,4 +425,5 @@ const ALL_EVENTS: WellEvent[] = [
 ];
 
 /** Currently focusing strictly on events in Việt Nam. */
-export const EVENTS: WellEvent[] = ALL_EVENTS.filter((e) => e.inVietnam);
+export const EVENTS: WellEvent[] = ALL_EVENTS.filter((e) => e.inVietnam)
+  .sort((a, b) => a.start.localeCompare(b.start));

@@ -8,7 +8,9 @@ Published by The Clubhaus.
 | To change | Open |
 | --- | --- |
 | Events in the calendar | `data/events.ts` |
-| Sport tabs on the front page | `data/sports.ts` |
+| Sport tabs on the front page | `components/DisciplineTabs.tsx` |
+| News cards from The Clubhaus | `components/Newsletter.tsx` |
+| Strip of events we follow | `components/PartnerMarquee.tsx` |
 | Stories | `data/stories.ts` |
 | Beginner guides on the Learn page | `data/guides.ts` |
 | City guides | `data/cities.ts` |

@@ -187,6 +187,14 @@ export const COPY = {
     'Todos los contenidos son solo de referencia general y no sustituyen el consejo médico. Escucha a tu cuerpo y entrena a tu ritmo.',
     'Nos contenus sont donnés à titre informatif et ne remplacent pas un avis médical. Écoutez votre corps et avancez à votre rythme.',
   ),
+  noTickets: t(
+    'Việt Well chỉ chia sẻ thông tin, không bán vé và không nhận thanh toán.',
+    'Việt Well only shares information. We don’t sell tickets or take payments.',
+    'Việt Well은 정보만 제공하며, 티켓을 판매하거나 결제를 받지 않습니다.',
+    'Việt Well 仅分享信息，不售票，也不收取任何款项。',
+    'Việt Well solo comparte información. No vendemos entradas ni aceptamos pagos.',
+    'Việt Well partage uniquement des informations. Nous ne vendons pas de billets et n’acceptons aucun paiement.',
+  ),
   infoOnly: t(
     'Tạp chí cộng đồng dành cho những ai yêu vận động, thể thao và lối sống khỏe đẹp tại Việt Nam — nơi tìm giải đấu, bài viết gần gũi và những chỗ tập thật chất.',
     'A community magazine for people who love moving well in Việt Nam — bringing together local events, honest guides, and inspiring places to train.',

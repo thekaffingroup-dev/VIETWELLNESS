@@ -179,14 +179,14 @@ export function Nav() {
       <Go to={{ kind: 'home', lang }} aria-label="Việt Well" className="block py-1.5 text-creme">
         <Boat className="h-9 w-[68px]" />
       </Go>
-      <div className="flex flex-wrap items-center gap-x-[clamp(14px,2vw,26px)] gap-y-2">
-        <nav aria-label="Menu" className="flex flex-wrap gap-x-[clamp(14px,2vw,26px)] text-base font-medium">
+      <div className="contents md:flex md:items-center md:gap-x-[clamp(14px,2vw,26px)]">
+        <nav aria-label="Menu" className="order-last flex w-full flex-wrap justify-between gap-x-3 text-base font-medium md:order-none md:w-auto md:justify-start md:gap-x-[clamp(14px,2vw,26px)]">
           {items.map(([kind, label]) => (
             <Go
               key={kind}
               to={{ kind, lang }}
               aria-current={active === kind ? 'page' : undefined}
-              className={`shrink-0 whitespace-nowrap py-2 decoration-sun decoration-2 underline-offset-8 transition-colors hover:underline ${
+              className={`${kind === 'home' ? 'hidden md:block' : ''} shrink-0 whitespace-nowrap py-2 decoration-sun decoration-2 underline-offset-8 transition-colors hover:underline ${
                 active === kind ? 'text-creme underline' : 'text-white/95 hover:text-creme'
               }`}
             >
@@ -255,6 +255,7 @@ export function Footer() {
           <div className="max-w-[540px] flex-[1_1_340px]">
             <p lang="vi" className="font-serif text-[54px] font-medium leading-none tracking-[-0.035em] text-creme">Việt Well</p>
             <p className="mt-5 text-[15px] leading-relaxed text-sand/90">{t(COPY.infoOnly)}</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-sand/90">{t(COPY.noTickets)}</p>
             <p className="mt-3 text-[15px] leading-relaxed text-sand/90">{t(COPY.healthNote)}</p>
           </div>
           <nav aria-label="Footer" className="flex flex-wrap content-start gap-3">

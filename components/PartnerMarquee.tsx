@@ -10,14 +10,8 @@ interface BrandItem {
   mark: 'clubhaus' | 'utmb' | 'vts' | 'hcmc' | 'hyrox' | 'danang' | 'ppa' | 'ironman';
 }
 
+/** Events listed on the calendar. They are not partners unless an agreement says so. */
 const BRANDS: BrandItem[] = [
-  {
-    id: 'clubhaus',
-    name: 'The Clubhaus',
-    tag: { vi: 'Cộng đồng & Xuất bản', en: 'Publisher & Community', ko: '커뮤니티', zh: '社区与出版', es: 'Comunidad', fr: 'Communauté' },
-    url: 'https://theclubhaus.vn',
-    mark: 'clubhaus',
-  },
   {
     id: 'utmb',
     name: 'UTMB World Series',
@@ -166,15 +160,18 @@ export default function PartnerMarquee() {
   return (
     <section
       aria-label={t({
-        vi: 'Thương hiệu và đối tác',
-        en: 'Brands and partnerships',
-        ko: '브랜드 및 파트너십',
-        zh: '品牌与合作',
-        es: 'Marcas y alianzas',
-        fr: 'Marques et partenariats',
+        vi: 'Sự kiện chúng tôi theo dõi',
+        en: 'Events we follow',
+        ko: '우리가 주목하는 이벤트',
+        zh: '我们关注的赛事',
+        es: 'Eventos que seguimos',
+        fr: 'Les événements que nous suivons',
       })}
       className="overflow-hidden border-t-2 border-deep bg-sun py-6 md:py-7"
     >
+      <p className="mx-auto mb-4 max-w-[1380px] px-5 font-serif text-[24px] font-medium leading-none text-deep md:px-8">
+        {t({ vi: 'Sự kiện chúng tôi theo dõi', en: 'Events we follow', ko: '우리가 주목하는 이벤트', zh: '我们关注的赛事', es: 'Eventos que seguimos', fr: 'Les événements que nous suivons' })}
+      </p>
       <div className="marquee-shell relative w-full overflow-hidden py-1">
         <div
           aria-hidden="true"

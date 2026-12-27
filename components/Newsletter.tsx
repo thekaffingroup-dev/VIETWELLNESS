@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { COPY } from '../data/copy';
+import { STORIES } from '../data/stories';
 import type { Text } from '../utils/routes';
 import { sendForm, SendState, StatusLine } from './forms';
-import { Title, useLang } from './Site';
+import { Go, Title, useLang } from './Site';
 
 const CLUBHAUS_NEWS_URL = 'https://theclubhaus.vn/tin-tuc';
 
@@ -15,11 +16,12 @@ interface NewsItem {
   summary: Text;
 }
 
+/** Two stories from The Clubhaus. Two of our own stories are added below, so neither side dominates. */
 const HIGHLIGHT_NEWS: NewsItem[] = [
   {
     id: 'farun-1-year',
     url: 'https://theclubhaus.vn/tin-tuc/farun-1-year-1000-members',
-    image: '/images/clubhaus/farun-track.jpg',
+    image: '/images/clubhaus/farun-track.webp',
     date: { vi: '13/12/2026', en: '13 Dec 2026', ko: '2026.12.13', zh: '2026年12月13日', es: '13 dic 2026', fr: '13 déc. 2026' },
     title: {
       vi: 'FARUN kỷ niệm 1 năm thành lập tại TP.HCM',
@@ -41,7 +43,7 @@ const HIGHLIGHT_NEWS: NewsItem[] = [
   {
     id: 'beginner-bulky-myth',
     url: 'https://theclubhaus.vn/tin-tuc/beginner-bulky-muscle-myth',
-    image: '/images/clubhaus/bulky-myth.jpg',
+    image: '/images/clubhaus/bulky-myth.webp',
     date: { vi: '16/12/2026', en: '16 Dec 2026', ko: '2026.12.16', zh: '2026年12月16日', es: '16 dic 2026', fr: '16 déc. 2026' },
     title: {
       vi: 'Giải mã nỗi sợ “to bắp chân, đô vai” khi mới tập',
@@ -60,50 +62,6 @@ const HIGHLIGHT_NEWS: NewsItem[] = [
       fr: 'Gagner un volume marqué demande des années ; le renforcement aide surtout à se sentir plus tonique.',
     },
   },
-  {
-    id: 'zone-2-cardio',
-    url: 'https://theclubhaus.vn/tin-tuc/zone-2-cardio-endurance',
-    image: '/images/clubhaus/zone-2.jpg',
-    date: { vi: '02/12/2026', en: '2 Dec 2026', ko: '2026.12.02', zh: '2026年12月2日', es: '2 dic 2026', fr: '2 déc. 2026' },
-    title: {
-      vi: 'Zone 2 Cardio: Rèn sức bền mà không kiệt sức',
-      en: 'Zone 2 cardio: build endurance without burning out',
-      ko: '존 2 카디오: 지치지 않고 지구력 키우기',
-      zh: 'Zone 2 有氧训练：不透支体力的耐力秘诀',
-      es: 'Cardio Zona 2: gana resistencia sin agotarte',
-      fr: 'Cardio Zone 2 : gagner en endurance sans s’épuiser',
-    },
-    summary: {
-      vi: 'Tập ở nhịp tim nhẹ vừa đủ để vẫn trò chuyện bình thường lại là nền tảng bền vững cho tim phổi và sức bền.',
-      en: 'Training at an easy conversational pace creates a steady aerobic base without wearing you down.',
-      ko: '대화가 가능한 편안한 심박수로 운동하면 과부하 없이 탄탄한 유산소 기초를 다질 수 있습니다.',
-      zh: '保持能轻松交谈的低强度心率区间，反而最适合打好持久的有氧耐力基础。',
-      es: 'Entrenar a un ritmo cómodo en el que puedas hablar construye una base aeróbica sólida.',
-      fr: 'S’entraîner à une allure permettant de parler bâtit une base d’endurance durable.',
-    },
-  },
-  {
-    id: 'hyrox-worlds-hk',
-    url: 'https://theclubhaus.vn/tin-tuc/hyrox-world-championships-2027-hong-kong',
-    image: '/images/clubhaus/hyrox-hk.jpg',
-    date: { vi: '22/11/2026', en: '22 Nov 2026', ko: '2026.11.22', zh: '2026年11月22日', es: '22 nov 2026', fr: '22 nov. 2026' },
-    title: {
-      vi: 'Hồng Kông đăng cai Giải vô địch thế giới HYROX 2027',
-      en: 'Hong Kong to host the 2027 HYROX World Championships',
-      ko: '홍콩, 2027 HYROX 세계선수권대회 개최',
-      zh: '中国香港将主办 2027 年 HYROX 世界锦标赛',
-      es: 'Hong Kong acogerá el Mundial HYROX 2027',
-      fr: 'Hong Kong accueillera les Championnats du monde HYROX 2027',
-    },
-    summary: {
-      vi: 'Lần đầu tiên chung kết thế giới của giải đua thể lực đa năng đến châu Á từ ngày 10 đến 13/6/2027.',
-      en: 'For the first time, the global fitness racing finale comes to Asia from 10 to 13 June 2027.',
-      ko: '피트니스 레이싱 세계 파이널이 처음으로 아시아에서 2027년 6월 10~13일 열립니다.',
-      zh: '全球综合体能赛总决赛首次落地亚洲，将于 2027 年 6 月 10 日至 13 日举行。',
-      es: 'Por primera vez la final mundial llega a Asia, del 10 al 13 de junio de 2027.',
-      fr: 'Pour la première fois, la finale mondiale se tient en Asie du 10 au 13 juin 2027.',
-    },
-  },
 ];
 
 function ArrowUpRight() {
@@ -111,6 +69,37 @@ function ArrowUpRight() {
     <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M7 17L17 7M9 7h8v8" />
     </svg>
+  );
+}
+
+const OWN_STORIES = STORIES.filter((story) => ['water', 'hyrox'].includes(story.id));
+
+const NEWS_CARD = 'group flex flex-col overflow-hidden rounded-3xl border-2 border-deep bg-white shadow-[5px_5px_0_#0F3D4A] transition-transform duration-150 hover:-translate-y-1 hover:shadow-[7px_7px_0_#0F3D4A] motion-reduce:transition-none';
+
+function NewsCard({ image, focus, title, label, summary, external }: { image: string; focus?: string; title: string; label: string; summary: string; external?: boolean }) {
+  const { t } = useLang();
+  return (
+    <>
+      <div className="p-3.5 pb-0">
+        <div className="aspect-[4/5] w-full overflow-hidden rounded-2xl border-2 border-deep bg-deep/10">
+          <img src={image} alt="" loading="lazy" style={{ objectPosition: focus }} className="block h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+        </div>
+      </div>
+      <div className="relative my-3.5 flex items-center" aria-hidden="true">
+        <span className="absolute -left-2.5 h-5 w-5 rounded-full border-2 border-deep bg-sand" />
+        <div className="w-full border-t-2 border-dashed border-deep/20" />
+        <span className="absolute -right-2.5 h-5 w-5 rounded-full border-2 border-deep bg-sand" />
+      </div>
+      <div className="flex flex-1 flex-col px-4 pb-5">
+        <p className="text-[12px] font-bold uppercase tracking-[0.06em] tabular-nums text-sea">{label}</p>
+        <h4 className="mt-1 font-serif text-[20px] font-medium leading-[1.18] text-deep group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">{title}</h4>
+        <p className="mt-2 line-clamp-3 flex-1 text-[13.5px] leading-relaxed text-deep/80">{summary}</p>
+        <span className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-deep">
+          {t({ vi: 'Đọc tiếp', en: 'Read more', ko: '더 읽기', zh: '阅读全文', es: 'Leer más', fr: 'Lire la suite' })}
+          {external && <ArrowUpRight />}
+        </span>
+      </div>
+    </>
   );
 }
 
@@ -148,18 +137,8 @@ export default function Newsletter() {
             />
           </div>
           <div className="flex min-w-0 flex-1 flex-col justify-center bg-seafoam p-6 md:p-10 lg:p-12">
-            <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-deep/75">
-              theclubhaus.vn/tin-tuc
-            </p>
-            <h2 className="mt-2 text-[clamp(38px,4.6vw,64px)] leading-[0.98] tracking-[-0.03em] text-deep">
-              <a
-                href={CLUBHAUS_NEWS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="decoration-2 underline-offset-8 hover:underline"
-              >
-                <Title {...COPY.weekendList} />
-              </a>
+            <h2 className="text-[clamp(38px,4.6vw,64px)] leading-[0.98] tracking-[-0.03em] text-deep">
+              <Title {...COPY.weekendList} />
             </h2>
             <p className="mb-6 mt-4 max-w-[36em] text-[16px] leading-relaxed text-deep/90">{t(COPY.weekendText)}</p>
             <form onSubmit={submit} className="flex flex-wrap gap-3">
@@ -215,71 +194,28 @@ export default function Newsletter() {
                 })}
               </h3>
             </div>
-            <a
-              href={CLUBHAUS_NEWS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-line"
-            >
+            <Go to={{ kind: 'stories', lang }} className="btn-line">
               {t({
-                vi: 'Xem tất cả tin tức',
-                en: 'View all news',
-                ko: '전체 소식 보기',
-                zh: '查看全部资讯',
-                es: 'Ver todas las noticias',
-                fr: 'Voir toutes les actus',
+                vi: 'Tất cả bài viết',
+                en: 'All stories',
+                ko: '전체 스토리',
+                zh: '全部文章',
+                es: 'Todas las historias',
+                fr: 'Tous les récits',
               })}
-              <ArrowUpRight />
-            </a>
+            </Go>
           </div>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {HIGHLIGHT_NEWS.map((item) => (
-              <a
-                key={item.id}
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col overflow-hidden rounded-3xl border-2 border-deep bg-white shadow-[5px_5px_0_#0F3D4A] transition-transform duration-150 hover:-translate-y-1 hover:shadow-[7px_7px_0_#0F3D4A] motion-reduce:transition-none"
-              >
-                <div className="p-3.5 pb-0">
-                  <div className="aspect-[4/5] w-full overflow-hidden rounded-2xl border-2 border-deep bg-deep/10">
-                    <img
-                      src={item.image}
-                      alt={t(item.title)}
-                      loading="lazy"
-                      className="block h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  </div>
-                </div>
-                <div className="relative my-3.5 flex items-center" aria-hidden="true">
-                  <span className="absolute -left-2.5 h-5 w-5 rounded-full border-2 border-deep bg-sand" />
-                  <div className="w-full border-t-2 border-dashed border-deep/20" />
-                  <span className="absolute -right-2.5 h-5 w-5 rounded-full border-2 border-deep bg-sand" />
-                </div>
-                <div className="flex flex-1 flex-col px-4 pb-5">
-                  <p className="text-[12px] font-bold uppercase tracking-[0.06em] tabular-nums text-sea">
-                    {t(item.date)}
-                  </p>
-                  <h4 className="mt-1 font-serif text-[20px] font-medium leading-[1.18] text-deep group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
-                    {t(item.title)}
-                  </h4>
-                  <p className="mt-2 line-clamp-3 flex-1 text-[13.5px] leading-relaxed text-deep/80">
-                    {t(item.summary)}
-                  </p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-deep">
-                    {t({
-                      vi: 'Đọc tiếp',
-                      en: 'Read more',
-                      ko: '더 읽기',
-                      zh: '阅读全文',
-                      es: 'Leer más',
-                      fr: 'Lire la suite',
-                    })}
-                    <ArrowUpRight />
-                  </span>
-                </div>
+              <a key={item.id} href={item.url} target="_blank" rel="noopener noreferrer" className={NEWS_CARD}>
+                <NewsCard image={item.image} title={t(item.title)} label={`${t(item.date)} · The Clubhaus`} summary={t(item.summary)} external />
               </a>
+            ))}
+            {OWN_STORIES.map((story) => (
+              <Go key={story.id} to={{ kind: 'story', lang, id: story.id }} className={NEWS_CARD}>
+                <NewsCard image={story.image} focus={story.focus} title={`${t(story.title.plain)} ${t(story.title.italic)}`} label={`${t(story.topic)} · Việt Well`} summary={t(story.summary)} />
+              </Go>
             ))}
           </div>
         </div>

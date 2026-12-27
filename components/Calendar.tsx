@@ -295,10 +295,10 @@ export default function Calendar({ heading = true }: { heading?: boolean }) {
     prevMonth: { vi: 'Tháng trước', en: 'Previous month', ko: '이전 달', zh: '上个月', es: 'Mes anterior', fr: 'Mois précédent' },
     nextMonth: { vi: 'Tháng sau', en: 'Next month', ko: '다음 달', zh: '下个月', es: 'Mes siguiente', fr: 'Mois suivant' },
     surprise: { vi: 'Chọn ngẫu nhiên', en: 'Surprise me', ko: '랜덤 추천', zh: '随机挑一个', es: 'Sorpréndeme', fr: 'Au hasard' },
-    schedule: { vi: 'Vé sự kiện', en: 'Lineup', ko: '라인업', zh: '活动排期', es: 'Agenda', fr: 'Programme' },
+    schedule: { vi: 'Lịch sự kiện', en: 'Lineup', ko: '라인업', zh: '活动排期', es: 'Agenda', fr: 'Programme' },
     officialChannels: { vi: 'Kênh chính thức', en: 'Official channels', ko: '공식 채널', zh: '官方渠道', es: 'Canales oficiales', fr: 'Réseaux officiels' },
     viewEvent: { vi: 'Xem thông tin chính thức', en: 'Official event info', ko: '공식 정보 보기', zh: '查看官方信息', es: 'Información oficial', fr: 'Infos officielles' },
-    passLabel: { vi: 'THẺ SỰ KIỆN', en: 'EVENT PASS', ko: '이벤트 패스', zh: '活动通行证', es: 'PASE EVENTO', fr: 'PASS ÉVÉNEMENT' },
+    passLabel: { vi: 'THẺ SỰ KIỆN', en: 'EVENT CARD', ko: '이벤트 카드', zh: '活动卡片', es: 'FICHA', fr: 'FICHE' },
   };
 
   return (
@@ -486,7 +486,7 @@ export default function Calendar({ heading = true }: { heading?: boolean }) {
                         <button
                           type="button"
                           onClick={() => setSelectedId(e.id)}
-                          className={`flex w-[88px] shrink-0 flex-col items-center justify-center border-r-2 border-dashed border-deep/30 px-2 py-3 text-center sm:w-[98px] ${
+                          className={`flex w-[72px] shrink-0 flex-col items-center justify-center border-r-2 border-dashed border-deep/30 px-2 py-3 text-center sm:w-[98px] ${
                             isSelected ? theme.bg : 'bg-mist/70 group-hover:bg-sun/60'
                           }`}
                         >
@@ -502,12 +502,12 @@ export default function Calendar({ heading = true }: { heading?: boolean }) {
                         <button
                           type="button"
                           onClick={() => setSelectedId(e.id)}
-                          className="flex min-w-0 flex-1 flex-col justify-center px-4 py-3 text-left"
+                          className="flex min-w-0 flex-1 flex-col justify-center px-3 py-3 text-left sm:px-4"
                         >
                           <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-sea">
                             {t(KINDS[e.kind])}
                           </span>
-                          <span className="mt-0.5 truncate font-serif text-[20px] font-medium leading-tight text-deep sm:text-[22px]">
+                          <span className="mt-0.5 text-pretty font-serif text-[19px] font-medium leading-tight text-deep sm:text-[22px]">
                             {e.name}
                           </span>
                           <span className="mt-1 inline-flex items-center gap-1 text-[13px] font-medium text-deep/75">
@@ -558,7 +558,7 @@ export default function Calendar({ heading = true }: { heading?: boolean }) {
           </div>
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t-2 border-dashed border-deep/15 pt-5">
-            <p className="text-[13px] text-deep/75">{t(COPY.datesChange)}</p>
+            <p className="max-w-[44em] text-[13px] text-deep/75">{t(COPY.noTickets)} {t(COPY.datesChange)}</p>
             <Go
               to={{ kind: 'add', lang }}
               className="inline-flex min-h-[42px] items-center justify-center rounded-full border-2 border-deep bg-white px-5 text-[13px] font-semibold text-deep shadow-[3px_3px_0_#0F3D4A] transition-transform hover:-translate-y-0.5 hover:bg-sun motion-reduce:transition-none"

@@ -168,15 +168,8 @@ export const STORIES: Story[] = [
       es: 'Las reglas básicas, qué ropa llevar y cómo sumarte a un partido sin conocer a nadie.',
       fr: 'Les quelques règles essentielles, quoi porter et comment rejoindre une partie sans connaître personne.',
     },
-    image: '/images/ppa/ppa-p3.jpeg',
-    imageAlt: {
-      vi: 'Hai người chơi pickleball mỉm cười chạm vợt chào nhau bên lưới tại giải PPA Tour Asia',
-      en: 'Two smiling pickleball players tapping paddles over the net at a PPA Tour Asia event',
-      ko: 'PPA 투어 아시아 대회 네트 앞에서 웃으며 패들을 맞대는 두 선수',
-      zh: '两位匹克球选手在 PPA 亚洲巡回赛球网前笑着轻碰球拍致意',
-      es: 'Dos jugadores sonrientes chocando palas en la red en un evento PPA Tour Asia',
-      fr: 'Deux joueurs souriants se saluant raquette contre raquette au filet lors d’un tournoi PPA Tour Asia',
-    },
+    image: '/images/pickleball-player.webp',
+    imageAlt: { vi: 'Người chơi pickleball cầm vợt chờ bóng', en: 'A pickleball player waiting for the ball, paddle ready', ko: '패들을 들고 공을 기다리는 피클볼 선수', zh: '手持球拍等待来球的匹克球玩家', es: 'Una jugadora de pickleball espera la bola con la pala lista', fr: 'Une joueuse de pickleball attend la balle, raquette prête' },
     focus: '50% 30%',
     body: [
       {

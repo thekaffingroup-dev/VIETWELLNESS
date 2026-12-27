@@ -46,15 +46,8 @@ const SPORT_TABS: SportTab[] = [
       es: 'Asfalto, pista y trail',
       fr: 'Route, piste & trail',
     },
-    image: '/assets/aistudio/781f2f165cd715c80226354be4164611_153e7659.jpg',
-    imageAlt: {
-      vi: 'Năm người chạy bộ leo bậc thang gỗ dưới bầu trời xanh',
-      en: 'Five runners sprinting up wooden stairs against a clear blue sky',
-      ko: '맑은 파란 하늘 아래 나무 계단을 달려 올라가는 다섯 명의 러너',
-      zh: '五名跑者在晴朗蓝天下冲上木质台阶',
-      es: 'Cinco corredores subiendo escaleras de madera bajo un cielo azul despejado',
-      fr: 'Cinq coureurs gravissant des escaliers en bois sous un ciel bleu dégagé',
-    },
+    image: '/images/event-coastal-marathon.webp',
+    imageAlt: { vi: 'Nhóm chạy bộ dọc bờ biển lúc bình minh', en: 'A group running beside the sea at sunrise', ko: '해 뜰 무렵 바닷가를 달리는 사람들', zh: '日出时分在海边跑步的人们', es: 'Un grupo corre junto al mar al amanecer', fr: 'Un groupe court au bord de la mer au lever du soleil' },
     focus: '50% 35%',
     eventKinds: ['running'],
     guideLabel: {
@@ -86,15 +79,8 @@ const SPORT_TABS: SportTab[] = [
       es: 'Movilidad y respiración',
       fr: 'Mobilité & respiration',
     },
-    image: '/assets/aistudio/e8a6e35030708fae155caabe2f743e6c_7fcc9be0.jpg',
-    imageAlt: {
-      vi: 'Năm phụ nữ trong trang phục trắng tập giãn cơ ngả người dưới trời xanh',
-      en: 'Five women in white activewear practising a backbend stretch under blue sky',
-      ko: '파란 하늘 아래 흰 운동복을 입은 다섯 여성이 백벤드 스트레칭을 하는 모습',
-      zh: '五位身穿白色运动服的女性在蓝天下练习后弯伸展',
-      es: 'Cinco mujeres con ropa deportiva blanca haciendo estiramientos bajo el cielo azul',
-      fr: 'Cinq femmes en tenue blanche faisant des étirements sous le ciel bleu',
-    },
+    image: '/images/event-wellness.webp',
+    imageAlt: { vi: 'Lớp yoga trong nhà tre giữa vườn cây', en: 'A yoga class in a bamboo pavilion among trees', ko: '나무로 둘러싸인 대나무 정자에서의 요가 수업', zh: '林间竹亭里的瑜伽课', es: 'Clase de yoga en un pabellón de bambú entre árboles', fr: 'Cours de yoga dans un pavillon de bambou au milieu des arbres' },
     focus: '50% 50%',
     eventKinds: ['wellness'],
     guideLabel: {
@@ -106,15 +92,8 @@ const SPORT_TABS: SportTab[] = [
       fr: 'Étirement doux du matin',
     },
     guideRoute: (lang) => ({ kind: 'story', lang, id: 'stretch' }),
-    guideImage: '/assets/aistudio/1b5dd636c54dfe1c762e8b61a129bcda_fc2debfc.jpg',
-    guideImageAlt: {
-      vi: 'Một phụ nữ tập nghiêng lườn dưới nắng trên nền trời xanh',
-      en: 'A woman doing a sunlit side-bend stretch against a clear blue sky',
-      ko: '맑은 하늘 아래 햇빛을 받으며 옆구리 스트레칭을 하는 여성',
-      zh: '一位女性在阳光与蓝天下练习侧弯伸展',
-      es: 'Una mujer haciendo un estiramiento lateral al sol bajo el cielo azul',
-      fr: 'Une femme faisant un étirement latéral au soleil sur fond de ciel bleu',
-    },
+    guideImage: '/images/paddleboard-stretch.webp',
+    guideImageAlt: { vi: 'Một phụ nữ giãn cơ trên ván trong nắng ấm', en: 'A woman stretching on a board in warm light', ko: '따뜻한 햇살 아래 보드 위에서 스트레칭하는 여성', zh: '一位女性在温暖阳光下于桨板上伸展', es: 'Una mujer se estira sobre una tabla con luz cálida', fr: 'Une femme s’étire sur une planche dans une lumière chaude' },
     guideFocus: '50% 25%',
     accent: 'bg-sun',
   },
@@ -136,15 +115,8 @@ const SPORT_TABS: SportTab[] = [
       es: 'Fuerza y resistencia',
       fr: 'Force & endurance',
     },
-    image: '/assets/aistudio/84c6a129d3d1a84f5a4be9de2f4dd0e1_fee0882c.jpg',
-    imageAlt: {
-      vi: 'Các vận động viên tập kết hợp tạ ấm, tạ đơn, dây kháng lực và giãn cơ',
-      en: 'Athletes training together with kettlebells, dumbbells, resistance bands and mobility work',
-      ko: '케틀벨, 덤벨, 저항 밴드, 모빌리티 운동을 함께 훈련하는 선수들',
-      zh: '运动员们一起进行壶铃、哑铃、弹力带和柔韧性训练',
-      es: 'Atletas entrenando juntos con pesas rusas, mancuernas, bandas y movilidad',
-      fr: 'Des athlètes s’entraînant avec kettlebells, haltères, élastiques et mobilité',
-    },
+    image: '/images/training-walk.webp',
+    imageAlt: { vi: 'Một phụ nữ xách hai quả tạ đi dưới hàng cọ', en: 'A woman carrying two dumbbells under palm trees', ko: '야자수 아래에서 덤벨 두 개를 들고 걷는 여성', zh: '一位女性提着两只哑铃走在棕榈树下', es: 'Una mujer lleva dos mancuernas bajo las palmeras', fr: 'Une femme porte deux haltères sous les palmiers' },
     focus: '50% 25%',
     eventKinds: ['hyrox', 'triathlon'],
     guideLabel: {
@@ -176,16 +148,9 @@ const SPORT_TABS: SportTab[] = [
       es: 'Deporte social de cancha',
       fr: 'Sport de raquette convivial',
     },
-    image: '/images/ppa/ppa-asia-photo.png',
-    imageAlt: {
-      vi: 'Toàn cảnh sân đấu xanh chật kín khán giả tại giải PPA Tour Asia',
-      en: 'Aerial view of a packed blue stadium court at a PPA Tour Asia tournament',
-      ko: '관중이 가득 찬 PPA 투어 아시아 블루 스타디움 코트 전경',
-      zh: '座无虚席的 PPA 亚洲巡回赛蓝色主球场全景',
-      es: 'Vista aérea de una pista azul llena de público en un torneo PPA Tour Asia',
-      fr: 'Vue d’ensemble d’un court bleu comble lors d’un tournoi PPA Tour Asia',
-    },
-    focus: '50% 48%',
+    image: '/images/pickleball-player.webp',
+    imageAlt: { vi: 'Người chơi pickleball cầm vợt chờ bóng', en: 'A pickleball player waiting for the ball, paddle ready', ko: '패들을 들고 공을 기다리는 피클볼 선수', zh: '手持球拍等待来球的匹克球玩家', es: 'Una jugadora de pickleball espera la bola con la pala lista', fr: 'Une joueuse de pickleball attend la balle, raquette prête' },
+    focus: '50% 14%',
     eventKinds: ['pickleball'],
     guideLabel: {
       vi: 'Trận pickleball đầu tiên',
@@ -199,124 +164,6 @@ const SPORT_TABS: SportTab[] = [
     accent: 'bg-seafoam',
   },
 ];
-
-const POSTER_ART: Record<string, { src: string; focus: string; alt: Text }> = {
-  'trail-marathon-2027': {
-    src: '/assets/aistudio/047e8f4e5cfd46e70f8698e7d4e85c54_74e45f8a.jpg',
-    focus: '50% 20%',
-    alt: {
-      vi: 'Người chạy bộ bên cung đường ven biển và núi xanh',
-      en: 'A runner jogging beside coastal mountains and blue sea',
-      ko: '해안 산과 푸른 바다 옆을 달리는 러너',
-      zh: '一名跑者沿着海岸山峦与蔚蓝大海奔跑',
-      es: 'Un corredor trotando junto a montañas costeras y mar azul',
-      fr: 'Un coureur le long des montagnes côtières et de la mer bleue',
-    },
-  },
-  'hcmc-marathon-2027': {
-    src: '/assets/aistudio/da402191b90f7ba3da7e6ba7b59e501d_f9ca0d53.jpg',
-    focus: '50% 25%',
-    alt: {
-      vi: 'Năm vận động viên cùng bứt tốc trên đường chạy màu xanh',
-      en: 'Five runners sprinting together along a blue athletic track',
-      ko: '파란 육상 트랙을 함께 질주하는 다섯 명의 선수',
-      zh: '五名跑者在蓝色跑道上一同冲刺',
-      es: 'Cinco corredores esprintando juntos por una pista azul',
-      fr: 'Cinq coureurs sprintant ensemble sur une piste bleue',
-    },
-  },
-  'hyrox-bangkok-2027': {
-    src: '/assets/aistudio/84c6a129d3d1a84f5a4be9de2f4dd0e1_fee0882c.jpg',
-    focus: '50% 25%',
-    alt: {
-      vi: 'Các vận động viên hybrid tập sức mạnh và độ dẻo dai',
-      en: 'Hybrid athletes training strength and mobility',
-      ko: '근력과 유연성을 훈련하는 하이브리드 선수들',
-      zh: '进行力量与灵活性训练的混合体能运动员',
-      es: 'Atletas híbridos entrenando fuerza y movilidad',
-      fr: 'Des athlètes hybrides travaillant force et mobilité',
-    },
-  },
-  'ppa-bangkok-2027': {
-    src: '/images/ppa/ppa-bangkok-cover.png',
-    focus: '50% 50%',
-    alt: {
-      vi: 'Ấn phẩm chính thức giải PPA Asia 500 Bangkok Open 2027 với xe tuk-tuk xanh trên đường phố Bangkok',
-      en: 'Official PPA Asia 500 Bangkok Open 2027 visual featuring a branded blue tuk-tuk',
-      ko: 'PPA 아시아 500 방콕 오픈 2027 공식 툭툭 키비주얼',
-      zh: 'PPA 亚洲 500 曼谷公开赛 2027 官方主题视觉',
-      es: 'Imagen oficial del PPA Asia 500 Bangkok Open 2027 con un tuk-tuk azul',
-      fr: 'Visuel officiel du PPA Asia 500 Bangkok Open 2027 avec un tuk-tuk bleu',
-    },
-  },
-  'ppa-manila-2027': {
-    src: '/images/ppa/ppa-manila-kv.jpg',
-    focus: '50% 45%',
-    alt: {
-      vi: 'Áp phích chính thức giải PPA Asia 500 Manila Open 2027',
-      en: 'Official PPA Asia 500 Manila Open 2027 tournament poster',
-      ko: 'PPA 아시아 500 마닐라 오픈 2027 공식 포스터',
-      zh: 'PPA 亚洲 500 马尼拉公开赛 2027 官方海报',
-      es: 'Póster oficial del torneo PPA Asia 500 Manila Open 2027',
-      fr: 'Affiche officielle du tournoi PPA Asia 500 Manila Open 2027',
-    },
-  },
-  'ppa-penang-2027': {
-    src: '/images/ppa/ppa-asia-photo.png',
-    focus: '50% 48%',
-    alt: {
-      vi: 'Sân đấu PPA Tour Asia tại Malaysia với khán đài kín chỗ',
-      en: 'Packed stadium court at a PPA Tour Asia tournament in Malaysia',
-      ko: '말레이시아에서 열린 PPA 투어 아시아 만원 관중 코트',
-      zh: '马来西亚 PPA 亚洲巡回赛座无虚席的主球场',
-      es: 'Pista repleta de público en un torneo PPA Tour Asia en Malasia',
-      fr: 'Court comble lors d’un tournoi PPA Tour Asia en Malaisie',
-    },
-  },
-  'ppa-hcmc-2027': {
-    src: '/images/ppa/ppa-action-hongkong.jpg',
-    focus: '58% 38%',
-    alt: {
-      vi: 'Vận động viên pickleball chuyên nghiệp tung cú đánh trên sân xanh tại PPA Tour Asia',
-      en: 'Pro pickleball player lunging for a shot on the blue court at PPA Tour Asia',
-      ko: 'PPA 투어 아시아 블루 코트에서 샷을 날리는 프로 피클볼 선수',
-      zh: '职业匹克球选手在 PPA 亚洲巡回赛蓝色球场救球挥拍',
-      es: 'Jugador profesional lanzándose por la bola en la pista azul del PPA Tour Asia',
-      fr: 'Joueur professionnel en pleine extension sur le court bleu du PPA Tour Asia',
-    },
-  },
-  'hyrox-singapore-2027': {
-    src: '/assets/aistudio/c74d7129d1b411faf5455d50337bf602_410e83c9.jpg',
-    focus: '50% 18%',
-    alt: {
-      vi: 'Các vận động viên đa năng bứt tốc qua các bài tập',
-      en: 'Multi-sport athletes powering through dynamic movements',
-      ko: '다양한 동작을 힘차게 수행하는 멀티 스포츠 선수들',
-      zh: '全能运动员们充满力量地完成动态训练',
-      es: 'Atletas multidisciplinarios realizando movimientos dinámicos',
-      fr: 'Des athlètes polyvalents en plein effort dynamique',
-    },
-  },
-  'bali-spirit-2027': {
-    src: '/assets/aistudio/20e629d296ef5248eca3d439c3426f93_8eb046f7.jpg',
-    focus: '50% 22%',
-    alt: {
-      vi: 'Một phụ nữ vươn hai tay lên cao bên sóng biển',
-      en: 'A woman reaching both arms upward by ocean waves',
-      ko: '파도 치는 바다 옆에서 두 팔을 높이 뻗은 여성',
-      zh: '一位女性在海浪旁高举双臂',
-      es: 'Una mujer levantando ambos brazos junto a las olas del mar',
-      fr: 'Une femme levant les bras vers le ciel près des vagues',
-    },
-  },
-};
-
-function posterFor(e: WellEvent) {
-  const custom = POSTER_ART[e.id];
-  if (custom) return custom;
-  const fallback = eventImage(e);
-  return { src: fallback.src, focus: fallback.focus, alt: fallback.alt };
-}
 
 function HeartIcon({ filled }: { filled: boolean }) {
   return (
@@ -515,7 +362,7 @@ export default function DisciplineTabs() {
             style={{ scrollbarWidth: 'thin' }}
           >
             {filteredEvents.map((e) => {
-              const poster = posterFor(e);
+              const poster = eventImage(e);
               const isSaved = saved.includes(e.id);
               const theme = KIND_THEME[e.kind];
               return (
@@ -568,7 +415,7 @@ export default function DisciplineTabs() {
                       </h3>
                     </div>
                     <span className="mt-3.5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-deep">
-                      {t({ vi: 'Xem vé sự kiện', en: 'View pass', ko: '패스 보기', zh: '查看详情', es: 'Ver ficha', fr: 'Voir la fiche' })}
+                      {t({ vi: 'Xem chi tiết', en: 'View details', ko: '자세히 보기', zh: '查看详情', es: 'Ver ficha', fr: 'Voir la fiche' })}
                       <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M5 12h14M13 6l6 6-6 6" />
                       </svg>
