@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Calendar, { KIND_THEME } from '../components/Calendar';
 import { sendForm, SendState, StatusLine } from '../components/forms';
 import Newsletter from '../components/Newsletter';
+import PartnerMarquee from '../components/PartnerMarquee';
 import { Go, PageHeader, Title, useLang } from '../components/Site';
 import { CityTile, StoryRow } from '../components/Tiles';
 import { CITIES } from '../data/cities';
@@ -333,6 +334,7 @@ export function AboutPage() {
             ))}
           </div>
         </div>
+        <PartnerMarquee />
         <Newsletter />
       </main>
     </>

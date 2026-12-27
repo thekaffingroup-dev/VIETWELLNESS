@@ -2,6 +2,7 @@ import React from 'react';
 import Calendar from '../components/Calendar';
 import DisciplineTabs from '../components/DisciplineTabs';
 import Newsletter from '../components/Newsletter';
+import PartnerMarquee from '../components/PartnerMarquee';
 import { Hero, Title, useLang } from '../components/Site';
 import { CityTile } from '../components/Tiles';
 import { CITIES } from '../data/cities';
@@ -33,6 +34,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <PartnerMarquee />
 
         <Newsletter />
       </main>
