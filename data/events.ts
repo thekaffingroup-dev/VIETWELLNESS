@@ -2,6 +2,11 @@ import type { Text } from '../utils/routes';
 
 export type Kind = 'running' | 'hyrox' | 'pickleball' | 'wellness' | 'triathlon';
 
+export interface EventSocial {
+  platform: 'facebook' | 'instagram' | 'youtube' | 'tiktok';
+  url: string;
+}
+
 export interface WellEvent {
   id: string;
   /** Year-month-day. For a one-day event, start and end are the same. */
@@ -19,6 +24,8 @@ export interface WellEvent {
   about: Text;
   /** The organiser's own page. */
   url?: string;
+  /** Verified official social media channels for the event or tour. */
+  socials?: EventSocial[];
   /** Optional photo shown in the event details panel. Falls back to the activity default if omitted. */
   image?: string;
   imageAlt?: Text;
@@ -121,10 +128,16 @@ const TRAIL_PHOTO: Pick<WellEvent, 'image' | 'imageAlt' | 'focus'> = {
 };
 
 /** To add an event, copy one block, change the details and keep the list in date order. */
-export const EVENTS: WellEvent[] = [
+const ALL_EVENTS: WellEvent[] = [
   {
     id: 'highlands-trail-2027', start: '2027-01-08', end: '2027-01-10', name: 'Vietnam Highlands Trail by UTMB',
     place: 'Lâm Đồng', country: VN, inVietnam: true, city: 'lam-dong', kind: 'running', confirmed: false,
+    url: 'https://vietnamhighlands.utmb.world/',
+    socials: [
+      { platform: 'facebook', url: 'https://www.facebook.com/VietnamHighlandsTrail' },
+      { platform: 'instagram', url: 'https://www.instagram.com/vietnamhighlandstrail/' },
+      { platform: 'youtube', url: 'https://www.youtube.com/@VietnamHighLandsTrailbyUTMB' },
+    ],
     ...TRAIL_PHOTO,
     about: {
       vi: 'Các cự ly chạy địa hình từ 10 đến 100 km giữa cao nguyên mát mẻ.',
@@ -137,7 +150,12 @@ export const EVENTS: WellEvent[] = [
   },
   {
     id: 'trail-marathon-2027', start: '2027-01-16', end: '2027-01-16', name: 'Vietnam Trail Marathon', short: 'Trail Marathon',
-    place: 'Mộc Châu', country: VN, inVietnam: true, kind: 'running', confirmed: false, url: 'https://vietnamtrailseries.com/trail-marathon/vtm-book-now/',
+    place: 'Mộc Châu', country: VN, inVietnam: true, kind: 'running', confirmed: false,
+    url: 'https://vietnamtrailseries.com/trail-marathon/',
+    socials: [
+      { platform: 'facebook', url: 'https://www.facebook.com/Vietnam-Trail-Marathon-576434752712013/' },
+      { platform: 'instagram', url: 'https://www.instagram.com/vietnamtrailseries/' },
+    ],
     ...TRAIL_PHOTO,
     about: {
       vi: 'Các cự ly từ 5 đến 70 km, qua đồi chè và vườn cây ăn trái.',
@@ -151,6 +169,11 @@ export const EVENTS: WellEvent[] = [
   {
     id: 'hcmc-marathon-2027', start: '2027-01-17', end: '2027-01-17', name: 'Ho Chi Minh City Marathon', short: 'HCMC Marathon',
     place: 'TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: false,
+    url: 'https://hcmcmarathon.com/',
+    socials: [
+      { platform: 'facebook', url: 'https://www.facebook.com/hcmcmarathon/' },
+      { platform: 'instagram', url: 'https://www.instagram.com/hcmcmarathon/' },
+    ],
     image: '/images/event-city-marathon.jpg',
     imageAlt: {
       vi: 'Các vận động viên chạy trên đại lộ rợp bóng cây ở TP.HCM lúc bình minh',
@@ -235,6 +258,12 @@ export const EVENTS: WellEvent[] = [
   {
     id: 'hyrox-hanoi-2027', start: '2027-03-06', end: '2027-03-07', name: 'HYROX Hanoi',
     place: 'Vietnam Exposition Center, Hà Nội', country: VN, inVietnam: true, city: 'ha-noi', kind: 'hyrox', confirmed: false,
+    url: 'https://hyrox.com/event/hyrox-hanoi/',
+    socials: [
+      { platform: 'facebook', url: 'https://www.facebook.com/hyroxworld/' },
+      { platform: 'instagram', url: 'https://www.instagram.com/hyroxworld/' },
+      { platform: 'youtube', url: 'https://www.youtube.com/channel/UCr7h-eYgYlWtwaxD7Fb55cw' },
+    ],
     about: {
       vi: 'Hai ngày thi đấu tại thủ đô: tám chặng chạy, sau mỗi chặng là một trạm bài tập.',
       en: 'Two days of racing in the capital. Run eight times, and finish a workout station after each run.',
@@ -281,6 +310,12 @@ export const EVENTS: WellEvent[] = [
   {
     id: 'da-nang-marathon-2027', start: '2027-03-21', end: '2027-03-21', name: 'Da Nang International Marathon', short: 'Da Nang Marathon',
     place: 'Đà Nẵng', country: VN, inVietnam: true, city: 'da-nang', kind: 'running', confirmed: false,
+    url: 'https://rundanang.com/',
+    socials: [
+      { platform: 'facebook', url: 'https://www.facebook.com/DaNangInternationalMarathon' },
+      { platform: 'instagram', url: 'https://www.instagram.com/rundanang/' },
+      { platform: 'youtube', url: 'https://www.youtube.com/@PulseActive' },
+    ],
     image: '/images/event-coastal-marathon.jpg',
     imageAlt: {
       vi: 'Các vận động viên chạy dọc bờ biển Đà Nẵng lúc bình minh',
@@ -298,7 +333,13 @@ export const EVENTS: WellEvent[] = [
   },
   {
     id: 'ppa-hcmc-2027', start: '2027-03-31', end: '2027-04-04', name: 'PPA Asia Ho Chi Minh City Open',
-    place: 'TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'pickleball', confirmed: false, url: 'https://www.ppatour-asia.com/tournament/2027/ho-chi-minh-city-open-2027/',
+    place: 'TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'pickleball', confirmed: false,
+    url: 'https://www.ppatour-asia.com/tournament/2027/ho-chi-minh-city-open-2027/',
+    socials: [
+      { platform: 'facebook', url: 'https://www.facebook.com/ppatourasia' },
+      { platform: 'instagram', url: 'https://www.instagram.com/ppatourasia/' },
+      { platform: 'youtube', url: 'https://www.youtube.com/@PPATourAsia' },
+    ],
     image: '/images/ppa/ppa-action-hongkong.jpg',
     imageAlt: {
       vi: 'Vận động viên pickleball chuyên nghiệp tung cú đánh trên sân xanh tại PPA Tour Asia',
@@ -339,6 +380,10 @@ export const EVENTS: WellEvent[] = [
   {
     id: 'ironman-da-nang-2027', start: '2027-05-09', end: '2027-05-09', name: 'IRONMAN 70.3 Da Nang', short: 'IRONMAN 70.3',
     place: 'Đà Nẵng', country: VN, inVietnam: true, city: 'da-nang', kind: 'triathlon', confirmed: false,
+    url: 'https://www.ironman.com/races/im703-da-nang',
+    socials: [
+      { platform: 'instagram', url: 'https://www.instagram.com/ironman70.3danang/' },
+    ],
     image: '/images/event-triathlon.jpg',
     imageAlt: {
       vi: 'Các vận động viên ba môn phối hợp đạp xe dọc bờ biển Đà Nẵng',
@@ -372,3 +417,6 @@ export const EVENTS: WellEvent[] = [
     },
   },
 ];
+
+/** Currently focusing strictly on events in Việt Nam. */
+export const EVENTS: WellEvent[] = ALL_EVENTS.filter((e) => e.inVietnam);

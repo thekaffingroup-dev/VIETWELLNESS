@@ -14,12 +14,12 @@ export function pageMeta(route: Route): { title: string; description: string; im
       return page(
         join(COPY.whatsOn),
         t({
-          vi: 'Lịch chạy bộ, HYROX, pickleball, yoga và ba môn phối hợp tại Việt Nam và khắp châu Á, theo từng tháng.',
-          en: 'Running, HYROX, pickleball, yoga and triathlon events in Việt Nam and across Asia, month by month.',
-          ko: '베트남과 아시아 전역의 러닝, HYROX, 피클볼, 요가, 트라이애슬론 일정을 월별로 확인하세요.',
-          zh: '按月查看越南及亚洲各地的跑步、HYROX、匹克球、瑜伽与铁人三项赛事。',
-          es: 'Carreras, HYROX, pickleball, yoga y triatlón en Vietnam y toda Asia, mes a mes.',
-          fr: 'Course, HYROX, pickleball, yoga et triathlon au Vietnam et en Asie, mois par mois.',
+          vi: 'Lịch chạy bộ, HYROX, pickleball, yoga và ba môn phối hợp tại Việt Nam, theo từng tháng.',
+          en: 'Running, HYROX, pickleball, yoga and triathlon events in Việt Nam, month by month.',
+          ko: '베트남 전역의 러닝, HYROX, 피클볼, 요가, 트라이애슬론 일정을 월별로 확인하세요.',
+          zh: '按月查看越南各地的跑步、HYROX、匹克球、瑜伽与铁人三项赛事。',
+          es: 'Carreras, HYROX, pickleball, yoga y triatlón en Vietnam, mes a mes.',
+          fr: 'Course, HYROX, pickleball, yoga et triathlon au Vietnam, mois par mois.',
         }),
       );
     case 'stories': return page(t(COPY.stories), t(COPY.siteDescription));

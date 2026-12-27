@@ -18,13 +18,19 @@ export default function Home() {
 
         <Calendar />
 
-        <section>
-          <div className="pad flex flex-wrap items-end justify-between gap-x-12 gap-y-4 bg-sand py-[clamp(52px,6vw,84px)]">
-            <h2 className="text-[clamp(44px,6vw,84px)] leading-none tracking-[-0.03em]"><Title {...COPY.inTown} /></h2>
-            <p className="max-w-[24em]">{t(COPY.inTownText)}</p>
-          </div>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))]">
-            {CITIES.map((city) => <CityTile key={city.id} city={city} />)}
+        <section className="bg-mist py-14 md:py-20">
+          <div className="mx-auto max-w-[1380px] px-5 md:px-8">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+              <h2 className="text-[clamp(42px,5vw,68px)] leading-[1.01] tracking-[-0.03em]">
+                <Title {...COPY.inTown} />
+              </h2>
+              <p className="max-w-[28em] text-[16px] leading-relaxed text-deep/80 md:text-[17px]">
+                {t(COPY.inTownText)}
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {CITIES.map((city) => <CityTile key={city.id} city={city} />)}
+            </div>
           </div>
         </section>
 

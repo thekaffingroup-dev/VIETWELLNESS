@@ -33,7 +33,7 @@ export function pickText(text: Text, lang: Lang): string {
   return text[lang] || text.en || text.vi;
 }
 
-export type Section = 'events' | 'stories' | 'cities' | 'add' | 'about';
+export type Section = 'learn' | 'events' | 'stories' | 'cities' | 'add' | 'about';
 export type Route =
   | { kind: 'home'; lang: Lang }
   | { kind: Section; lang: Lang }
@@ -41,6 +41,7 @@ export type Route =
   | { kind: 'not-found'; lang: Lang };
 
 const VI_SLUGS: Record<Section, string> = {
+  learn: 'bat-dau',
   events: 'su-kien',
   stories: 'bai-viet',
   cities: 'thanh-pho',
@@ -49,6 +50,7 @@ const VI_SLUGS: Record<Section, string> = {
 };
 
 const INTL_SLUGS: Record<Section, string> = {
+  learn: 'learn',
   events: 'events',
   stories: 'stories',
   cities: 'cities',
