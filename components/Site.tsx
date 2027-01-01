@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { COPY } from '../data/copy';
+import { DISCIPLINES } from '../data/disciplines';
 import { DEFAULT_LANG, LANGS, pathFor, pickText, Route, Text } from '../utils/routes';
 
 interface SiteContext {
@@ -160,6 +161,162 @@ export function LanguageSwitch() {
   );
 }
 
+function SportsDropdown({ activeRoute }: { activeRoute: Route }) {
+  const { lang, t } = useLang();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const isSectionActive = activeRoute.kind === 'sport';
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', onPointer);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onPointer);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className="relative shrink-0">
+      <button
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap py-2 decoration-sun decoration-2 underline-offset-8 transition-colors hover:underline ${
+          isSectionActive || open ? 'text-creme underline' : 'text-white/95 hover:text-creme'
+        }`}
+      >
+        <span>{t(COPY.sports)}</span>
+        <ChevronDown open={open} />
+      </button>
+
+      {open && (
+        <div
+          role="menu"
+          aria-label={t(COPY.sports)}
+          className="absolute left-0 z-50 mt-2 w-52 overflow-hidden rounded-2xl border-2 border-deep bg-white py-1.5 text-deep shadow-[6px_6px_0_#0F3D4A]"
+        >
+          {DISCIPLINES.map((sport, idx) => {
+            const on = activeRoute.kind === 'sport' && activeRoute.id === sport.id;
+            return (
+              <Go
+                key={sport.id}
+                role="menuitem"
+                to={{ kind: 'sport', lang, id: sport.id }}
+                aria-current={on ? 'page' : undefined}
+                onClick={() => setOpen(false)}
+                className={`flex items-center justify-between gap-2 px-4 py-2.5 text-[15px] transition-colors ${
+                  idx > 0 ? 'border-t border-dashed border-deep/15' : ''
+                } ${
+                  on
+                    ? 'bg-sun font-semibold text-deep'
+                    : 'font-medium text-deep/85 hover:bg-mist hover:text-deep'
+                }`}
+              >
+                <span>{t(sport.label)}</span>
+                {on && (
+                  <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-deep" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 13l4 4L19 7" />
+                  </svg>
+                )}
+              </Go>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function EventsDropdown({ active }: { active: string }) {
+  const { lang, t } = useLang();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const isSectionActive = active === 'events' || active === 'clubs' || active === 'coaches';
+
+  const menuItems = [
+    ['events', COPY.events],
+    ['clubs', COPY.clubs],
+    ['coaches', COPY.coaches],
+  ] as const;
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', onPointer);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onPointer);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className="relative shrink-0">
+      <button
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap py-2 decoration-sun decoration-2 underline-offset-8 transition-colors hover:underline ${
+          isSectionActive || open ? 'text-creme underline' : 'text-white/95 hover:text-creme'
+        }`}
+      >
+        <span>{t(COPY.events)}</span>
+        <ChevronDown open={open} />
+      </button>
+
+      {open && (
+        <div
+          role="menu"
+          aria-label={t(COPY.events)}
+          className="absolute right-0 z-50 mt-2 w-48 overflow-hidden rounded-2xl border-2 border-deep bg-white py-1.5 text-deep shadow-[6px_6px_0_#0F3D4A] sm:left-0 sm:right-auto"
+        >
+          {menuItems.map(([kind, label], idx) => {
+            const on = active === kind;
+            return (
+              <Go
+                key={kind}
+                role="menuitem"
+                to={{ kind, lang }}
+                aria-current={on ? 'page' : undefined}
+                onClick={() => setOpen(false)}
+                className={`flex items-center justify-between gap-2 px-4 py-2.5 text-[15px] transition-colors ${
+                  idx > 0 ? 'border-t border-dashed border-deep/15' : ''
+                } ${
+                  on
+                    ? 'bg-sun font-semibold text-deep'
+                    : 'font-medium text-deep/85 hover:bg-mist hover:text-deep'
+                }`}
+              >
+                <span>{t(label)}</span>
+                {on && (
+                  <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-deep" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 13l4 4L19 7" />
+                  </svg>
+                )}
+              </Go>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function Nav() {
   const { route } = useContext(Site);
   const { lang, t } = useLang();
@@ -168,19 +325,18 @@ export function Nav() {
     ['learn', COPY.learn],
     ['stories', COPY.stories],
     ['cities', COPY.cities],
-    ['events', COPY.events],
   ] as const;
   const active = route.kind === 'story' ? 'stories' : route.kind === 'city' ? 'cities' : route.kind;
   return (
     <div
-      className="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4 text-white"
+      className="relative z-40 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4 text-white"
       style={{ paddingInline: 'clamp(20px, 3.4vw, 46px)' }}
     >
       <Go to={{ kind: 'home', lang }} aria-label="Việt Well" className="block py-1.5 text-creme">
         <Boat className="h-9 w-[68px]" />
       </Go>
       <div className="contents md:flex md:items-center md:gap-x-[clamp(14px,2vw,26px)]">
-        <nav aria-label="Menu" className="order-last flex w-full flex-wrap justify-between gap-x-3 text-base font-medium md:order-none md:w-auto md:justify-start md:gap-x-[clamp(14px,2vw,26px)]">
+        <nav aria-label="Menu" className="order-last flex w-full flex-wrap items-center justify-between gap-x-2.5 gap-y-0.5 text-[15px] font-medium sm:gap-x-4 sm:text-base md:order-none md:w-auto md:justify-start md:gap-x-[clamp(14px,2vw,26px)]">
           {items.map(([kind, label]) => (
             <Go
               key={kind}
@@ -193,6 +349,8 @@ export function Nav() {
               {t(label)}
             </Go>
           ))}
+          <SportsDropdown activeRoute={route} />
+          <EventsDropdown active={active} />
         </nav>
         <LanguageSwitch />
       </div>
@@ -234,9 +392,11 @@ export function Hero() {
 /** Top of every other page. */
 export function PageHeader({ children, intro }: { children: React.ReactNode; intro?: string }) {
   return (
-    <header className="relative overflow-hidden border-b-2 border-deep bg-sea text-creme">
-      <img src="/images/sea.webp" alt="" className="absolute inset-0 h-full w-full object-cover object-bottom" />
-      <div className="absolute inset-0 bg-[#0C3846]/50" />
+    <header className="relative border-b-2 border-deep bg-sea text-creme">
+      <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+        <img src="/images/sea.webp" alt="" className="h-full w-full object-cover object-bottom" />
+        <div className="absolute inset-0 bg-[#0C3846]/50" />
+      </div>
       <Nav />
       <div className="relative mx-auto max-w-[1380px] px-5 pb-12 pt-10 md:px-8 md:pb-16 md:pt-14">
         <h1 className="max-w-[14em] text-balance text-[clamp(48px,6.8vw,96px)] leading-[0.98] tracking-[-0.03em]">{children}</h1>

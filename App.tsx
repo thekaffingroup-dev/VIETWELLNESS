@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom';
 import { Footer, Site } from './components/Site';
 import { COPY } from './data/copy';
 import Home from './pages/Home';
-import { AboutPage, AddEventPage, CitiesPage, CityPage, EventsPage, LearnPage, NotFoundPage, StoriesPage, StoryPage } from './pages/Pages';
+import { AboutPage, AddEventPage, CitiesPage, CityPage, ClubsPage, CoachesPage, EventsPage, LearnPage, NotFoundPage, SportPage, StoriesPage, StoryPage } from './pages/Pages';
 import { pageMeta } from './utils/pageMeta';
 import { pickText, resolveRoute, Route } from './utils/routes';
 
@@ -11,7 +11,10 @@ function Page({ route }: { route: Route }) {
   switch (route.kind) {
     case 'home': return <Home />;
     case 'learn': return <LearnPage />;
+    case 'sport': return <SportPage id={route.id} />;
     case 'events': return <EventsPage />;
+    case 'clubs': return <ClubsPage />;
+    case 'coaches': return <CoachesPage />;
     case 'stories': return <StoriesPage />;
     case 'story': return <StoryPage id={route.id} />;
     case 'cities': return <CitiesPage />;

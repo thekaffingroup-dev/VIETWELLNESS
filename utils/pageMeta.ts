@@ -1,5 +1,6 @@
 import { CITIES } from '../data/cities';
 import { COPY } from '../data/copy';
+import { DISCIPLINES } from '../data/disciplines';
 import { STORIES } from '../data/stories';
 import { pickText, Route, Text } from './routes';
 
@@ -10,6 +11,10 @@ export function pageMeta(route: Route): { title: string; description: string; im
   const page = (title: string, description: string, image = '/images/share.jpg') => ({ title: `${title} | Việt Well`, description, image });
   switch (route.kind) {
     case 'home': return { title: `Việt Well | ${t(COPY.tagline)}`, description: t(COPY.siteDescription), image: '/images/share.jpg' };
+    case 'sport': {
+      const sport = DISCIPLINES.find((d) => d.id === route.id)!;
+      return page(t(sport.label), t(sport.intro), sport.image);
+    }
     case 'events':
       return page(
         join(COPY.whatsOn),
@@ -22,6 +27,8 @@ export function pageMeta(route: Route): { title: string; description: string; im
           fr: 'Course, HYROX, pickleball, yoga et triathlon au Vietnam, mois par mois.',
         }),
       );
+    case 'clubs': return page(t(COPY.clubs), t(COPY.clubsText));
+    case 'coaches': return page(t(COPY.coaches), t(COPY.coachesText));
     case 'stories': return page(t(COPY.stories), t(COPY.siteDescription));
     case 'cities': return page(t(COPY.cities), t(COPY.inTownText));
     case 'add': return page(t(COPY.addEvent), t(COPY.addText));

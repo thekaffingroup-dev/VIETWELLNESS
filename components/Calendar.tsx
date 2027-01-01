@@ -99,14 +99,14 @@ const SOCIAL_LABELS: Record<EventSocial['platform'], string> = {
 export function SocialIcon({ platform }: { platform: EventSocial['platform'] }) {
   if (platform === 'facebook') {
     return (
-      <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true" fill="currentColor">
+      <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] shrink-0" aria-hidden="true" fill="currentColor">
         <path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9Z" />
       </svg>
     );
   }
   if (platform === 'instagram') {
     return (
-      <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
+      <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] shrink-0" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
         <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
         <circle cx="12" cy="12" r="4" />
         <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
@@ -115,13 +115,13 @@ export function SocialIcon({ platform }: { platform: EventSocial['platform'] }) 
   }
   if (platform === 'youtube') {
     return (
-      <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true" fill="currentColor">
+      <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] shrink-0" aria-hidden="true" fill="currentColor">
         <path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8ZM10 15.2V8.8L15.4 12 10 15.2Z" />
       </svg>
     );
   }
   return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true" fill="currentColor">
+    <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] shrink-0" aria-hidden="true" fill="currentColor">
       <path d="M16.6 5.8A4.1 4.1 0 0 1 15 2.5h-3v12.8a2.3 2.3 0 1 1-1.6-2.2V10a5.3 5.3 0 1 0 4.6 5.3V9a7 7 0 0 0 4 1.2v-3a4 4 0 0 1-2.4-1.4Z" />
     </svg>
   );
@@ -130,18 +130,18 @@ export function SocialIcon({ platform }: { platform: EventSocial['platform'] }) 
 export function EventSocialLinks({ socials, className = '' }: { socials?: EventSocial[]; className?: string }) {
   if (!socials || socials.length === 0) return null;
   return (
-    <div className={`flex flex-wrap gap-2 ${className}`}>
+    <div className={`flex flex-wrap items-center gap-2 ${className}`}>
       {socials.map((s) => (
         <a
           key={s.platform}
           href={s.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border-2 border-deep bg-white px-3.5 text-[13px] font-semibold text-deep transition-transform duration-150 hover:-translate-y-0.5 hover:bg-sun hover:shadow-[2px_2px_0_#0F3D4A] motion-reduce:transition-none"
+          aria-label={SOCIAL_LABELS[s.platform]}
+          title={SOCIAL_LABELS[s.platform]}
+          className="grid h-10 w-10 place-items-center rounded-full border-2 border-deep bg-white text-deep transition-transform duration-150 hover:-translate-y-0.5 hover:bg-sun hover:shadow-[2px_2px_0_#0F3D4A] motion-reduce:transition-none"
         >
           <SocialIcon platform={s.platform} />
-          <span>{SOCIAL_LABELS[s.platform]}</span>
-          <ArrowUpRight />
         </a>
       ))}
     </div>
@@ -200,6 +200,7 @@ export default function Calendar({ heading = true }: { heading?: boolean }) {
   const [selectedId, setSelectedId] = useState('');
   const [saved, setSaved] = useState<string[]>([]);
   const [justSaved, setJustSaved] = useState('');
+  const [failedImages, setFailedImages] = useState<Record<string, true>>({});
 
   useEffect(() => {
     try {
@@ -362,68 +363,53 @@ export default function Calendar({ heading = true }: { heading?: boolean }) {
             </div>
           </div>
 
-          {/* Tear-off calendar month selector tabs */}
-          {view === 'all' && (
-            <div className="mt-5 flex flex-wrap items-center gap-2.5 border-y-2 border-dashed border-deep/15 py-4">
-              <button
-                type="button"
-                aria-label={t(L.prevMonth)}
-                disabled={monthIndex <= 0}
-                onClick={() => stepMonth(-1)}
-                className="hidden h-11 w-10 shrink-0 place-items-center rounded-xl border-2 sm:grid border-deep bg-white text-deep transition-transform hover:-translate-y-0.5 hover:bg-sun disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:translate-y-0 disabled:hover:bg-white motion-reduce:transition-none"
+          {/* Back-and-forth month stepper */}
+          {view === 'all' && (() => {
+            const activeCount = filteredEvents.filter(
+              (e) => toDay(e.start) < firstDayOf(activeMonth + 1) && toDay(e.end) >= firstDayOf(activeMonth),
+            ).length;
+            return (
+              <div
+                role="group"
+                aria-label={t(COPY.month)}
+                className="mt-5 flex items-center justify-between gap-3 border-y-2 border-dashed border-deep/15 py-4"
               >
-                <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M15 6l-6 6 6 6" />
-                </svg>
-              </button>
+                <button
+                  type="button"
+                  aria-label={t(L.prevMonth)}
+                  disabled={monthIndex <= 0}
+                  onClick={() => stepMonth(-1)}
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border-2 border-deep bg-white text-deep shadow-[3px_3px_0_#0F3D4A] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-sun active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-30 disabled:shadow-none disabled:hover:translate-y-0 disabled:hover:bg-white motion-reduce:transition-none"
+                >
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M15 6l-6 6 6 6" />
+                  </svg>
+                </button>
 
-              <div role="group" aria-label={t(COPY.month)} className="grid flex-1 grid-cols-4 gap-2 sm:flex sm:flex-wrap">
-                {months.map((m) => {
-                  const on = activeMonth === m;
-                  const count = filteredEvents.filter(
-                    (e) => toDay(e.start) < firstDayOf(m + 1) && toDay(e.end) >= firstDayOf(m),
-                  ).length;
-                  return (
-                    <button
-                      key={m}
-                      type="button"
-                      aria-pressed={on}
-                      onClick={() => setActiveMonth(m)}
-                      className={`group flex min-w-0 flex-col sm:min-w-[74px] items-center overflow-hidden rounded-xl border-2 border-deep transition-transform duration-150 motion-reduce:transition-none ${
-                        on
-                          ? '-translate-y-0.5 bg-sun shadow-[3px_3px_0_#0F3D4A]'
-                          : 'bg-white hover:-translate-y-0.5 hover:bg-mist hover:shadow-[3px_3px_0_#0F3D4A]'
-                      }`}
-                    >
-                      <span className={`w-full py-0.5 text-center text-[10px] font-bold tracking-[0.08em] ${on ? 'bg-deep text-sun' : 'bg-deep/10 text-deep/75'}`}>
-                        {shortMonthTag(m, lang)}
-                      </span>
-                      <span className="flex items-baseline gap-1 px-1 py-1.5 text-deep sm:px-2.5">
-                        <span className="font-serif text-[20px] font-semibold leading-none tabular-nums">
-                          {String((m % 12) + 1).padStart(2, '0')}
-                        </span>
-                        <span className="text-[11px] font-semibold tabular-nums text-deep/60">
-                          ·{count}
-                        </span>
-                      </span>
-                    </button>
-                  );
-                })}
+                <div className="flex min-w-0 flex-1 flex-col items-center text-center">
+                  <span className="font-serif text-[26px] font-medium leading-none tracking-[-0.02em] text-deep sm:text-[30px]">
+                    {monthName(activeMonth, lang)}{' '}
+                    <span className="font-sans text-[14px] font-semibold tabular-nums text-sea">{yearOf(activeMonth)}</span>
+                  </span>
+                  <span className="mt-1.5 text-[12px] font-semibold tabular-nums text-deep/65">
+                    {countLabel(activeCount)}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  aria-label={t(L.nextMonth)}
+                  disabled={monthIndex >= months.length - 1}
+                  onClick={() => stepMonth(1)}
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border-2 border-deep bg-white text-deep shadow-[3px_3px_0_#0F3D4A] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-sun active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-30 disabled:shadow-none disabled:hover:translate-y-0 disabled:hover:bg-white motion-reduce:transition-none"
+                >
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M9 6l6 6-6 6" />
+                  </svg>
+                </button>
               </div>
-
-              <button
-                type="button"
-                aria-label={t(L.nextMonth)}
-                disabled={monthIndex >= months.length - 1}
-                onClick={() => stepMonth(1)}
-                className="hidden h-11 w-10 shrink-0 place-items-center rounded-xl border-2 sm:grid border-deep bg-white text-deep transition-transform hover:-translate-y-0.5 hover:bg-sun disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:translate-y-0 disabled:hover:bg-white motion-reduce:transition-none"
-              >
-                <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M9 6l6 6-6 6" />
-                </svg>
-              </button>
-            </div>
-          )}
+            );
+          })()}
 
           {/* Sport filter chips */}
           <div role="group" aria-label={t(COPY.activity)} className="mt-4 flex flex-wrap gap-2">
@@ -460,12 +446,14 @@ export default function Calendar({ heading = true }: { heading?: boolean }) {
           <div className="mt-5 space-y-6">
             {groupedByMonth.map(({ month, year, events }) => (
               <div key={month}>
-                <div className="mb-3 flex items-baseline justify-between gap-2 px-1">
-                  <h4 className="font-serif text-[24px] font-medium leading-none tracking-[-0.02em] text-deep">
-                    {monthName(month, lang)} <span className="font-sans text-[13px] font-semibold tabular-nums text-deep/55">{year}</span>
-                  </h4>
-                  <span className="text-[12px] font-semibold tabular-nums text-deep/65">{countLabel(events.length)}</span>
-                </div>
+                {view === 'saved' && (
+                  <div className="mb-3 flex items-baseline justify-between gap-2 px-1">
+                    <h4 className="font-serif text-[24px] font-medium leading-none tracking-[-0.02em] text-deep">
+                      {monthName(month, lang)} <span className="font-sans text-[13px] font-semibold tabular-nums text-deep/55">{year}</span>
+                    </h4>
+                    <span className="text-[12px] font-semibold tabular-nums text-deep/65">{countLabel(events.length)}</span>
+                  </div>
+                )}
 
                 <div className="space-y-3">
                   {events.map((e) => {
@@ -594,15 +582,24 @@ export default function Calendar({ heading = true }: { heading?: boolean }) {
 
                 {/* Clean framed photo */}
                 <div className="p-5 pb-0">
-                  <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl border-2 border-deep bg-deep/10">
-                    <img
-                      key={selected.id}
-                      src={photo.src}
-                      alt={t(photo.alt)}
-                      referrerPolicy="no-referrer"
-                      style={{ objectPosition: photo.focus }}
-                      className="block h-full w-full object-cover"
-                    />
+                  <div className={`aspect-[16/10] w-full overflow-hidden rounded-2xl border-2 border-deep ${photo && !failedImages[photo.src] ? 'bg-deep/10' : theme.soft}`}>
+                    {photo && !failedImages[photo.src] ? (
+                      <img
+                        key={selected.id}
+                        src={photo.src}
+                        alt={t(photo.alt)}
+                        referrerPolicy="no-referrer"
+                        style={{ objectPosition: photo.focus }}
+                        onError={() => setFailedImages((prev) => ({ ...prev, [photo.src]: true }))}
+                        className="block h-full w-full object-cover"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center text-deep">
+                        <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-sea">{t(KINDS[selected.kind])}</span>
+                        <span className="mt-2 text-balance font-serif text-[clamp(22px,2.4vw,30px)] font-medium leading-tight">{selected.name}</span>
+                        {selected.place && <span className="mt-2 text-[13px] font-semibold text-deep/70">{selected.place}</span>}
+                      </div>
+                    )}
                   </div>
                 </div>
 

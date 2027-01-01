@@ -1,169 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { COPY } from '../data/copy';
-import { eventImage, EVENTS, Kind, KINDS, WellEvent } from '../data/events';
+import { DISCIPLINES } from '../data/disciplines';
+import { eventImage, EVENTS, KINDS, WellEvent } from '../data/events';
 import { dateRange, toDay, today } from '../utils/dates';
-import type { Lang, Route, Text } from '../utils/routes';
+import type { SportId } from '../utils/routes';
 import { EventSocialLinks, KIND_THEME, placeOf } from './Calendar';
 import { Go, useLang } from './Site';
 
-type TabId = 'all' | 'running' | 'pilates-yoga' | 'hybrid-hyrox' | 'pickleball';
-type SportTabId = Exclude<TabId, 'all'>;
+type TabId = 'all' | SportId;
 
 const SAVED_KEY = 'vietwell-saved-events';
-
-interface SportTab {
-  id: SportTabId;
-  label: Text;
-  kicker: Text;
-  image: string;
-  imageAlt: Text;
-  focus: string;
-  eventKinds: Kind[];
-  guideLabel: Text;
-  guideRoute: (lang: Lang) => Route;
-  guideImage?: string;
-  guideImageAlt?: Text;
-  guideFocus?: string;
-  accent: string;
-}
-
-const SPORT_TABS: SportTab[] = [
-  {
-    id: 'running',
-    label: {
-      vi: 'Chạy bộ',
-      en: 'Running',
-      ko: '러닝',
-      zh: '跑步',
-      es: 'Running',
-      fr: 'Course',
-    },
-    kicker: {
-      vi: 'Đường phố, sân & địa hình',
-      en: 'Road, track & trail',
-      ko: '로드, 트랙 & 트레일',
-      zh: '公路、跑道与越野',
-      es: 'Asfalto, pista y trail',
-      fr: 'Route, piste & trail',
-    },
-    image: '/images/event-coastal-marathon.webp',
-    imageAlt: { vi: 'Nhóm chạy bộ dọc bờ biển lúc bình minh', en: 'A group running beside the sea at sunrise', ko: '해 뜰 무렵 바닷가를 달리는 사람들', zh: '日出时分在海边跑步的人们', es: 'Un grupo corre junto al mar al amanecer', fr: 'Un groupe court au bord de la mer au lever du soleil' },
-    focus: '50% 35%',
-    eventKinds: ['running'],
-    guideLabel: {
-      vi: 'Xem tất cả giải chạy',
-      en: 'Explore all running events',
-      ko: '모든 러닝 대회 보기',
-      zh: '查看所有跑步赛事',
-      es: 'Ver todas las carreras',
-      fr: 'Voir toutes les courses',
-    },
-    guideRoute: (lang) => ({ kind: 'events', lang }),
-    accent: 'bg-sun',
-  },
-  {
-    id: 'pilates-yoga',
-    label: {
-      vi: 'Pilates & Yoga',
-      en: 'Pilates & Yoga',
-      ko: '필라테스 & 요가',
-      zh: '普拉提与瑜伽',
-      es: 'Pilates y Yoga',
-      fr: 'Pilates & Yoga',
-    },
-    kicker: {
-      vi: 'Dẻo dai & hơi thở',
-      en: 'Mobility & breath',
-      ko: '유연성 & 호흡',
-      zh: '柔韧与呼吸',
-      es: 'Movilidad y respiración',
-      fr: 'Mobilité & respiration',
-    },
-    image: '/images/event-wellness.webp',
-    imageAlt: { vi: 'Lớp yoga trong nhà tre giữa vườn cây', en: 'A yoga class in a bamboo pavilion among trees', ko: '나무로 둘러싸인 대나무 정자에서의 요가 수업', zh: '林间竹亭里的瑜伽课', es: 'Clase de yoga en un pabellón de bambú entre árboles', fr: 'Cours de yoga dans un pavillon de bambou au milieu des arbres' },
-    focus: '50% 50%',
-    eventKinds: ['wellness'],
-    guideLabel: {
-      vi: 'Giãn cơ nhẹ buổi sáng',
-      en: 'A gentle morning stretch',
-      ko: '가벼운 아침 스트레칭',
-      zh: '轻柔晨间伸展',
-      es: 'Estiramiento suave de mañana',
-      fr: 'Étirement doux du matin',
-    },
-    guideRoute: (lang) => ({ kind: 'story', lang, id: 'stretch' }),
-    guideImage: '/images/paddleboard-stretch.webp',
-    guideImageAlt: { vi: 'Một phụ nữ giãn cơ trên ván trong nắng ấm', en: 'A woman stretching on a board in warm light', ko: '따뜻한 햇살 아래 보드 위에서 스트레칭하는 여성', zh: '一位女性在温暖阳光下于桨板上伸展', es: 'Una mujer se estira sobre una tabla con luz cálida', fr: 'Une femme s’étire sur une planche dans une lumière chaude' },
-    guideFocus: '50% 25%',
-    accent: 'bg-sun',
-  },
-  {
-    id: 'hybrid-hyrox',
-    label: {
-      vi: 'Hybrid & HYROX',
-      en: 'Hybrid & HYROX',
-      ko: '하이브리드 & HYROX',
-      zh: '混合体能与 HYROX',
-      es: 'Híbrido y HYROX',
-      fr: 'Hybride & HYROX',
-    },
-    kicker: {
-      vi: 'Sức mạnh & sức bền',
-      en: 'Strength & endurance',
-      ko: '근력 & 지구력',
-      zh: '力量与耐力',
-      es: 'Fuerza y resistencia',
-      fr: 'Force & endurance',
-    },
-    image: '/images/training-walk.webp',
-    imageAlt: { vi: 'Một phụ nữ xách hai quả tạ đi dưới hàng cọ', en: 'A woman carrying two dumbbells under palm trees', ko: '야자수 아래에서 덤벨 두 개를 들고 걷는 여성', zh: '一位女性提着两只哑铃走在棕榈树下', es: 'Una mujer lleva dos mancuernas bajo las palmeras', fr: 'Une femme porte deux haltères sous les palmiers' },
-    focus: '50% 25%',
-    eventKinds: ['hyrox', 'triathlon'],
-    guideLabel: {
-      vi: 'Chuẩn bị cho HYROX Hà Nội',
-      en: 'Getting ready for HYROX Hanoi',
-      ko: 'HYROX 하노이 준비하기',
-      zh: '备战 HYROX 河内站',
-      es: 'Preparándose para HYROX Hanói',
-      fr: 'Se préparer pour HYROX Hanoï',
-    },
-    guideRoute: (lang) => ({ kind: 'story', lang, id: 'hyrox' }),
-    accent: 'bg-aqua',
-  },
-  {
-    id: 'pickleball',
-    label: {
-      vi: 'Pickleball',
-      en: 'Pickleball',
-      ko: '피클볼',
-      zh: '匹克球',
-      es: 'Pickleball',
-      fr: 'Pickleball',
-    },
-    kicker: {
-      vi: 'Thể thao sân đấu kết nối',
-      en: 'Social court sport',
-      ko: '소셜 코트 스포츠',
-      zh: '社交球场运动',
-      es: 'Deporte social de cancha',
-      fr: 'Sport de raquette convivial',
-    },
-    image: '/images/pickleball-player.webp',
-    imageAlt: { vi: 'Người chơi pickleball cầm vợt chờ bóng', en: 'A pickleball player waiting for the ball, paddle ready', ko: '패들을 들고 공을 기다리는 피클볼 선수', zh: '手持球拍等待来球的匹克球玩家', es: 'Una jugadora de pickleball espera la bola con la pala lista', fr: 'Une joueuse de pickleball attend la balle, raquette prête' },
-    focus: '50% 14%',
-    eventKinds: ['pickleball'],
-    guideLabel: {
-      vi: 'Trận pickleball đầu tiên',
-      en: 'Your first pickleball game',
-      ko: '첫 피클볼 경기 가이드',
-      zh: '你的第一场匹克球',
-      es: 'Tu primer partido de pickleball',
-      fr: 'Votre première partie de pickleball',
-    },
-    guideRoute: (lang) => ({ kind: 'story', lang, id: 'pickleball' }),
-    accent: 'bg-seafoam',
-  },
-];
 
 function HeartIcon({ filled }: { filled: boolean }) {
   return (
@@ -186,6 +32,7 @@ export default function DisciplineTabs() {
   const [activeTab, setActiveTab] = useState<TabId>('all');
   const [selectedEvent, setSelectedEvent] = useState<WellEvent | null>(null);
   const [saved, setSaved] = useState<string[]>([]);
+  const [failedImages, setFailedImages] = useState<Record<string, true>>({});
   const railRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -209,7 +56,7 @@ export default function DisciplineTabs() {
   };
 
   const upcoming = useMemo(() => EVENTS.filter((e) => e.inVietnam && toDay(e.end) >= today()), []);
-  const activeSport = SPORT_TABS.find((tab) => tab.id === activeTab);
+  const activeSport = DISCIPLINES.find((tab) => tab.id === activeTab);
   const filteredEvents = useMemo(
     () => (activeSport ? upcoming.filter((e) => activeSport.eventKinds.includes(e.kind)) : upcoming),
     [activeSport, upcoming],
@@ -226,10 +73,6 @@ export default function DisciplineTabs() {
     rail.scrollBy({ left: dir === 'left' ? -amount : amount, behavior: 'smooth' });
   };
 
-  const selectSportTab = (id: SportTabId) => {
-    setActiveTab((prev) => (prev === id ? 'all' : id));
-  };
-
   return (
     <>
       <section
@@ -237,55 +80,36 @@ export default function DisciplineTabs() {
         className="bg-mist pb-6 pt-10 md:pt-14"
       >
         <div className="mx-auto max-w-[1380px] px-5 md:px-8">
-          <div
-            role="tablist"
-            aria-label={t({ vi: 'Chọn bộ môn', en: 'Choose a sport', ko: '종목 선택', zh: '选择运动项目', es: 'Elegir un deporte', fr: 'Choisir un sport' })}
-            className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5"
-          >
-            {SPORT_TABS.map((tab) => {
-              const isSelected = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  id={`discipline-tab-${tab.id}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  aria-controls="highlight-events-carousel"
-                  onClick={() => selectSportTab(tab.id)}
-                  className={`group flex flex-col overflow-hidden rounded-3xl border-2 border-deep bg-white text-left transition-transform duration-150 focus-visible:z-10 motion-reduce:transition-none ${
-                    isSelected
-                      ? '-translate-y-1 shadow-[7px_7px_0_#0F3D4A]'
-                      : 'shadow-[4px_4px_0_#0F3D4A] hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#0F3D4A]'
-                  }`}
-                >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden border-b-2 border-deep bg-deep/10">
-                    <img
-                      src={tab.image}
-                      alt={t(tab.imageAlt)}
-                      referrerPolicy="no-referrer"
-                      style={{ objectPosition: tab.focus }}
-                      className={`block h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${
-                        isSelected ? 'scale-105' : ''
-                      }`}
-                    />
-                  </div>
-                  <div className={`flex flex-1 flex-col justify-between gap-1 px-4 py-3.5 transition-colors md:px-5 md:py-4 ${isSelected ? tab.accent : 'bg-white group-hover:bg-foam/60'}`}>
-                    <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-sea">
-                      {t(tab.kicker)}
-                    </span>
-                    <span className="flex items-center justify-between gap-2 font-serif text-[clamp(21px,2vw,27px)] font-medium leading-[1.08] tracking-[-0.02em] text-deep">
-                      <span>{t(tab.label)}</span>
-                      {isSelected && (
-                        <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-deep" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M5 13l4 4L19 7" />
-                        </svg>
-                      )}
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
+          <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4 lg:gap-5">
+            {DISCIPLINES.map((tab) => (
+              <Go
+                key={tab.id}
+                id={`discipline-tab-${tab.id}`}
+                to={{ kind: 'sport', lang, id: tab.id }}
+                className="group flex flex-col overflow-hidden rounded-2xl border-2 border-deep bg-white text-left shadow-[3px_3px_0_#0F3D4A] transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#0F3D4A] focus-visible:z-10 motion-reduce:transition-none md:rounded-3xl md:shadow-[4px_4px_0_#0F3D4A] md:hover:shadow-[6px_6px_0_#0F3D4A]"
+              >
+                <div className="relative hidden aspect-[16/10] w-full overflow-hidden border-b-2 border-deep bg-deep/10 md:block">
+                  <img
+                    src={tab.image}
+                    alt={t(tab.imageAlt)}
+                    referrerPolicy="no-referrer"
+                    style={{ objectPosition: tab.focus }}
+                    className="block h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col justify-center gap-0.5 bg-white px-4 py-3.5 transition-colors group-hover:bg-foam/60 md:justify-between md:gap-1 md:px-5 md:py-4">
+                  <span className="hidden text-[11px] font-bold uppercase tracking-[0.08em] text-sea sm:block">
+                    {t(tab.kicker)}
+                  </span>
+                  <span className="flex items-center justify-between gap-2 font-serif text-[clamp(18px,2vw,27px)] font-medium leading-[1.1] tracking-[-0.02em] text-deep">
+                    <span>{t(tab.label)}</span>
+                    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-deep/70 transition-transform group-hover:translate-x-0.5 group-hover:text-deep md:h-5 md:w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
+                </div>
+              </Go>
+            ))}
           </div>
         </div>
       </section>
@@ -315,7 +139,7 @@ export default function DisciplineTabs() {
                 >
                   {t({ vi: 'Tất cả', en: 'All', ko: '전체', zh: '全部', es: 'Todos', fr: 'Tous' })}
                 </button>
-                {SPORT_TABS.map((tab) => {
+                {DISCIPLINES.map((tab) => {
                   const on = activeTab === tab.id;
                   return (
                     <button
@@ -386,15 +210,23 @@ export default function DisciplineTabs() {
 
                   {/* Framed poster photo */}
                   <div className="p-3.5 pb-0">
-                    <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl border-2 border-deep bg-deep/10">
-                      <img
-                        src={poster.src}
-                        alt={t(poster.alt)}
-                        loading="lazy"
-                        referrerPolicy="no-referrer"
-                        style={{ objectPosition: poster.focus }}
-                        className="block h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
+                    <div className={`aspect-[4/3] w-full overflow-hidden rounded-2xl border-2 border-deep ${poster && !failedImages[poster.src] ? 'bg-deep/10' : theme.soft}`}>
+                      {poster && !failedImages[poster.src] ? (
+                        <img
+                          src={poster.src}
+                          alt={t(poster.alt)}
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          style={{ objectPosition: poster.focus }}
+                          onError={() => setFailedImages((prev) => ({ ...prev, [poster.src]: true }))}
+                          className="block h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full flex-col items-center justify-center p-4 text-center text-deep">
+                          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-sea">{t(KINDS[e.kind])}</span>
+                          <span className="mt-1.5 text-balance font-serif text-[20px] font-medium leading-tight">{e.short || e.name}</span>
+                        </div>
+                      )}
                     </div>
                   </div>
 
@@ -518,14 +350,23 @@ export default function DisciplineTabs() {
                 </button>
               </div>
               <div className="p-5 pb-0">
-                <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl border-2 border-deep bg-deep/10">
-                  <img
-                    src={photo.src}
-                    alt={t(photo.alt)}
-                    referrerPolicy="no-referrer"
-                    style={{ objectPosition: photo.focus }}
-                    className="block h-full w-full object-cover"
-                  />
+                <div className={`aspect-[16/10] w-full overflow-hidden rounded-2xl border-2 border-deep ${photo && !failedImages[photo.src] ? 'bg-deep/10' : theme.soft}`}>
+                  {photo && !failedImages[photo.src] ? (
+                    <img
+                      src={photo.src}
+                      alt={t(photo.alt)}
+                      referrerPolicy="no-referrer"
+                      style={{ objectPosition: photo.focus }}
+                      onError={() => setFailedImages((prev) => ({ ...prev, [photo.src]: true }))}
+                      className="block h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center text-deep">
+                      <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-sea">{t(KINDS[selectedEvent.kind])}</span>
+                      <span className="mt-2 text-balance font-serif text-[28px] font-medium leading-tight">{selectedEvent.name}</span>
+                      {selectedEvent.place && <span className="mt-2 text-[13px] font-semibold text-deep/70">{selectedEvent.place}</span>}
+                    </div>
+                  )}
                 </div>
               </div>
               <div className="relative my-5 flex items-center" aria-hidden="true">
