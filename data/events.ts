@@ -134,28 +134,32 @@ const COAST_PHOTO: Pick<WellEvent, 'image' | 'imageAlt' | 'focus'> = {
 const ALL_EVENTS: WellEvent[] = [
   {
     id: 'khoi-song-2027', start: '2027-01-03', end: '2027-01-03', name: 'Khơi Sóng Bình Minh',
-    place: 'Vũng Tàu, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: false,
-    listing: 'https://runzone.vn/lich-giai-chay/khoi-song-binh-minh/',
+    place: 'Vũng Tàu, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: true,
+    url: 'https://www.facebook.com/khoisongbinhminh/',
+    socials: [{ platform: 'facebook', url: 'https://www.facebook.com/khoisongbinhminh/' }],
     ...COAST_PHOTO,
     about: { vi: 'Giải chạy đầu năm bên biển, cự ly 5, 10 và 21 km.', en: 'A new-year race by the sea, with 5, 10 and 21 km distances.', ko: '바닷가에서 열리는 새해 대회, 5·10·21km.', zh: '海边的新年赛事，设 5、10 和 21 公里。', es: 'Carrera de Año Nuevo junto al mar: 5, 10 y 21 km.', fr: 'Course du Nouvel An au bord de la mer : 5, 10 et 21 km.' },
   },
   {
     id: 'bac-ninh-legacy-2027', start: '2027-01-10', end: '2027-01-10', name: 'Bắc Ninh Legacy Marathon',
-    place: 'Bắc Ninh', country: VN, inVietnam: true, kind: 'running', confirmed: false,
-    listing: 'https://runzone.vn/lich-giai-chay/bac-ninh-legacy-marathon/',
+    place: 'Bắc Ninh', country: VN, inVietnam: true, kind: 'running', confirmed: true,
+    url: 'https://legacymarathon.com/',
+    socials: [{ platform: 'facebook', url: 'https://www.facebook.com/bacninhlegacymarathon/' }],
     about: { vi: 'Giải chạy đường phố với cự ly 5, 10, 21 và 42 km.', en: 'A road race with 5, 10, 21 and 42 km distances.', ko: '5, 10, 21, 42km 로드 레이스.', zh: '公路赛，设 5、10、21 和 42 公里。', es: 'Carrera en ruta de 5, 10, 21 y 42 km.', fr: 'Course sur route de 5, 10, 21 et 42 km.' },
   },
   {
     id: 'mang-den-ultra-2027', start: '2027-01-15', end: '2027-01-17', name: 'Măng Đen Ultra Trail',
-    place: 'Măng Đen, Quảng Ngãi', country: VN, inVietnam: true, kind: 'running', confirmed: false,
-    listing: 'https://runzone.vn/lich-giai-chay/mang-den-ultra-trail/',
+    place: 'Măng Đen, Quảng Ngãi', country: VN, inVietnam: true, kind: 'running', confirmed: true,
+    url: 'https://www.facebook.com/mangdenultratrail/',
+    socials: [{ platform: 'facebook', url: 'https://www.facebook.com/mangdenultratrail/' }],
     ...TRAIL_PHOTO,
     about: { vi: 'Giải chạy địa hình giữa rừng thông, cự ly từ 15 đến 100 km.', en: 'A trail race among pine forests, from 15 to 100 km.', ko: '소나무 숲을 달리는 15~100km 트레일.', zh: '穿越松林的越野赛，距离 15 至 100 公里。', es: 'Trail entre pinares, de 15 a 100 km.', fr: 'Trail au milieu des pins, de 15 à 100 km.' },
   },
   {
     id: 'tet-run-south-2027', start: '2027-01-24', end: '2027-01-24', name: 'Tết Run Miền Nam',
-    place: 'Vinhomes Grand Park, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: false,
-    listing: 'https://runzone.vn/lich-giai-chay/tet-run-mien-nam/',
+    place: 'Vinhomes Grand Park, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: true,
+    url: 'https://www.facebook.com/TetRunMN/',
+    socials: [{ platform: 'facebook', url: 'https://www.facebook.com/TetRunMN/' }],
     about: { vi: 'Giải bán marathon trước Tết.', en: 'A half marathon just before Tết.', ko: '뗏 명절 직전에 열리는 하프 마라톤.', zh: '春节前的半程马拉松。', es: 'Media maratón justo antes del Tết.', fr: 'Un semi-marathon juste avant le Têt.' },
   },
   {
@@ -172,8 +176,9 @@ const ALL_EVENTS: WellEvent[] = [
   },
   {
     id: 'den-hung-2027', start: '2027-03-07', end: '2027-03-07', name: 'Đền Hùng Marathon',
-    place: 'Đền Hùng, Phú Thọ', country: VN, inVietnam: true, kind: 'running', confirmed: false,
-    listing: 'https://www.thegioichaybo.vn/blogs/giai-chay/tong-hop-giai-chay-bo-2027',
+    place: 'Đền Hùng, Phú Thọ', country: VN, inVietnam: true, kind: 'running', confirmed: true,
+    url: 'https://www.facebook.com/denhungmarathon/',
+    socials: [{ platform: 'facebook', url: 'https://www.facebook.com/denhungmarathon/' }],
     about: { vi: 'Giải chạy tại vùng đất Tổ, từ cự ly ngắn đến marathon.', en: 'A race at the Hùng Kings’ Temple site, from short runs to a full marathon.', ko: '흥왕 사당 일대에서 열리는 대회, 단거리부터 풀코스까지.', zh: '在雄王庙一带举行，从短程到全程马拉松。', es: 'Carrera junto al templo de los reyes Hùng, de distancias cortas a maratón.', fr: 'Course sur le site du temple des rois Hùng, du court au marathon.' },
   },
   {
@@ -186,7 +191,8 @@ const ALL_EVENTS: WellEvent[] = [
   {
     id: 'ha-giang-ultra-2027', start: '2027-03-12', end: '2027-03-14', name: 'Ultra Trail Hà Giang',
     place: 'Mèo Vạc, Tuyên Quang', country: VN, inVietnam: true, kind: 'running', confirmed: false,
-    listing: 'https://runzone.vn/lich-giai-chay/ha-giang-ultra-trail/',
+    url: 'https://ultratrail.vn/',
+    socials: [{ platform: 'facebook', url: 'https://www.facebook.com/RaceJungle/' }],
     ...TRAIL_PHOTO,
     about: { vi: 'Giải chạy địa hình trên cao nguyên đá phía Bắc, có cả cự ly ngắn và siêu dài.', en: 'A trail race on the northern stone plateau, with both short and ultra distances.', ko: '북부 돌 고원에서 열리는 트레일, 단거리부터 울트라까지.', zh: '在北部石头高原举行的越野赛，短程与超长距离皆有。', es: 'Trail en la meseta rocosa del norte, con distancias cortas y ultra.', fr: 'Trail sur le plateau de pierre du Nord, du court à l’ultra.' },
   },
@@ -198,14 +204,16 @@ const ALL_EVENTS: WellEvent[] = [
   },
   {
     id: 'tien-phong-2027', start: '2027-03-21', end: '2027-03-21', name: 'Tiền Phong Marathon',
-    place: 'Bắc Giang, Bắc Ninh', country: VN, inVietnam: true, kind: 'running', confirmed: false,
-    listing: 'https://ticket.irace.vn/giai-vdqg-marathon-va-cu-ly-dai-bao-tien-phong',
+    place: 'Bắc Ninh', country: VN, inVietnam: true, kind: 'running', confirmed: true,
+    url: 'https://tienphongmarathon.vn/',
+    socials: [{ platform: 'facebook', url: 'https://www.facebook.com/tienphongmarathon/' }],
     about: { vi: 'Giải vô địch quốc gia lâu đời, có cự ly 5, 10, 21 và 42 km.', en: 'A long-running national championship with 5, 10, 21 and 42 km distances.', ko: '오랜 전통의 전국 선수권 대회, 5·10·21·42km.', zh: '历史悠久的全国锦标赛，设 5、10、21 和 42 公里。', es: 'Campeonato nacional con larga historia: 5, 10, 21 y 42 km.', fr: 'Championnat national de longue date : 5, 10, 21 et 42 km.' },
   },
   {
     id: 'festrival-2027', start: '2027-03-21', end: '2027-03-21', name: 'Vietnam FesTRIval',
-    place: 'Bàu Trắng, Lâm Đồng', country: VN, inVietnam: true, city: 'lam-dong', kind: 'triathlon', confirmed: false,
-    listing: 'https://runzone.vn/lich-giai-chay/vietnam-festrival/',
+    place: 'Bàu Trắng, Lâm Đồng', country: VN, inVietnam: true, city: 'lam-dong', kind: 'triathlon', confirmed: true,
+    url: 'https://festrival.stopandsports.com/',
+    socials: [{ platform: 'facebook', url: 'https://www.facebook.com/vietnamfestrival/' }],
     about: { vi: 'Ba môn phối hợp bên đồi cát và hồ Bàu Trắng, có nhiều cự ly.', en: 'A triathlon beside the Bàu Trắng dunes and lake, with several distances.', ko: '바우짱 모래 언덕과 호수 옆에서 열리는 트라이애슬론.', zh: '在 Bàu Trắng 沙丘与湖边举行的铁人三项，设多个距离。', es: 'Triatlón junto a las dunas y el lago de Bàu Trắng, con varias distancias.', fr: 'Triathlon près des dunes et du lac de Bàu Trắng, plusieurs distances.' },
   },
   {
@@ -218,6 +226,7 @@ const ALL_EVENTS: WellEvent[] = [
     id: 'dat-thep-trail-2027', start: '2027-01-23', end: '2027-01-24', name: 'Đất Thép City Trail',
     place: 'Củ Chi, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: false,
     listing: 'https://www.thegioichaybo.vn/blogs/giai-chay/tong-hop-giai-chay-bo-2027',
+    socials: [{ platform: 'facebook', url: 'https://www.facebook.com/citytrailseries/' }],
     ...TRAIL_PHOTO,
     about: { vi: 'Các cự ly city trail 7, 10, 21 và 42 km tại Củ Chi.', en: 'City trail distances of 7, 10, 21 and 42 km in Củ Chi.', ko: '꾸찌에서 열리는 7, 10, 21, 42km 시티 트레일.', zh: '在古芝举行的 7、10、21 和 42 公里城市越野跑。', es: 'City trail de 7, 10, 21 y 42 km en Củ Chi.', fr: 'City trail de 7, 10, 21 et 42 km à Củ Chi.' },
   },
@@ -236,8 +245,9 @@ const ALL_EVENTS: WellEvent[] = [
   },
   {
     id: 'lala-trail-2027', start: '2027-03-05', end: '2027-03-07', name: 'Măng Đen LaLa Trail',
-    place: 'Măng Đen, Quảng Ngãi', country: VN, inVietnam: true, kind: 'running', confirmed: false,
-    listing: 'https://www.thegioichaybo.vn/blogs/giai-chay/tong-hop-giai-chay-bo-2027',
+    place: 'Măng Đen, Quảng Ngãi', country: VN, inVietnam: true, kind: 'running', confirmed: true,
+    url: 'https://www.facebook.com/mangdenlalatrail/',
+    socials: [{ platform: 'facebook', url: 'https://www.facebook.com/mangdenlalatrail/' }],
     ...TRAIL_PHOTO,
     about: { vi: 'Các cự ly từ 5 đến 50 km giữa vùng thông mát lành quanh Măng Đen.', en: 'Trails from 5 to 50 km in the cool pine country around Măng Đen.', ko: '서늘한 소나무 숲 망덴에서 즐기는 5~50km 트레일.', zh: '在凉爽的 Măng Đen 松林间举行的 5 至 50 公里越野跑。', es: 'Rutas de 5 a 50 km entre los pinares frescos de Măng Đen.', fr: 'Parcours de 5 à 50 km dans les pinèdes fraîches de Măng Đen.' },
   },
@@ -245,6 +255,7 @@ const ALL_EVENTS: WellEvent[] = [
     id: 'dalat-ultra-2027', start: '2027-03-19', end: '2027-03-21', name: 'Dalat Ultra Trail',
     place: 'Đà Lạt, Lâm Đồng', country: VN, inVietnam: true, city: 'lam-dong', kind: 'running', confirmed: false,
     listing: 'https://www.thegioichaybo.vn/blogs/giai-chay/tong-hop-giai-chay-bo-2027',
+    socials: [{ platform: 'facebook', url: 'https://www.facebook.com/DalatUltraTrail/' }],
     ...TRAIL_PHOTO,
     about: { vi: 'Cuối tuần chạy địa hình trên cao nguyên, cự ly từ 5 đến 160 km.', en: 'A highland trail weekend with distances from 5 to 160 km.', ko: '5km부터 160km까지, 고원에서 즐기는 트레일 주말.', zh: '高原越野周末，距离从 5 到 160 公里。', es: 'Un fin de semana de trail en el altiplano, de 5 a 160 km.', fr: 'Un week-end de trail en altitude, de 5 à 160 km.' },
   },
@@ -267,8 +278,8 @@ const ALL_EVENTS: WellEvent[] = [
     about: { vi: 'Các cự ly chạy địa hình 15, 25 và 35 km trên Núi Dinh.', en: 'Trail distances of 15, 25 and 35 km on Núi Dinh.', ko: '딘산에서 달리는 15, 25, 35km 트레일.', zh: 'Núi Dinh 山上的 15、25 和 35 公里越野跑。', es: 'Trail de 15, 25 y 35 km en Núi Dinh.', fr: 'Trails de 15, 25 et 35 km sur le Núi Dinh.' },
   },
   {
-    id: 'highlands-trail-2027', start: '2027-01-08', end: '2027-01-10', name: 'Vietnam Highlands Trail by UTMB',
-    place: 'Lâm Đồng', country: VN, inVietnam: true, city: 'lam-dong', kind: 'running', confirmed: false,
+    id: 'highlands-trail-2027', start: '2027-01-07', end: '2027-01-10', name: 'Vietnam Highlands Trail by UTMB',
+    place: 'Lâm Đồng', country: VN, inVietnam: true, city: 'lam-dong', kind: 'running', confirmed: true,
     url: 'https://vietnamhighlands.utmb.world/',
     socials: [
       { platform: 'facebook', url: 'https://www.facebook.com/VietnamHighlandsTrail' },
@@ -287,7 +298,7 @@ const ALL_EVENTS: WellEvent[] = [
   },
   {
     id: 'trail-marathon-2027', start: '2027-01-16', end: '2027-01-16', name: 'Vietnam Trail Marathon', short: 'Trail Marathon',
-    place: 'Mộc Châu', country: VN, inVietnam: true, kind: 'running', confirmed: false,
+    place: 'Mộc Châu', country: VN, inVietnam: true, kind: 'running', confirmed: true,
     url: 'https://vietnamtrailseries.com/trail-marathon/',
     socials: [
       { platform: 'facebook', url: 'https://www.facebook.com/Vietnam-Trail-Marathon-576434752712013/' },
@@ -305,7 +316,7 @@ const ALL_EVENTS: WellEvent[] = [
   },
   {
     id: 'hcmc-marathon-2027', start: '2027-01-17', end: '2027-01-17', name: 'Ho Chi Minh City Marathon', short: 'HCMC Marathon',
-    place: 'TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: false,
+    place: 'TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: true,
     url: 'https://hcmcmarathon.com/',
     socials: [
       { platform: 'facebook', url: 'https://www.facebook.com/hcmcmarathon/' },
@@ -415,8 +426,8 @@ const ALL_EVENTS: WellEvent[] = [
     },
   },
   {
-    id: 'da-nang-marathon-2027', start: '2027-03-20', end: '2027-03-21', name: 'Da Nang International Marathon', short: 'Da Nang Marathon',
-    place: 'Đà Nẵng', country: VN, inVietnam: true, city: 'da-nang', kind: 'running', confirmed: false,
+    id: 'da-nang-marathon-2027', start: '2027-03-21', end: '2027-03-21', name: 'Da Nang International Marathon', short: 'Da Nang Marathon',
+    place: 'Đà Nẵng', country: VN, inVietnam: true, city: 'da-nang', kind: 'running', confirmed: true,
     url: 'https://rundanang.com/',
     socials: [
       { platform: 'facebook', url: 'https://www.facebook.com/DaNangInternationalMarathon' },

@@ -24,7 +24,9 @@ Every text has an English version (`en`) and a Vietnamese version (`vi`). Always
 
 The Events tab of "ClubHaus Content Planner" is our first source for new events. Copy them into `data/events.ts`:
 
-- Check each date against a second listing or the organiser. Only one source: set `tentative: true`.
+- When sources disagree, the organiser's own Facebook page wins: the cover picture, intro and newest posts. Check the year, old covers stay up.
+- Add that page under `socials`. Set `confirmed: true` only when the page shows the 2027 date.
+- No Facebook date: check a second listing. Only one source: set `tentative: true`.
 - `url` is only for the organiser's own page. Any other page goes in `listing`.
 - Skip duplicates and weekly club sessions.
 
