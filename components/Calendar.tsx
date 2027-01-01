@@ -7,7 +7,7 @@ import { Go, Title, useLang } from './Site';
 
 type View = 'all' | 'saved';
 
-const MONTHS_SHOWN = 6;
+const MONTHS_SHOWN = 12;
 const SAVED_KEY = 'vietwell-saved-events';
 
 export const KIND_THEME: Record<Kind, { bg: string; soft: string; badge: string }> = {
@@ -370,14 +370,14 @@ export default function Calendar({ heading = true }: { heading?: boolean }) {
                 aria-label={t(L.prevMonth)}
                 disabled={monthIndex <= 0}
                 onClick={() => stepMonth(-1)}
-                className="grid h-11 w-10 shrink-0 place-items-center rounded-xl border-2 border-deep bg-white text-deep transition-transform hover:-translate-y-0.5 hover:bg-sun disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:translate-y-0 disabled:hover:bg-white motion-reduce:transition-none"
+                className="hidden h-11 w-10 shrink-0 place-items-center rounded-xl border-2 sm:grid border-deep bg-white text-deep transition-transform hover:-translate-y-0.5 hover:bg-sun disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:translate-y-0 disabled:hover:bg-white motion-reduce:transition-none"
               >
                 <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M15 6l-6 6 6 6" />
                 </svg>
               </button>
 
-              <div role="group" aria-label={t(COPY.month)} className="flex flex-1 flex-wrap gap-2">
+              <div role="group" aria-label={t(COPY.month)} className="grid flex-1 grid-cols-4 gap-2 sm:flex sm:flex-wrap">
                 {months.map((m) => {
                   const on = activeMonth === m;
                   const count = filteredEvents.filter(
@@ -389,7 +389,7 @@ export default function Calendar({ heading = true }: { heading?: boolean }) {
                       type="button"
                       aria-pressed={on}
                       onClick={() => setActiveMonth(m)}
-                      className={`group flex min-w-[74px] flex-col items-center overflow-hidden rounded-xl border-2 border-deep transition-transform duration-150 motion-reduce:transition-none ${
+                      className={`group flex min-w-0 flex-col sm:min-w-[74px] items-center overflow-hidden rounded-xl border-2 border-deep transition-transform duration-150 motion-reduce:transition-none ${
                         on
                           ? '-translate-y-0.5 bg-sun shadow-[3px_3px_0_#0F3D4A]'
                           : 'bg-white hover:-translate-y-0.5 hover:bg-mist hover:shadow-[3px_3px_0_#0F3D4A]'
@@ -398,7 +398,7 @@ export default function Calendar({ heading = true }: { heading?: boolean }) {
                       <span className={`w-full py-0.5 text-center text-[10px] font-bold tracking-[0.08em] ${on ? 'bg-deep text-sun' : 'bg-deep/10 text-deep/75'}`}>
                         {shortMonthTag(m, lang)}
                       </span>
-                      <span className="flex items-baseline gap-1 px-2.5 py-1.5 text-deep">
+                      <span className="flex items-baseline gap-1 px-1 py-1.5 text-deep sm:px-2.5">
                         <span className="font-serif text-[20px] font-semibold leading-none tabular-nums">
                           {String((m % 12) + 1).padStart(2, '0')}
                         </span>
@@ -416,7 +416,7 @@ export default function Calendar({ heading = true }: { heading?: boolean }) {
                 aria-label={t(L.nextMonth)}
                 disabled={monthIndex >= months.length - 1}
                 onClick={() => stepMonth(1)}
-                className="grid h-11 w-10 shrink-0 place-items-center rounded-xl border-2 border-deep bg-white text-deep transition-transform hover:-translate-y-0.5 hover:bg-sun disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:translate-y-0 disabled:hover:bg-white motion-reduce:transition-none"
+                className="hidden h-11 w-10 shrink-0 place-items-center rounded-xl border-2 sm:grid border-deep bg-white text-deep transition-transform hover:-translate-y-0.5 hover:bg-sun disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:translate-y-0 disabled:hover:bg-white motion-reduce:transition-none"
               >
                 <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M9 6l6 6-6 6" />

@@ -133,6 +133,46 @@ const COAST_PHOTO: Pick<WellEvent, 'image' | 'imageAlt' | 'focus'> = {
 /** To add an event, copy one block and change the details. The site puts them in date order. */
 const ALL_EVENTS: WellEvent[] = [
   {
+    id: 'huu-lung-2027', start: '2027-02-14', end: '2027-02-14', name: 'Hữu Lũng Countryside Run',
+    place: 'Hữu Lũng, Lạng Sơn', country: VN, inVietnam: true, kind: 'running', confirmed: true,
+    url: 'https://www.facebook.com/p/Bac-Son-Ultra-Trail-61556776137177/',
+    socials: [{ platform: 'facebook', url: 'https://www.facebook.com/p/Bac-Son-Ultra-Trail-61556776137177/' }],
+    ...TRAIL_PHOTO,
+    about: { vi: 'Chạy giữa làng quê mùa lễ hội Chợ Mẹt, cự ly 5, 13 và 24 km.', en: 'A country run during the Chợ Mẹt festival, with 5, 13 and 24 km distances.', ko: '쩌맷 축제 기간에 시골길을 달리는 대회, 5·13·24km.', zh: 'Chợ Mẹt 节庆期间的乡村跑，设 5、13 和 24 公里。', es: 'Carrera rural durante la fiesta de Chợ Mẹt: 5, 13 y 24 km.', fr: 'Course à la campagne pendant la fête de Chợ Mẹt : 5, 13 et 24 km.' },
+  },
+  {
+    id: 'kiss-the-rain-2027', start: '2027-07-24', end: '2027-07-24', name: 'Kiss The Rain',
+    place: 'Núi Dinh, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: true,
+    url: 'https://dinh.trailstation.vn/rain',
+    socials: [{ platform: 'facebook', url: 'https://www.facebook.com/profile.php?id=61596199133181' }],
+    ...TRAIL_PHOTO,
+    about: { vi: 'Giải chạy địa hình trên Núi Dinh, cự ly 15, 25 và 40 km.', en: 'A trail race on Núi Dinh, with 15, 25 and 40 km distances.', ko: '딘산에서 열리는 트레일 대회, 15·25·40km.', zh: 'Núi Dinh 山上的越野赛，设 15、25 和 40 公里。', es: 'Trail en Núi Dinh, con distancias de 15, 25 y 40 km.', fr: 'Trail sur le Núi Dinh : 15, 25 et 40 km.' },
+  },
+  {
+    id: 'harvest-moon-2027', start: '2027-08-28', end: '2027-08-28', name: 'Harvest Moon Breaking',
+    place: 'Núi Dinh, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: true,
+    url: 'https://dinh.trailstation.vn/moon',
+    socials: [{ platform: 'facebook', url: 'https://www.facebook.com/profile.php?id=61596199133181' }],
+    ...TRAIL_PHOTO,
+    about: { vi: 'Giải chạy địa hình trên Núi Dinh, cự ly 15, 30, 40 và 50 km.', en: 'A trail race on Núi Dinh, with 15, 30, 40 and 50 km distances.', ko: '딘산에서 열리는 트레일 대회, 15·30·40·50km.', zh: 'Núi Dinh 山上的越野赛，设 15、30、40 和 50 公里。', es: 'Trail en Núi Dinh, con distancias de 15, 30, 40 y 50 km.', fr: 'Trail sur le Núi Dinh : 15, 30, 40 et 50 km.' },
+  },
+  {
+    id: 'dinh-flowers-2027', start: '2027-10-16', end: '2027-10-16', name: 'Dinh Harvest Flowers',
+    place: 'Núi Dinh, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: true,
+    url: 'https://dinh.trailstation.vn/flowers',
+    socials: [{ platform: 'facebook', url: 'https://www.facebook.com/DinhHarvestFlowers' }],
+    ...TRAIL_PHOTO,
+    about: { vi: 'Giải chạy địa hình trên Núi Dinh, cự ly 15, 25 và 40 km.', en: 'A trail race on Núi Dinh, with 15, 25 and 40 km distances.', ko: '딘산에서 열리는 트레일 대회, 15·25·40km.', zh: 'Núi Dinh 山上的越野赛，设 15、25 和 40 公里。', es: 'Trail en Núi Dinh, con distancias de 15, 25 y 40 km.', fr: 'Trail sur le Núi Dinh : 15, 25 et 40 km.' },
+  },
+  {
+    id: 'dinh-final-2027', start: '2027-12-25', end: '2027-12-25', name: 'Dinh Harvest Final',
+    place: 'Núi Dinh, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: true,
+    url: 'https://dinh.trailstation.vn/final',
+    socials: [{ platform: 'facebook', url: 'https://www.facebook.com/profile.php?id=61596199133181' }],
+    ...TRAIL_PHOTO,
+    about: { vi: 'Giải chạy địa hình trên Núi Dinh, cự ly 10, 20, 30, 45 và 75 km.', en: 'A trail race on Núi Dinh, with 10, 20, 30, 45 and 75 km distances.', ko: '딘산에서 열리는 트레일 대회, 10·20·30·45·75km.', zh: 'Núi Dinh 山上的越野赛，设 10、20、30、45 和 75 公里。', es: 'Trail en Núi Dinh, con distancias de 10, 20, 30, 45 y 75 km.', fr: 'Trail sur le Núi Dinh : 10, 20, 30, 45 et 75 km.' },
+  },
+  {
     id: 'khoi-song-2027', start: '2027-01-03', end: '2027-01-03', name: 'Khơi Sóng Bình Minh',
     place: 'Vũng Tàu, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: true,
     url: 'https://www.facebook.com/khoisongbinhminh/',
