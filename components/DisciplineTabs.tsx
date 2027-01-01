@@ -409,6 +409,7 @@ export default function DisciplineTabs() {
                     <div>
                       <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-sea">
                         {t(KINDS[e.kind])} · {e.place || t(e.country)}
+                        {e.tentative && <span className="ml-2 inline-block rounded-full border border-deep bg-white px-2 py-px text-[10px] font-bold normal-case tracking-normal text-deep">{t(COPY.tentative)}</span>}
                       </p>
                       <h3 className="mt-1 font-serif text-[22px] font-medium leading-[1.12] tracking-[-0.015em] text-deep group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
                         {e.name}
@@ -536,9 +537,15 @@ export default function DisciplineTabs() {
                 </h3>
                 <p className="mt-2 text-[15px] font-semibold text-sea">
                   {placeOf(selectedEvent, lang)}
+                  {selectedEvent.tentative && <span className="ml-2 inline-block rounded-full border border-deep bg-white px-2 py-px text-[10px] font-bold normal-case tracking-normal text-deep">{t(COPY.tentative)}</span>}
                 </p>
                 <p className="mb-5 mt-3 text-[15px] leading-relaxed text-deep/85">{t(selectedEvent.about)}</p>
                 <div className="flex flex-wrap gap-2.5 text-[14px]">
+                  {!selectedEvent.url && selectedEvent.listing && (
+                    <a href={selectedEvent.listing} target="_blank" rel="noopener noreferrer" className="btn-line">
+                      {t(COPY.seeListing)}
+                    </a>
+                  )}
                   {selectedEvent.url && (
                     <a
                       href={selectedEvent.url}

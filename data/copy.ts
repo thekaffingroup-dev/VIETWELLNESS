@@ -187,6 +187,8 @@ export const COPY = {
     'Todos los contenidos son solo de referencia general y no sustituyen el consejo médico. Escucha a tu cuerpo y entrena a tu ritmo.',
     'Nos contenus sont donnés à titre informatif et ne remplacent pas un avis médical. Écoutez votre corps et avancez à votre rythme.',
   ),
+  tentative: t('Chờ xác nhận', 'To be confirmed', '확인 중', '待确认', 'Por confirmar', 'À confirmer'),
+  seeListing: t('Xem nguồn tin', 'See the listing', '출처 보기', '查看来源', 'Ver la fuente', 'Voir la source'),
   noTickets: t(
     'Việt Well chỉ chia sẻ thông tin, không bán vé và không nhận thanh toán.',
     'Việt Well only shares information. We don’t sell tickets or take payments.',

@@ -506,6 +506,7 @@ export default function Calendar({ heading = true }: { heading?: boolean }) {
                         >
                           <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-sea">
                             {t(KINDS[e.kind])}
+                            {e.tentative && <span className="ml-2 inline-block rounded-full border border-deep bg-white px-2 py-px text-[10px] font-bold normal-case tracking-normal text-deep">{t(COPY.tentative)}</span>}
                           </span>
                           <span className="mt-0.5 text-pretty font-serif text-[19px] font-medium leading-tight text-deep sm:text-[22px]">
                             {e.name}
@@ -618,6 +619,7 @@ export default function Calendar({ heading = true }: { heading?: boolean }) {
                     <span>{shortMonthTag(mNum, lang)} {compactDay(selected)}, {yearOf(mNum)}</span>
                     <span>·</span>
                     <span>{t(KINDS[selected.kind])}</span>
+                    {selected.tentative && <span className="ml-2 inline-block rounded-full border border-deep bg-white px-2 py-px text-[10px] font-bold normal-case tracking-normal text-deep">{t(COPY.tentative)}</span>}
                   </div>
 
                   <h4 className="mt-2 text-balance font-serif text-[clamp(28px,3vw,36px)] font-medium leading-[1.06] tracking-[-0.025em] text-deep">
@@ -634,6 +636,11 @@ export default function Calendar({ heading = true }: { heading?: boolean }) {
                   </p>
 
                   <div className="mt-5 flex flex-wrap gap-2.5 text-[14px]">
+                    {!selected.url && selected.listing && (
+                      <a href={selected.listing} target="_blank" rel="noopener noreferrer" className="btn-line">
+                        {t(COPY.seeListing)}
+                      </a>
+                    )}
                     {selected.url && (
                       <a
                         href={selected.url}

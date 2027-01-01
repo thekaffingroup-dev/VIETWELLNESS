@@ -20,6 +20,14 @@ Published by The Clubhaus.
 
 Every text has an English version (`en`) and a Vietnamese version (`vi`). Always change both.
 
+## Events from the Content Planner
+
+The Events tab of "ClubHaus Content Planner" is our first source for new events. Copy them into `data/events.ts`:
+
+- Check each date against a second listing or the organiser. Only one source: set `tentative: true`.
+- `url` is only for the organiser's own page. Any other page goes in `listing`.
+- Skip duplicates and weekly club sessions.
+
 ## Before going live
 
 - Check every event date with its organiser, then set `confirmed: true` in `data/events.ts`.
