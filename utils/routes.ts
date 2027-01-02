@@ -33,8 +33,8 @@ export function pickText(text: Text, lang: Lang): string {
   return text[lang] || text.en || text.vi;
 }
 
-export type SportId = 'running' | 'pilates-yoga' | 'hybrid-hyrox' | 'pickleball';
-export const SPORT_IDS: SportId[] = ['running', 'pilates-yoga', 'hybrid-hyrox', 'pickleball'];
+export type SportId = 'running' | 'trail' | 'pilates-yoga' | 'hybrid-hyrox' | 'pickleball';
+export const SPORT_IDS: SportId[] = ['running', 'trail', 'pilates-yoga', 'hybrid-hyrox', 'pickleball'];
 
 export type Section = 'learn' | 'events' | 'clubs' | 'coaches' | 'stories' | 'cities' | 'add' | 'about';
 export type Route =
@@ -69,6 +69,7 @@ const INTL_SLUGS: Record<Section, string> = {
 const SPORT_BASE = { vi: 'bo-mon', intl: 'sports' } as const;
 const SPORT_SLUGS: Record<SportId, { vi: string; intl: string }> = {
   running: { vi: 'chay-bo', intl: 'running' },
+  trail: { vi: 'trail-marathon', intl: 'trail-marathon' },
   'pilates-yoga': { vi: 'pilates-yoga', intl: 'pilates-yoga' },
   'hybrid-hyrox': { vi: 'hybrid-hyrox', intl: 'hybrid-hyrox' },
   pickleball: { vi: 'pickleball', intl: 'pickleball' },

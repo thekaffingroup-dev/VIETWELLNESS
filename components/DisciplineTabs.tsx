@@ -77,13 +77,13 @@ export default function DisciplineTabs() {
       >
         <div className="mx-auto max-w-[1380px] px-3.5 md:px-8">
           <h2 className={`${h2} px-1.5 md:px-0`}>{t(COPY.pickSport)}</h2>
-          <div className="mt-6 grid grid-cols-2 gap-2.5 md:mt-9 md:gap-4 lg:grid-cols-4">
-            {DISCIPLINES.map((tab) => (
+          <div className="mt-6 grid grid-cols-2 gap-2.5 md:mt-9 md:grid-cols-3 md:gap-4 lg:grid-cols-5">
+            {DISCIPLINES.map((tab, i) => (
               <Go
                 key={tab.id}
                 id={`discipline-tab-${tab.id}`}
                 to={{ kind: 'sport', lang, id: tab.id }}
-                className={`group flex flex-col rounded-[28px] p-2.5 md:rounded-[32px] md:p-3 ${tab.accent}`}
+                className={`group flex flex-col rounded-[28px] p-2.5 md:rounded-[32px] md:p-3 ${i === 0 ? 'col-span-2 md:col-span-1' : ''} ${tab.accent}`}
               >
                 <img
                   src={tab.image}
@@ -91,7 +91,7 @@ export default function DisciplineTabs() {
                   referrerPolicy="no-referrer"
                   style={{ objectPosition: tab.focus }}
                   onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
-                  className="block h-[116px] w-full rounded-[20px] object-cover md:h-[230px] md:rounded-[22px]"
+                  className="block h-[116px] w-full rounded-[20px] object-cover md:h-[200px] md:rounded-[22px]"
                 />
                 <span className="flex flex-1 flex-col justify-between gap-4 px-1.5 pb-1.5 pt-3.5 md:gap-7 md:px-3 md:pb-3 md:pt-5">
                   <SportIcon id={tab.id} className="h-11 w-11 md:h-[68px] md:w-[68px]" />

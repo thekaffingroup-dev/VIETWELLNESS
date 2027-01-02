@@ -20,33 +20,19 @@ export interface Discipline {
   accent: string;
 }
 
-/** Shared data for the four sport tabs and their dedicated pages. */
+/** Shared data for the sport tabs and their dedicated pages. */
 export const DISCIPLINES: Discipline[] = [
   {
     id: 'running',
-    label: {
-      vi: 'Chạy bộ',
-      en: 'Running',
-      ko: '러닝',
-      zh: '跑步',
-      es: 'Running',
-      fr: 'Course',
-    },
-    kicker: {
-      vi: 'Đường phố, sân & địa hình',
-      en: 'Road, track & trail',
-      ko: '로드, 트랙 & 트레일',
-      zh: '公路、跑道与越野',
-      es: 'Asfalto, pista y trail',
-      fr: 'Route, piste & trail',
-    },
+    label: { vi: 'Social Run', en: 'Social Run', ko: '소셜 런', zh: '社交跑', es: 'Social Run', fr: 'Social Run' },
+    kicker: { vi: 'Đường phố & cộng đồng', en: 'Road & community', ko: '로드 & 커뮤니티', zh: '公路与社群', es: 'Asfalto y comunidad', fr: 'Route & communauté' },
     intro: {
-      vi: 'Từ giải chạy bình minh ven biển đến cung đường trail cao nguyên và những buổi tập sân cộng đồng khắp Việt Nam.',
-      en: 'From sunrise coastal marathons to highland trail races and welcoming community track sessions across Việt Nam.',
-      ko: '해안 일출 마라톤부터 고원 트레일 러닝, 커뮤니티 트랙 세션까지 베트남의 러닝 일정을 모았습니다.',
-      zh: '从海滨日出马拉松、高地越野赛，到越南各地轻松友好的跑团操场训练。',
-      es: 'Desde maratones al amanecer junto al mar hasta carreras de trail en la montaña y sesiones en pista por todo Vietnam.',
-      fr: 'Des marathons au lever du soleil aux trails en altitude et aux séances sur piste partout au Vietnam.',
+      vi: 'Từ giải chạy bình minh ven biển đến marathon thành phố và những buổi chạy cộng đồng thân thiện khắp Việt Nam.',
+      en: 'From sunrise races by the sea to city marathons and welcoming community runs across Việt Nam.',
+      ko: '해안 일출 레이스부터 도심 마라톤, 누구나 함께하는 커뮤니티 러닝까지 베트남의 일정을 모았습니다.',
+      zh: '从海滨日出赛事、城市马拉松，到越南各地轻松友好的社群跑步。',
+      es: 'Desde carreras al amanecer junto al mar hasta maratones urbanos y carreras comunitarias por todo Vietnam.',
+      fr: 'Des courses au lever du soleil en bord de mer aux marathons urbains et aux sorties conviviales partout au Vietnam.',
     },
     image: '/images/event-coastal-marathon.webp',
     imageAlt: {
@@ -57,19 +43,33 @@ export const DISCIPLINES: Discipline[] = [
       es: 'Un grupo corre junto al mar al amanecer',
       fr: 'Un groupe court au bord de la mer au lever du soleil',
     },
-    focus: '50% 35%',
+    focus: '40% 78%',
     eventKinds: ['running'],
     guideId: 'running',
-    guideLabel: {
-      vi: 'Xem tất cả giải chạy',
-      en: 'Explore all running events',
-      ko: '모든 러닝 대회 보기',
-      zh: '查看所有跑步赛事',
-      es: 'Ver todas las carreras',
-      fr: 'Voir toutes les courses',
-    },
+    guideLabel: { vi: 'Xem các giải Social Run', en: 'Explore Social Run events', ko: '소셜 런 일정 보기', zh: '查看社交跑赛事', es: 'Ver eventos de Social Run', fr: 'Voir les événements Social Run' },
     guideRoute: (lang) => ({ kind: 'sport', lang, id: 'running' }),
     accent: 'bg-run',
+  },
+  {
+    id: 'trail',
+    label: { vi: 'Trail Marathon', en: 'Trail Marathon', ko: '트레일 마라톤', zh: '越野马拉松', es: 'Trail Marathon', fr: 'Trail Marathon' },
+    kicker: { vi: 'Đồi núi & đường rừng', en: 'Hills & forest paths', ko: '산 & 숲길', zh: '山地与林间小径', es: 'Montaña y senderos', fr: 'Collines & sentiers' },
+    intro: {
+      vi: 'Chạy giữa rừng thông, đồi chè và núi cao, với nhiều cự ly từ ngắn đến siêu dài trên khắp Việt Nam.',
+      en: 'Races through pine forests, tea hills and high mountains across Việt Nam, from short distances to ultras.',
+      ko: '소나무 숲과 차밭, 높은 산을 달리는 베트남 트레일 대회. 짧은 거리부터 울트라까지 있습니다.',
+      zh: '穿越松林、茶山与高山的越南越野赛事，从短距离到超长距离都有。',
+      es: 'Carreras entre pinares, colinas de té y montañas por todo Vietnam, desde distancias cortas hasta ultras.',
+      fr: 'Des courses entre pinèdes, collines de thé et montagnes partout au Vietnam, du format court à l’ultra.',
+    },
+    image: '/images/event-trail-highlands.webp',
+    imageAlt: { vi: 'Hai người chạy trên đường mòn giữa rừng lúc bình minh', en: 'Two trail runners on a forest path at sunrise', ko: '해 뜰 무렵 숲길을 달리는 두 트레일 러너', zh: '日出时分在林间小径奔跑的两位越野跑者', es: 'Dos corredores de trail en un sendero del bosque al amanecer', fr: 'Deux traileurs sur un sentier forestier au lever du soleil' },
+    focus: '62% 74%',
+    eventKinds: ['trail'],
+    guideId: 'running',
+    guideLabel: { vi: 'Xem các giải Trail Marathon', en: 'Explore Trail Marathon events', ko: '트레일 마라톤 일정 보기', zh: '查看越野马拉松赛事', es: 'Ver eventos de Trail Marathon', fr: 'Voir les événements Trail Marathon' },
+    guideRoute: (lang) => ({ kind: 'sport', lang, id: 'trail' }),
+    accent: 'bg-leaf',
   },
   {
     id: 'pilates-yoga',

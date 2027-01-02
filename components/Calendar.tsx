@@ -13,9 +13,10 @@ const SAVED_KEY = 'vietwell-saved-events';
 
 export const KIND_THEME: Record<Kind, { bg: string; soft: string }> = {
   running: { bg: 'bg-run', soft: 'bg-run/25' },
+  trail: { bg: 'bg-leaf', soft: 'bg-leaf/30' },
   hyrox: { bg: 'bg-sun', soft: 'bg-sun/30' },
   pickleball: { bg: 'bg-pool', soft: 'bg-pool/25' },
-  triathlon: { bg: 'bg-leaf', soft: 'bg-leaf/30' },
+  triathlon: { bg: 'bg-rose', soft: 'bg-rose/35' },
   wellness: { bg: 'bg-lilac', soft: 'bg-lilac/40' },
 };
 

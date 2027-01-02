@@ -136,7 +136,7 @@ export function SportPage({ id }: { id: SportId }) {
       <PageHeader intro={t(sport.intro)} tone={sport.accent} sport={sport.id}>{t(sport.label)}</PageHeader>
       <main id="content" className="bg-mist">
         <div className="mx-auto max-w-[1380px] px-5 py-10 md:px-8 md:py-14">
-          {/* Quick switcher across all four dedicated sport pages */}
+          {/* Quick switcher between the sport pages */}
           <nav aria-label={t(COPY.sports)} className="mb-8 flex flex-wrap gap-2">
             {DISCIPLINES.map((item) => {
               const active = item.id === id;

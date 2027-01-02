@@ -1,6 +1,7 @@
 import type { Text } from '../utils/routes';
 
-export type Kind = 'running' | 'hyrox' | 'pickleball' | 'wellness' | 'triathlon';
+/** 'running' is Social Run (road races and community runs); 'trail' is Trail Marathon. */
+export type Kind = 'running' | 'trail' | 'hyrox' | 'pickleball' | 'wellness' | 'triathlon';
 
 export interface EventSocial {
   platform: 'facebook' | 'instagram' | 'youtube' | 'tiktok';
@@ -46,7 +47,8 @@ export interface EventPhoto {
 }
 
 export const KINDS: Record<Kind, Text> = {
-  running: { vi: 'Chạy bộ', en: 'Running', ko: '러닝', zh: '跑步', es: 'Running', fr: 'Course' },
+  running: { vi: 'Social Run', en: 'Social Run', ko: '소셜 런', zh: '社交跑', es: 'Social Run', fr: 'Social Run' },
+  trail: { vi: 'Trail Marathon', en: 'Trail Marathon', ko: '트레일 마라톤', zh: '越野马拉松', es: 'Trail Marathon', fr: 'Trail Marathon' },
   hyrox: { vi: 'HYROX', en: 'HYROX', ko: 'HYROX', zh: 'HYROX', es: 'HYROX', fr: 'HYROX' },
   pickleball: { vi: 'Pickleball', en: 'Pickleball', ko: '피클볼', zh: '匹克球', es: 'Pickleball', fr: 'Pickleball' },
   wellness: { vi: 'Yoga và wellness', en: 'Yoga and wellness', ko: '요가 & 웰니스', zh: '瑜伽与健康', es: 'Yoga y bienestar', fr: 'Yoga et bien-être' },
@@ -93,7 +95,7 @@ const ALL_EVENTS: WellEvent[] = [
   },
   {
     id: 'kiss-the-rain-2027', start: '2027-07-24', end: '2027-07-24', name: 'Kiss The Rain',
-    place: 'Núi Dinh, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: true,
+    place: 'Núi Dinh, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'trail', confirmed: true,
     url: 'https://dinh.trailstation.vn/rain',
     socials: [{ platform: 'facebook', url: 'https://www.facebook.com/profile.php?id=61596199133181' }],
     image: 'https://dinh.trailstation.vn/assets/chapter-designs-2027/rain-ch3-09.webp',
@@ -103,7 +105,7 @@ const ALL_EVENTS: WellEvent[] = [
   },
   {
     id: 'harvest-moon-2027', start: '2027-08-28', end: '2027-08-28', name: 'Harvest Moon Breaking',
-    place: 'Núi Dinh, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: true,
+    place: 'Núi Dinh, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'trail', confirmed: true,
     url: 'https://dinh.trailstation.vn/moon',
     socials: [{ platform: 'facebook', url: 'https://www.facebook.com/profile.php?id=61596199133181' }],
     image: 'https://dinh.trailstation.vn/assets/chapter-designs-2027/moon-ch4-09-r2.webp',
@@ -113,7 +115,7 @@ const ALL_EVENTS: WellEvent[] = [
   },
   {
     id: 'dinh-flowers-2027', start: '2027-10-16', end: '2027-10-16', name: 'Dinh Harvest Flowers',
-    place: 'Núi Dinh, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: true,
+    place: 'Núi Dinh, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'trail', confirmed: true,
     url: 'https://dinh.trailstation.vn/flowers',
     socials: [{ platform: 'facebook', url: 'https://www.facebook.com/DinhHarvestFlowers' }],
     image: 'https://dinh.trailstation.vn/assets/chapter-designs-2027/flowers-ch5-08.webp',
@@ -123,7 +125,7 @@ const ALL_EVENTS: WellEvent[] = [
   },
   {
     id: 'dinh-final-2027', start: '2027-12-25', end: '2027-12-25', name: 'Dinh Harvest Final',
-    place: 'Núi Dinh, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: true,
+    place: 'Núi Dinh, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'trail', confirmed: true,
     url: 'https://dinh.trailstation.vn/final',
     socials: [{ platform: 'facebook', url: 'https://www.facebook.com/profile.php?id=61596199133181' }],
     image: 'https://dinh.trailstation.vn/assets/chapter-designs-2027/final-ch6-19.webp',
@@ -153,7 +155,7 @@ const ALL_EVENTS: WellEvent[] = [
   },
   {
     id: 'mang-den-ultra-2027', start: '2027-01-15', end: '2027-01-17', name: 'Măng Đen Ultra Trail',
-    place: 'Măng Đen, Quảng Ngãi', country: VN, inVietnam: true, kind: 'running', confirmed: true,
+    place: 'Măng Đen, Quảng Ngãi', country: VN, inVietnam: true, kind: 'trail', confirmed: true,
     url: 'https://www.facebook.com/mangdenultratrail/',
     socials: [{ platform: 'facebook', url: 'https://www.facebook.com/mangdenultratrail/' }],
     image: 'https://irace.vn/wp-content/uploads/2025/06/mang-den-ultra-trail.webp',
@@ -182,7 +184,7 @@ const ALL_EVENTS: WellEvent[] = [
   },
   {
     id: 'trail-chill-hang-kia-2027', start: '2027-02-26', end: '2027-02-28', name: 'Trail & Chill – Mùa xuân Hang Kia', short: 'Trail & Chill',
-    place: 'Hang Kia – Pà Cò, Phú Thọ', country: VN, inVietnam: true, kind: 'running', confirmed: true,
+    place: 'Hang Kia – Pà Cò, Phú Thọ', country: VN, inVietnam: true, kind: 'trail', confirmed: true,
     url: 'https://trailchill.vn/',
     socials: [{ platform: 'facebook', url: 'https://www.facebook.com/trailchill' }],
     image: 'https://trailchill.vn/img/0.webp',
@@ -212,7 +214,7 @@ const ALL_EVENTS: WellEvent[] = [
   },
   {
     id: 'ultra-asia-2027', start: '2027-03-08', end: '2027-03-11', name: 'Ultra ASIA Race',
-    place: 'Mai Châu, Phú Thọ', country: VN, inVietnam: true, kind: 'running', confirmed: false,
+    place: 'Mai Châu, Phú Thọ', country: VN, inVietnam: true, kind: 'trail', confirmed: false,
     listing: 'https://tikpik.vn/events/ultra-asia-race-2027/',
     image: 'https://tikpik.vn/media/uploads/2026/11/23/ultra-asia-race_29f52405.webp',
     imageAlt: { vi: 'Ảnh giải chạy Ultra ASIA Race 2027 tại Mai Châu', en: 'Ultra ASIA Race 2027 event listing photo' },
@@ -221,7 +223,7 @@ const ALL_EVENTS: WellEvent[] = [
   },
   {
     id: 'ha-giang-ultra-2027', start: '2027-03-12', end: '2027-03-14', name: 'Ultra Trail Hà Giang',
-    place: 'Mèo Vạc, Tuyên Quang', country: VN, inVietnam: true, kind: 'running', confirmed: false,
+    place: 'Mèo Vạc, Tuyên Quang', country: VN, inVietnam: true, kind: 'trail', confirmed: false,
     listing: 'https://runzone.vn/lich-giai-chay/ha-giang-ultra-trail/', tentative: true,
     image: 'https://runzone.vn/rzr-img/7327-af6de35f78.png',
     imageAlt: { vi: 'Ảnh bìa giải chạy Ultra Trail Hà Giang', en: 'Ultra Trail Hà Giang event listing image' },
@@ -269,7 +271,7 @@ const ALL_EVENTS: WellEvent[] = [
   },
   {
     id: 'dat-thep-trail-2027', start: '2027-01-23', end: '2027-01-24', name: 'Đất Thép City Trail',
-    place: 'Củ Chi, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: true,
+    place: 'Củ Chi, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'trail', confirmed: true,
     url: 'https://www.facebook.com/datthepcitytrail',
     socials: [{ platform: 'facebook', url: 'https://www.facebook.com/datthepcitytrail' }],
     image: 'https://media.irace.com.vn/dat-thep-city-trail-2027/banner-datthep_citytrail_-23-10-2000x1046@l.jpg',
@@ -289,7 +291,7 @@ const ALL_EVENTS: WellEvent[] = [
   },
   {
     id: 'dinh-harvest-2027', start: '2027-02-27', end: '2027-02-27', name: 'Dinh Harvest Spring',
-    place: 'Núi Dinh, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: true,
+    place: 'Núi Dinh, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'trail', confirmed: true,
     url: 'https://www.facebook.com/DinhHarvestSpring',
     socials: [{ platform: 'facebook', url: 'https://www.facebook.com/DinhHarvestSpring' }],
     image: 'https://ultrapedia.run/photos/03/03dcc8eb26edff18c0633ae1e8a4fe8e4b05de749c07dfc9653fc389d5422950-1200.webp',
@@ -299,7 +301,7 @@ const ALL_EVENTS: WellEvent[] = [
   },
   {
     id: 'lala-trail-2027', start: '2027-03-05', end: '2027-03-07', name: 'Măng Đen LaLa Trail',
-    place: 'Măng Đen, Quảng Ngãi', country: VN, inVietnam: true, kind: 'running', confirmed: true,
+    place: 'Măng Đen, Quảng Ngãi', country: VN, inVietnam: true, kind: 'trail', confirmed: true,
     url: 'https://www.facebook.com/mangdenlalatrail/',
     socials: [{ platform: 'facebook', url: 'https://www.facebook.com/mangdenlalatrail/' }],
     image: 'https://pix.actiup.net/2025/05/07/1746581268148765/1440x600MD.png',
@@ -309,7 +311,7 @@ const ALL_EVENTS: WellEvent[] = [
   },
   {
     id: 'dalat-ultra-2027', start: '2027-03-19', end: '2027-03-21', name: 'Dalat Ultra Trail',
-    place: 'Đà Lạt, Lâm Đồng', country: VN, inVietnam: true, city: 'lam-dong', kind: 'running', confirmed: true,
+    place: 'Đà Lạt, Lâm Đồng', country: VN, inVietnam: true, city: 'lam-dong', kind: 'trail', confirmed: true,
     url: 'https://www.facebook.com/DalatUltraTrail/',
     socials: [{ platform: 'facebook', url: 'https://www.facebook.com/DalatUltraTrail/' }],
     image: 'https://cdn.raceroster.com/events/df46f784-3125-4a5c-afed-f978de489559/images/693765f26253b.jpg',
@@ -338,7 +340,7 @@ const ALL_EVENTS: WellEvent[] = [
   },
   {
     id: 'explorer-trail-2027', start: '2027-04-17', end: '2027-04-17', name: 'The Explorer Trail',
-    place: 'Núi Dinh, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'running', confirmed: true,
+    place: 'Núi Dinh, TP.HCM', country: VN, inVietnam: true, city: 'ho-chi-minh', kind: 'trail', confirmed: true,
     url: 'https://www.facebook.com/TheExplorerTrail',
     socials: [{ platform: 'facebook', url: 'https://www.facebook.com/TheExplorerTrail' }],
     image: 'https://tikpik.vn/media/uploads/2026/11/19/874331708_122128690293188641_3350411143541135912_n_9baad63a.webp',
@@ -348,7 +350,7 @@ const ALL_EVENTS: WellEvent[] = [
   },
   {
     id: 'highlands-trail-2027', start: '2027-01-07', end: '2027-01-10', name: 'Vietnam Highlands Trail by UTMB',
-    place: 'Lâm Đồng', country: VN, inVietnam: true, city: 'lam-dong', kind: 'running', confirmed: true,
+    place: 'Lâm Đồng', country: VN, inVietnam: true, city: 'lam-dong', kind: 'trail', confirmed: true,
     url: 'https://vietnamhighlands.utmb.world/',
     socials: [
       { platform: 'facebook', url: 'https://www.facebook.com/VietnamHighlandsTrail' },
@@ -369,7 +371,7 @@ const ALL_EVENTS: WellEvent[] = [
   },
   {
     id: 'trail-marathon-2027', start: '2027-01-16', end: '2027-01-16', name: 'Vietnam Trail Marathon', short: 'Trail Marathon',
-    place: 'Mộc Châu', country: VN, inVietnam: true, kind: 'running', confirmed: true,
+    place: 'Mộc Châu', country: VN, inVietnam: true, kind: 'trail', confirmed: true,
     url: 'https://vietnamtrailseries.com/trail-marathon/',
     socials: [
       { platform: 'facebook', url: 'https://www.facebook.com/Vietnam-Trail-Marathon-576434752712013/' },

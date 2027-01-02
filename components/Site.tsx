@@ -90,6 +90,7 @@ function Tick() {
 
 const SPORT_ICONS: Record<SportId, string> = {
   running: 'M40 12a4 4 0 1 1 .1 0M22 26l12-6 8 10 10 2M34 20l-6 16 12 8-2 14M28 36l-6 10H10',
+  trail: 'M4 54 24 18l12 20 8-12 16 28ZM18 29l6 5 5-6',
   'pilates-yoga': 'M32 5a5 5 0 1 0 .1 0M32 24v16M32 26 16 38l-6 2M32 26l16 12 6 2M32 40 12 54h40Z',
   'hybrid-hyrox': 'M10 22v20M18 16v32M46 16v32M54 22v20M18 32h28',
   pickleball: 'M14 34a14 14 0 1 1 20 4l-8 2ZM22 42l-8 14M50 42a6 6 0 1 1 .1 0',

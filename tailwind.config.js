@@ -16,6 +16,7 @@ export default {
         lilac: '#C9B6FF',
         sun: '#FFC928',
         pool: '#3CCBDA',
+        rose: '#FFA9BE',
         // Main action colour
         fruit: '#FF4F7B',
       },
