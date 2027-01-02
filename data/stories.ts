@@ -168,9 +168,9 @@ export const STORIES: Story[] = [
       es: 'Las reglas básicas, qué ropa llevar y cómo sumarte a un partido sin conocer a nadie.',
       fr: 'Les quelques règles essentielles, quoi porter et comment rejoindre une partie sans connaître personne.',
     },
-    image: '/images/pickleball-player.webp',
-    imageAlt: { vi: 'Người chơi pickleball cầm vợt chờ bóng', en: 'A pickleball player waiting for the ball, paddle ready', ko: '패들을 들고 공을 기다리는 피클볼 선수', zh: '手持球拍等待来球的匹克球玩家', es: 'Una jugadora de pickleball espera la bola con la pala lista', fr: 'Une joueuse de pickleball attend la balle, raquette prête' },
-    focus: '50% 30%',
+    image: '/images/pickleball-rally.webp',
+    imageAlt: { vi: 'Một phụ nữ mặc áo xanh vươn vợt đón bóng pickleball', en: 'A woman in green reaching for a pickleball', ko: '초록색 옷을 입고 피클볼을 받아치는 여성', zh: '一位身穿绿色上衣的女士伸拍接匹克球', es: 'Una mujer de verde se estira para devolver la bola de pickleball', fr: 'Une femme en vert se tend pour renvoyer une balle de pickleball' },
+    focus: '64% 60%',
     body: [
       {
         text: {
@@ -275,16 +275,9 @@ export const STORIES: Story[] = [
       es: 'Cargas, trineo y carrera constante: qué practicar antes del día de la prueba.',
       fr: 'Portés, traîneau et course régulière : quoi travailler avant le jour J.',
     },
-    image: '/images/training-walk.webp',
-    imageAlt: {
-      vi: 'Một phụ nữ xách hai quả tạ đi trên lối dưới hàng cọ',
-      en: 'A woman carrying two dumbbells on a path under palm trees',
-      ko: '야자수 아래 길에서 덤벨 두 개를 들고 걷는 여성',
-      zh: '一位女性在棕榈树下提着两个哑铃行走',
-      es: 'Una mujer cargando dos mancuernas por un sendero bajo palmeras',
-      fr: 'Une femme portant deux haltères sur un chemin bordé de palmiers',
-    },
-    focus: '50% 30%',
+    image: '/images/hyrox-sled-push.webp',
+    imageAlt: { vi: 'Ba đồng đội cùng đẩy xe trượt tạ trong nhà thi đấu', en: 'Three teammates pushing a weighted sled in an indoor arena', ko: '실내 경기장에서 무게를 실은 썰매를 함께 미는 세 팀원', zh: '三位队友在室内赛场合力推动负重雪橇', es: 'Tres compañeros empujan un trineo con peso en un pabellón', fr: 'Trois coéquipiers poussent un traîneau lesté dans une salle' },
+    focus: '46% 40%',
     body: [
       {
         text: {
