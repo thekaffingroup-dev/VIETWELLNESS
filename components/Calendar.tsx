@@ -1,8 +1,9 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { COPY } from '../data/copy';
-import { eventImage, EVENTS, EventSocial, Kind, KINDS, WellEvent } from '../data/events';
-import { firstDayOf, fromDay, monthName, monthOf, toDay, today, yearOf } from '../utils/dates';
+import { EVENTS, EventSocial, Kind, KINDS, WellEvent } from '../data/events';
+import { dateRange, firstDayOf, fromDay, monthName, monthOf, toDay, today, yearOf } from '../utils/dates';
 import { pickText, type Lang } from '../utils/routes';
+import { EventPhoto, HeartIcon, TentativeBadge } from './EventCard';
 import { Go, Title, useLang } from './Site';
 
 type View = 'all' | 'saved';
@@ -10,12 +11,12 @@ type View = 'all' | 'saved';
 const MONTHS_SHOWN = 12;
 const SAVED_KEY = 'vietwell-saved-events';
 
-export const KIND_THEME: Record<Kind, { bg: string; soft: string; badge: string }> = {
-  running: { bg: 'bg-sun', soft: 'bg-sun/35', badge: 'bg-sun text-deep' },
-  hyrox: { bg: 'bg-aqua', soft: 'bg-aqua/40', badge: 'bg-aqua text-deep' },
-  pickleball: { bg: 'bg-seafoam', soft: 'bg-seafoam/45', badge: 'bg-seafoam text-deep' },
-  triathlon: { bg: 'bg-foam', soft: 'bg-foam/60', badge: 'bg-foam text-deep' },
-  wellness: { bg: 'bg-sun', soft: 'bg-sun/35', badge: 'bg-sun text-deep' },
+export const KIND_THEME: Record<Kind, { bg: string; soft: string }> = {
+  running: { bg: 'bg-run', soft: 'bg-run/25' },
+  hyrox: { bg: 'bg-sun', soft: 'bg-sun/30' },
+  pickleball: { bg: 'bg-pool', soft: 'bg-pool/25' },
+  triathlon: { bg: 'bg-leaf', soft: 'bg-leaf/30' },
+  wellness: { bg: 'bg-lilac', soft: 'bg-lilac/40' },
 };
 
 export const placeOf = (e: WellEvent, lang: Lang) => {
@@ -53,14 +54,6 @@ function shortMonthTag(m: number, lang: Lang): string {
     fr: ['JAN', 'FÉV', 'MAR', 'AVR', 'MAI', 'JUIN', 'JUIL', 'AOÛ', 'SEP', 'OCT', 'NOV', 'DÉC'],
   };
   return names[lang][m % 12];
-}
-
-function Heart({ filled, className = 'h-[18px] w-[18px]' }: { filled: boolean; className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2.1">
-      <path d="M12 20.5C4 15 3 11 3 8.5A4.7 4.7 0 0 1 12 6.5 4.7 4.7 0 0 1 21 8.5C21 11 20 15 12 20.5Z" />
-    </svg>
-  );
 }
 
 function ArrowUpRight() {
@@ -139,7 +132,7 @@ export function EventSocialLinks({ socials, className = '' }: { socials?: EventS
           rel="noopener noreferrer"
           aria-label={SOCIAL_LABELS[s.platform]}
           title={SOCIAL_LABELS[s.platform]}
-          className="grid h-10 w-10 place-items-center rounded-full border-2 border-deep bg-white text-deep transition-transform duration-150 hover:-translate-y-0.5 hover:bg-sun hover:shadow-[2px_2px_0_#0F3D4A] motion-reduce:transition-none"
+          className="grid h-12 w-12 place-items-center rounded-full bg-white text-deep transition-colors duration-150 hover:bg-deep hover:text-white motion-reduce:transition-none"
         >
           <SocialIcon platform={s.platform} />
         </a>
@@ -200,7 +193,7 @@ export default function Calendar({ heading = true }: { heading?: boolean }) {
   const [selectedId, setSelectedId] = useState('');
   const [saved, setSaved] = useState<string[]>([]);
   const [justSaved, setJustSaved] = useState('');
-  const [failedImages, setFailedImages] = useState<Record<string, true>>({});
+  const detailRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     try {
@@ -265,6 +258,12 @@ export default function Calendar({ heading = true }: { heading?: boolean }) {
     }
   };
 
+  /** On a phone the details sit below the list, so bring them into view. */
+  const choose = (id: string) => {
+    setSelectedId(id);
+    if (window.innerWidth < 1024) window.requestAnimationFrame(() => detailRef.current?.scrollIntoView({ block: 'start' }));
+  };
+
   const resetFilters = () => {
     setKind('all');
     setView('all');
@@ -299,393 +298,184 @@ export default function Calendar({ heading = true }: { heading?: boolean }) {
     schedule: { vi: 'Lịch sự kiện', en: 'Lineup', ko: '라인업', zh: '活动排期', es: 'Agenda', fr: 'Programme' },
     officialChannels: { vi: 'Kênh chính thức', en: 'Official channels', ko: '공식 채널', zh: '官方渠道', es: 'Canales oficiales', fr: 'Réseaux officiels' },
     viewEvent: { vi: 'Xem thông tin chính thức', en: 'Official event info', ko: '공식 정보 보기', zh: '查看官方信息', es: 'Información oficial', fr: 'Infos officielles' },
-    passLabel: { vi: 'THẺ SỰ KIỆN', en: 'EVENT CARD', ko: '이벤트 카드', zh: '活动卡片', es: 'FICHA', fr: 'FICHE' },
   };
 
   return (
-    <section className="border-y-2 border-deep/15 bg-sand">
-      <div className="mx-auto max-w-[1380px] px-5 py-14 md:px-8 md:py-20">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-        <div className="max-w-2xl flex-[1_1_360px]">
-          {heading && (
-            <h2 className="text-balance text-[clamp(42px,5vw,68px)] leading-[1.01] tracking-[-0.03em]">
-              <Title {...COPY.whatsOn} />
-            </h2>
-          )}
-          <p className={`${heading ? 'mt-3' : ''} text-[16px] leading-relaxed text-deep/80 md:text-[17px]`}>
-            {t(COPY.pick)}
-          </p>
+    <section className="bg-mist">
+      <div className="mx-auto max-w-[1380px] px-3.5 py-16 md:px-8 md:py-24">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-5 px-1.5 md:px-0">
+          <div className="max-w-3xl flex-[1_1_360px]">
+            {heading && (
+              <h2 className="text-balance text-[clamp(40px,5.6vw,80px)] leading-[1.02] tracking-[-0.035em]">
+                <Title {...COPY.whatsOn} />
+              </h2>
+            )}
+            <p className={`${heading ? 'mt-4' : ''} max-w-[34em] text-[17px] leading-relaxed md:text-[19px]`}>{t(COPY.pick)}</p>
+          </div>
+          <button type="button" onClick={pickSurprise} className="btn-fruit">
+            <SparkleIcon />
+            <span>{t(L.surprise)}</span>
+          </button>
         </div>
 
-        <button
-          type="button"
-          onClick={pickSurprise}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border-2 border-deep bg-sun px-5 text-[14px] font-semibold text-deep shadow-[4px_4px_0_#0F3D4A] transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#0F3D4A] active:translate-y-0.5 active:shadow-[2px_2px_0_#0F3D4A] motion-reduce:transition-none"
-        >
-          <SparkleIcon />
-          <span>{t(L.surprise)}</span>
-        </button>
-      </div>
-
-      <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[minmax(0,1.18fr)_minmax(340px,0.94fr)]">
-        {/* LEFT COLUMN: Collectible ticket-stub lineup, one month at a time */}
-        <div className="min-w-0 rounded-3xl border-2 border-deep bg-white p-5 shadow-[6px_6px_0_#0F3D4A] md:p-7">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="font-serif text-[28px] font-medium leading-none tracking-[-0.025em] text-deep md:text-[32px]">
-              {t(L.schedule)} <em className="text-sea">{yearOf(activeMonth)}</em>
-            </h3>
-
-            <div
-              role="group"
-              aria-label={t(COPY.view)}
-              className="inline-flex overflow-hidden rounded-full border-2 border-deep bg-mist p-0.5"
-            >
-              <button
-                type="button"
-                aria-pressed={view === 'all'}
-                onClick={() => setView('all')}
-                className={`min-h-[36px] rounded-full px-4 text-[13px] font-semibold transition-colors ${
-                  view === 'all' ? 'bg-deep text-sand' : 'text-deep/75 hover:text-deep'
-                }`}
-              >
-                {t(L.byMonth)}
-              </button>
-              <button
-                type="button"
-                aria-pressed={view === 'saved'}
-                onClick={() => setView('saved')}
-                className={`min-h-[36px] rounded-full px-4 text-[13px] font-semibold tabular-nums transition-colors ${
-                  view === 'saved' ? 'bg-sun text-deep' : 'text-deep/75 hover:text-deep'
-                }`}
-              >
-                {t(COPY.saved)}{saved.length > 0 ? ` (${saved.length})` : ''}
-              </button>
-            </div>
-          </div>
-
-          {/* Back-and-forth month stepper */}
-          {view === 'all' && (() => {
-            const activeCount = filteredEvents.filter(
-              (e) => toDay(e.start) < firstDayOf(activeMonth + 1) && toDay(e.end) >= firstDayOf(activeMonth),
-            ).length;
-            return (
-              <div
-                role="group"
-                aria-label={t(COPY.month)}
-                className="mt-5 flex items-center justify-between gap-3 border-y-2 border-dashed border-deep/15 py-4"
-              >
-                <button
-                  type="button"
-                  aria-label={t(L.prevMonth)}
-                  disabled={monthIndex <= 0}
-                  onClick={() => stepMonth(-1)}
-                  className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border-2 border-deep bg-white text-deep shadow-[3px_3px_0_#0F3D4A] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-sun active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-30 disabled:shadow-none disabled:hover:translate-y-0 disabled:hover:bg-white motion-reduce:transition-none"
-                >
-                  <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M15 6l-6 6 6 6" />
-                  </svg>
-                </button>
-
-                <div className="flex min-w-0 flex-1 flex-col items-center text-center">
-                  <span className="font-serif text-[26px] font-medium leading-none tracking-[-0.02em] text-deep sm:text-[30px]">
-                    {monthName(activeMonth, lang)}{' '}
-                    <span className="font-sans text-[14px] font-semibold tabular-nums text-sea">{yearOf(activeMonth)}</span>
-                  </span>
-                  <span className="mt-1.5 text-[12px] font-semibold tabular-nums text-deep/65">
-                    {countLabel(activeCount)}
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  aria-label={t(L.nextMonth)}
-                  disabled={monthIndex >= months.length - 1}
-                  onClick={() => stepMonth(1)}
-                  className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border-2 border-deep bg-white text-deep shadow-[3px_3px_0_#0F3D4A] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-sun active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-30 disabled:shadow-none disabled:hover:translate-y-0 disabled:hover:bg-white motion-reduce:transition-none"
-                >
-                  <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M9 6l6 6-6 6" />
-                  </svg>
-                </button>
+        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.18fr)_minmax(340px,0.94fr)]">
+          {/* Events, one month at a time */}
+          <div className="min-w-0 rounded-[32px] bg-white p-4 md:p-7">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h3 className="text-[30px] leading-none tracking-[-0.03em] md:text-[36px]">{t(L.schedule)} {yearOf(activeMonth)}</h3>
+              <div role="group" aria-label={t(COPY.view)} className="inline-flex rounded-full bg-mist p-1">
+                {([['all', t(L.byMonth)], ['saved', `${t(COPY.saved)}${saved.length > 0 ? ` (${saved.length})` : ''}`]] as const).map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={view === id}
+                    onClick={() => setView(id)}
+                    className={`min-h-[42px] rounded-full px-4 text-[15px] font-semibold tabular-nums transition-colors ${view === id ? 'bg-deep text-white' : 'hover:bg-white'}`}
+                  >
+                    {label}
+                  </button>
+                ))}
               </div>
-            );
-          })()}
+            </div>
 
-          {/* Sport filter chips */}
-          <div role="group" aria-label={t(COPY.activity)} className="mt-4 flex flex-wrap gap-2">
-            <button
-              type="button"
-              aria-pressed={kind === 'all'}
-              onClick={() => setKind('all')}
-              className={`min-h-[36px] rounded-full border-2 border-deep px-4 text-[13px] font-semibold transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none ${
-                kind === 'all' ? 'bg-deep text-sand shadow-[2px_2px_0_#2F7280]' : 'bg-white text-deep hover:bg-mist'
-              }`}
-            >
-              {t(COPY.allActivities)}
-            </button>
-            {availableKinds.map((k) => {
-              const on = kind === k;
-              const theme = KIND_THEME[k];
+            {view === 'all' && (() => {
+              const activeCount = filteredEvents.filter(
+                (e) => toDay(e.start) < firstDayOf(activeMonth + 1) && toDay(e.end) >= firstDayOf(activeMonth),
+              ).length;
               return (
-                <button
-                  key={k}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => setKind(k)}
-                  className={`min-h-[36px] rounded-full border-2 border-deep px-4 text-[13px] font-semibold transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none ${
-                    on ? `${theme.bg} text-deep shadow-[2px_2px_0_#0F3D4A]` : 'bg-white text-deep hover:bg-mist'
-                  }`}
-                >
+                <div role="group" aria-label={t(COPY.month)} className="mt-5 flex items-center justify-between gap-3 rounded-[30px] bg-aqua p-2.5">
+                  <button type="button" aria-label={t(L.prevMonth)} disabled={monthIndex <= 0} onClick={() => stepMonth(-1)} className="round-btn">
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M15 6l-6 6 6 6" /></svg>
+                  </button>
+                  <div className="flex min-w-0 flex-1 flex-col items-center text-center" aria-live="polite">
+                    <span className="font-display text-[28px] font-extrabold leading-none tracking-[-0.03em] sm:text-[34px]">{monthName(activeMonth, lang)} {yearOf(activeMonth)}</span>
+                    <span className="mt-1.5 text-[15px] font-semibold tabular-nums">{countLabel(activeCount)}</span>
+                  </div>
+                  <button type="button" aria-label={t(L.nextMonth)} disabled={monthIndex >= months.length - 1} onClick={() => stepMonth(1)} className="round-btn">
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
+                  </button>
+                </div>
+              );
+            })()}
+
+            <div role="group" aria-label={t(COPY.activity)} className="mt-4 flex flex-wrap gap-2">
+              <button type="button" aria-pressed={kind === 'all'} onClick={() => setKind('all')} className={`chip ${kind === 'all' ? 'bg-deep text-white ring-deep' : 'chip-off'}`}>
+                {t(COPY.allActivities)}
+              </button>
+              {availableKinds.map((k) => (
+                <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)} className={`chip ${kind === k ? `chip-on ${KIND_THEME[k].bg}` : 'chip-off'}`}>
+                  <span aria-hidden="true" className={`mr-2 h-3 w-3 rounded-full ${kind === k ? 'bg-deep' : KIND_THEME[k].bg}`} />
                   {t(KINDS[k])}
                 </button>
-              );
-            })}
-          </div>
+              ))}
+            </div>
 
-          {/* Ticket-stub rows sorted by date */}
-          <div className="mt-5 space-y-6">
-            {groupedByMonth.map(({ month, year, events }) => (
-              <div key={month}>
-                {view === 'saved' && (
-                  <div className="mb-3 flex items-baseline justify-between gap-2 px-1">
-                    <h4 className="font-serif text-[24px] font-medium leading-none tracking-[-0.02em] text-deep">
-                      {monthName(month, lang)} <span className="font-sans text-[13px] font-semibold tabular-nums text-deep/55">{year}</span>
-                    </h4>
-                    <span className="text-[12px] font-semibold tabular-nums text-deep/65">{countLabel(events.length)}</span>
-                  </div>
-                )}
-
-                <div className="space-y-3">
-                  {events.map((e) => {
-                    const isSelected = e.id === selected?.id;
-                    const isSaved = saved.includes(e.id);
-                    const theme = KIND_THEME[e.kind];
-                    const mNum = monthOf(toDay(e.start));
-                    return (
-                      <div
-                        key={e.id}
-                        className={`group relative flex items-stretch overflow-hidden rounded-2xl border-2 border-deep transition-transform duration-150 motion-reduce:transition-none ${
-                          isSelected
-                            ? `-translate-y-0.5 ${theme.soft} shadow-[5px_5px_0_#0F3D4A]`
-                            : 'bg-white hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#0F3D4A]'
-                        }`}
-                      >
-                        {/* Left date stub */}
-                        <button
-                          type="button"
-                          onClick={() => setSelectedId(e.id)}
-                          className={`flex w-[72px] shrink-0 flex-col items-center justify-center border-r-2 border-dashed border-deep/30 px-2 py-3 text-center sm:w-[98px] ${
-                            isSelected ? theme.bg : 'bg-mist/70 group-hover:bg-sun/60'
-                          }`}
-                        >
-                          <span className="text-[10px] font-bold tracking-[0.08em] text-deep/70">
-                            {shortMonthTag(mNum, lang)}
-                          </span>
-                          <span className="mt-0.5 font-serif text-[22px] font-semibold leading-none tabular-nums text-deep">
-                            {compactDay(e)}
-                          </span>
-                        </button>
-
-                        {/* Middle event info */}
-                        <button
-                          type="button"
-                          onClick={() => setSelectedId(e.id)}
-                          className="flex min-w-0 flex-1 flex-col justify-center px-3 py-3 text-left sm:px-4"
-                        >
-                          <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-sea">
-                            {t(KINDS[e.kind])}
-                            {e.tentative && <span className="ml-2 inline-block rounded-full border border-deep bg-white px-2 py-px text-[10px] font-bold normal-case tracking-normal text-deep">{t(COPY.tentative)}</span>}
-                          </span>
-                          <span className="mt-0.5 text-pretty font-serif text-[19px] font-medium leading-tight text-deep sm:text-[22px]">
-                            {e.name}
-                          </span>
-                          <span className="mt-1 inline-flex items-center gap-1 text-[13px] font-medium text-deep/75">
-                            <PinIcon />
-                            <span className="truncate">{e.place || pickText(e.country, lang)}</span>
-                          </span>
-                        </button>
-
-                        {/* Save heart button */}
-                        <div className="flex items-center pr-3.5">
-                          <button
-                            type="button"
-                            aria-label={`${t(COPY.save)}: ${e.name}`}
-                            aria-pressed={isSaved}
-                            onClick={() => toggleSave(e.id)}
-                            className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 border-deep transition-transform duration-150 motion-reduce:transition-none ${
-                              justSaved === e.id ? 'scale-125' : 'hover:scale-105'
-                            } ${
-                              isSaved
-                                ? 'bg-deep text-sun'
-                                : 'bg-white text-deep/70 hover:bg-sun hover:text-deep'
-                            }`}
-                          >
-                            <Heart filled={isSaved} className="h-[17px] w-[17px]" />
-                          </button>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-
-            {groupedByMonth.length === 0 && (
-              <div className="rounded-2xl border-2 border-dashed border-deep/30 bg-mist/60 p-8 text-center">
-                <p className="text-[15px] text-deep/85">
-                  {t(view === 'saved' && saved.length === 0 ? COPY.noneSaved : COPY.noMatch)}
-                </p>
-                <button
-                  type="button"
-                  onClick={resetFilters}
-                  className="mt-4 inline-flex min-h-[42px] items-center justify-center rounded-full border-2 border-deep bg-white px-5 text-[13px] font-semibold text-deep shadow-[3px_3px_0_#0F3D4A] transition-transform hover:-translate-y-0.5 hover:bg-sun motion-reduce:transition-none"
-                >
-                  {t(COPY.showAll)}
-                </button>
-              </div>
-            )}
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t-2 border-dashed border-deep/15 pt-5">
-            <p className="max-w-[44em] text-[13px] text-deep/75">{t(COPY.noTickets)} {t(COPY.datesChange)}</p>
-            <Go
-              to={{ kind: 'add', lang }}
-              className="inline-flex min-h-[42px] items-center justify-center rounded-full border-2 border-deep bg-white px-5 text-[13px] font-semibold text-deep shadow-[3px_3px_0_#0F3D4A] transition-transform hover:-translate-y-0.5 hover:bg-sun motion-reduce:transition-none"
-            >
-              {t(COPY.addEvent)}
-            </Go>
-          </div>
-        </div>
-
-        {/* RIGHT COLUMN: Collectible Event Pass for ONLY the selected event */}
-        <aside aria-live="polite" className="min-w-0 lg:sticky lg:top-6">
-          {selected ? (() => {
-            const photo = eventImage(selected);
-            const isSaved = saved.includes(selected.id);
-            const theme = KIND_THEME[selected.kind];
-            const passIndex = String(EVENTS.findIndex((x) => x.id === selected.id) + 1).padStart(2, '0');
-            const mNum = monthOf(toDay(selected.start));
-            return (
-              <div className="overflow-hidden rounded-3xl border-2 border-deep bg-white shadow-[8px_8px_0_#0F3D4A]">
-                {/* Pass top color bar */}
-                <div className={`flex flex-wrap items-center justify-between gap-2 border-b-2 border-deep px-5 py-3 ${theme.bg}`}>
-                  <span className="text-[11px] font-bold tracking-[0.12em] text-deep">
-                    {t(L.passLabel)} · #VN-{passIndex}
-                  </span>
-                  <span
-                    suppressHydrationWarning
-                    className="rounded-full border border-deep bg-deep px-3 py-0.5 text-[11px] font-bold tracking-wide text-sun"
-                  >
-                    {countdownLabel(selected, lang)}
-                  </span>
-                </div>
-
-                {/* Clean framed photo */}
-                <div className="p-5 pb-0">
-                  <div className={`aspect-[16/10] w-full overflow-hidden rounded-2xl border-2 border-deep ${photo && !failedImages[photo.src] ? 'bg-deep/10' : theme.soft}`}>
-                    {photo && !failedImages[photo.src] ? (
-                      <img
-                        key={selected.id}
-                        src={photo.src}
-                        alt={t(photo.alt)}
-                        referrerPolicy="no-referrer"
-                        style={{ objectPosition: photo.focus }}
-                        onError={() => setFailedImages((prev) => ({ ...prev, [photo.src]: true }))}
-                        className="block h-full w-full object-cover"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center text-deep">
-                        <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-sea">{t(KINDS[selected.kind])}</span>
-                        <span className="mt-2 text-balance font-serif text-[clamp(22px,2.4vw,30px)] font-medium leading-tight">{selected.name}</span>
-                        {selected.place && <span className="mt-2 text-[13px] font-semibold text-deep/70">{selected.place}</span>}
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {/* Perforated ticket divider with notch cutouts */}
-                <div className="relative my-5 flex items-center" aria-hidden="true">
-                  <span className="absolute -left-3 h-6 w-6 rounded-full border-2 border-deep bg-sand" />
-                  <div className="w-full border-t-2 border-dashed border-deep/25" />
-                  <span className="absolute -right-3 h-6 w-6 rounded-full border-2 border-deep bg-sand" />
-                </div>
-
-                {/* Pass body: ONLY info for the chosen event */}
-                <div className="px-6 pb-6">
-                  <div className="flex flex-wrap items-center gap-2 text-[12px] font-bold uppercase tracking-[0.06em] text-sea">
-                    <span>{shortMonthTag(mNum, lang)} {compactDay(selected)}, {yearOf(mNum)}</span>
-                    <span>·</span>
-                    <span>{t(KINDS[selected.kind])}</span>
-                    {selected.tentative && <span className="ml-2 inline-block rounded-full border border-deep bg-white px-2 py-px text-[10px] font-bold normal-case tracking-normal text-deep">{t(COPY.tentative)}</span>}
-                  </div>
-
-                  <h4 className="mt-2 text-balance font-serif text-[clamp(28px,3vw,36px)] font-medium leading-[1.06] tracking-[-0.025em] text-deep">
-                    {selected.name}
-                  </h4>
-
-                  <p className="mt-2 inline-flex items-center gap-1.5 text-[15px] font-semibold text-deep/80">
-                    <PinIcon />
-                    <span>{placeOf(selected, lang)}</span>
-                  </p>
-
-                  <p className="mt-3 text-[15px] leading-relaxed text-deep/85">
-                    {t(selected.about)}
-                  </p>
-
-                  <div className="mt-5 flex flex-wrap gap-2.5 text-[14px]">
-                    {!selected.url && selected.listing && (
-                      <a href={selected.listing} target="_blank" rel="noopener noreferrer" className="btn-line">
-                        {t(COPY.seeListing)}
-                      </a>
-                    )}
-                    {selected.url && (
-                      <a
-                        href={selected.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border-2 border-deep bg-deep px-5 font-semibold text-sand shadow-[3px_3px_0_#2F7280] transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none"
-                      >
-                        {t(L.viewEvent)}
-                        <ArrowUpRight />
-                      </a>
-                    )}
-                    <button
-                      type="button"
-                      aria-pressed={isSaved}
-                      onClick={() => toggleSave(selected.id)}
-                      className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border-2 border-deep px-4 font-semibold transition-transform duration-150 motion-reduce:transition-none ${
-                        justSaved === selected.id ? 'scale-105' : 'hover:-translate-y-0.5'
-                      } ${
-                        isSaved
-                          ? 'bg-sun text-deep shadow-[3px_3px_0_#0F3D4A]'
-                          : 'bg-white text-deep shadow-[3px_3px_0_#0F3D4A]'
-                      }`}
-                    >
-                      <Heart filled={isSaved} className="h-[17px] w-[17px]" />
-                      {t(isSaved ? COPY.saved : COPY.save)}
-                    </button>
-                  </div>
-
-                  {selected.socials && selected.socials.length > 0 && (
-                    <div className="mt-5 border-t-2 border-dashed border-deep/15 pt-4">
-                      <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.1em] text-deep/65">
-                        {t(L.officialChannels)}
-                      </p>
-                      <EventSocialLinks socials={selected.socials} />
+            <div className="mt-5 space-y-6">
+              {groupedByMonth.map(({ month, year, events }) => (
+                <div key={month}>
+                  {view === 'saved' && (
+                    <div className="mb-3 flex items-baseline justify-between gap-2 px-1">
+                      <h4 className="font-display text-[26px] font-extrabold leading-none tracking-[-0.03em]">{monthName(month, lang)} {year}</h4>
+                      <span className="text-[15px] font-semibold tabular-nums">{countLabel(events.length)}</span>
                     </div>
                   )}
+
+                  <div className="space-y-2.5">
+                    {events.map((e) => {
+                      const isSelected = e.id === selected?.id;
+                      const isSaved = saved.includes(e.id);
+                      const theme = KIND_THEME[e.kind];
+                      return (
+                        <div key={e.id} className={`flex items-center gap-1 rounded-[26px] p-2 transition-colors duration-150 motion-reduce:transition-none ${isSelected ? theme.bg : `${theme.soft} hover:bg-mist`}`}>
+                          <button type="button" aria-pressed={isSelected} onClick={() => choose(e.id)} className="flex min-w-0 flex-1 items-center gap-3 rounded-[20px] text-left sm:gap-4">
+                            <span className={`flex min-h-[78px] w-[76px] shrink-0 flex-col items-center justify-center self-stretch rounded-[20px] px-1 text-center sm:w-[104px] ${isSelected ? 'bg-white' : theme.bg}`}>
+                              <span className="text-[14px] font-semibold">{shortMonthTag(monthOf(toDay(e.start)), lang)}</span>
+                              <span className={`font-display font-extrabold leading-none tracking-[-0.04em] tabular-nums ${compactDay(e).length > 6 ? 'text-[17px] sm:text-[21px]' : 'text-[25px] sm:text-[32px]'}`}>{compactDay(e)}</span>
+                            </span>
+                            <span className="min-w-0 flex-1 py-1">
+                              <span className="block text-pretty text-[17px] font-bold leading-[1.25] sm:text-[19px]">{e.name}</span>
+                              <span className="mt-1 flex items-start gap-1 text-[15px] leading-snug"><span className="mt-[3px]"><PinIcon /></span>{e.place || pickText(e.country, lang)}</span>
+                              <span className="mt-0.5 block text-[15px] font-semibold">{t(KINDS[e.kind])}</span>
+                              {e.tentative && <span className="mt-1.5 block"><TentativeBadge /></span>}
+                            </span>
+                          </button>
+                          <button
+                            type="button"
+                            aria-label={`${t(isSaved ? COPY.saved : COPY.save)}: ${e.name}`}
+                            aria-pressed={isSaved}
+                            onClick={() => toggleSave(e.id)}
+                            className={`grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white transition-transform duration-150 motion-reduce:transition-none ${justSaved === e.id ? 'scale-125' : 'hover:scale-110'}`}
+                          >
+                            <HeartIcon filled={isSaved} />
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
-            );
-          })() : (
-            <div className="rounded-3xl border-2 border-dashed border-deep/30 bg-white/90 p-10 text-center">
-              <p className="text-[16px] text-deep/80">
-                {t(view === 'saved' && saved.length === 0 ? COPY.noneSaved : COPY.noMatch)}
-              </p>
+              ))}
+
+              {groupedByMonth.length === 0 && (
+                <div className="rounded-[26px] bg-mist p-8 text-center">
+                  <p className="text-[17px]">{t(view === 'saved' && saved.length === 0 ? COPY.noneSaved : COPY.noMatch)}</p>
+                  <button type="button" onClick={resetFilters} className="btn mt-5">{t(COPY.showAll)}</button>
+                </div>
+              )}
             </div>
-          )}
-        </aside>
-      </div>
+
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-deep/15 pt-5">
+              <p className="max-w-[40em] flex-[1_1_280px] text-[15px] leading-relaxed">{t(COPY.noTickets)} {t(COPY.datesChange)}</p>
+              <Go to={{ kind: 'add', lang }} className="btn-line">{t(COPY.addEvent)}</Go>
+            </div>
+          </div>
+
+          {/* Details of the chosen event */}
+          <aside ref={detailRef} aria-live="polite" className="min-w-0 scroll-mt-4 lg:sticky lg:top-5">
+            {selected ? (() => {
+              const isSaved = saved.includes(selected.id);
+              return (
+                <div className={`rounded-[36px] p-3 ${KIND_THEME[selected.kind].bg}`}>
+                  <EventPhoto event={selected} className="aspect-[16/10]" />
+                  <div className="px-3 pb-4 pt-5 md:px-5">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <p className="font-display text-[clamp(42px,4.6vw,62px)] font-extrabold leading-none tracking-[-0.04em]">{dateRange(selected, lang)}</p>
+                      <span suppressHydrationWarning className="rounded-full bg-deep px-4 py-1.5 text-[15px] font-semibold text-white">{countdownLabel(selected, lang)}</span>
+                    </div>
+                    <h4 className="mt-3.5 text-balance font-display text-[clamp(26px,2.5vw,34px)] font-extrabold leading-[1.08] tracking-[-0.03em]">{selected.name}</h4>
+                    <p className="mt-2.5 flex items-center gap-1.5 text-[17px] font-semibold"><PinIcon />{placeOf(selected, lang)}</p>
+                    <p className="mt-1 text-[16px] font-semibold">{t(KINDS[selected.kind])}, {yearOf(monthOf(toDay(selected.start)))}</p>
+                    {selected.tentative && <p className="mt-2"><TentativeBadge /></p>}
+                    <p className="mt-3 text-[17px] leading-relaxed">{t(selected.about)}</p>
+
+                    <div className="mt-5 flex flex-wrap gap-2.5">
+                      {!selected.url && selected.listing && (
+                        <a href={selected.listing} target="_blank" rel="noopener noreferrer" className="btn">{t(COPY.seeListing)}<ArrowUpRight /></a>
+                      )}
+                      {selected.url && (
+                        <a href={selected.url} target="_blank" rel="noopener noreferrer" className="btn">{t(L.viewEvent)}<ArrowUpRight /></a>
+                      )}
+                      <button type="button" aria-pressed={isSaved} onClick={() => toggleSave(selected.id)} className="btn bg-white text-deep hover:bg-mist">
+                        <HeartIcon filled={isSaved} />
+                        {t(isSaved ? COPY.saved : COPY.save)}
+                      </button>
+                    </div>
+
+                    {selected.socials && selected.socials.length > 0 && (
+                      <div className="mt-6">
+                        <p className="mb-2.5 text-[15px] font-semibold">{t(L.officialChannels)}</p>
+                        <EventSocialLinks socials={selected.socials} />
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })() : (
+              <div className="rounded-[36px] bg-white p-10 text-center">
+                <p className="text-[17px]">{t(view === 'saved' && saved.length === 0 ? COPY.noneSaved : COPY.noMatch)}</p>
+              </div>
+            )}
+          </aside>
+        </div>
       </div>
     </section>
   );

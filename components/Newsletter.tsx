@@ -74,27 +74,19 @@ function ArrowUpRight() {
 
 const OWN_STORIES = STORIES.filter((story) => ['water', 'hyrox'].includes(story.id));
 
-const NEWS_CARD = 'group flex flex-col overflow-hidden rounded-3xl border-2 border-deep bg-white shadow-[5px_5px_0_#0F3D4A] transition-transform duration-150 hover:-translate-y-1 hover:shadow-[7px_7px_0_#0F3D4A] motion-reduce:transition-none';
+const NEWS_TONES = ['bg-pool', 'bg-lilac', 'bg-sun', 'bg-leaf'];
+const NEWS_CARD = 'group flex flex-col rounded-[32px] p-3';
 
 function NewsCard({ image, focus, title, label, summary, external }: { image: string; focus?: string; title: string; label: string; summary: string; external?: boolean }) {
   const { t } = useLang();
   return (
     <>
-      <div className="p-3.5 pb-0">
-        <div className="aspect-[4/5] w-full overflow-hidden rounded-2xl border-2 border-deep bg-deep/10">
-          <img src={image} alt="" loading="lazy" style={{ objectPosition: focus }} className="block h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
-        </div>
-      </div>
-      <div className="relative my-3.5 flex items-center" aria-hidden="true">
-        <span className="absolute -left-2.5 h-5 w-5 rounded-full border-2 border-deep bg-sand" />
-        <div className="w-full border-t-2 border-dashed border-deep/20" />
-        <span className="absolute -right-2.5 h-5 w-5 rounded-full border-2 border-deep bg-sand" />
-      </div>
-      <div className="flex flex-1 flex-col px-4 pb-5">
-        <p className="text-[12px] font-bold uppercase tracking-[0.06em] tabular-nums text-sea">{label}</p>
-        <h4 className="mt-1 font-serif text-[20px] font-medium leading-[1.18] text-deep group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">{title}</h4>
-        <p className="mt-2 line-clamp-3 flex-1 text-[13.5px] leading-relaxed text-deep/80">{summary}</p>
-        <span className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-deep">
+      <img src={image} alt="" loading="lazy" style={{ objectPosition: focus }} className="block aspect-[4/5] w-full rounded-[22px] object-cover" />
+      <div className="flex flex-1 flex-col px-3 pb-3 pt-4">
+        <p className="text-[15px] font-semibold tabular-nums">{label}</p>
+        <h4 className="mt-2 font-display text-[25px] font-extrabold leading-[1.1] tracking-[-0.025em] decoration-[3px] underline-offset-4 group-hover:underline">{title}</h4>
+        <p className="mt-2.5 line-clamp-4 flex-1 text-[16px] leading-relaxed">{summary}</p>
+        <span className="mt-4 inline-flex items-center gap-1 text-[16px] font-semibold">
           {t({ vi: 'Đọc tiếp', en: 'Read more', ko: '더 읽기', zh: '阅读全文', es: 'Leer más', fr: 'Lire la suite' })}
           {external && <ArrowUpRight />}
         </span>
@@ -117,11 +109,11 @@ export default function Newsletter() {
   };
 
   return (
-    <section className="overflow-hidden border-t-2 border-deep/15 bg-sand py-14 md:py-20">
+    <section className="bg-mist py-16 md:py-24">
       <div className="mx-auto max-w-[1380px] px-5 md:px-8">
-        {/* Framed press ticket card for weekend newsletter */}
-        <div className="flex flex-col overflow-hidden rounded-3xl border-2 border-deep bg-white shadow-[8px_8px_0_#0F3D4A] lg:flex-row">
-          <div className="relative h-[clamp(260px,32vw,420px)] w-full shrink-0 overflow-hidden border-b-2 border-deep bg-deep/10 lg:h-auto lg:w-[44%] lg:border-b-0 lg:border-r-2">
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)]">
+        <div className="flex flex-col gap-2 rounded-[36px] bg-white p-3 md:flex-row">
+          <div className="relative h-[clamp(240px,32vw,440px)] w-full shrink-0 overflow-hidden rounded-[26px] md:h-auto md:w-[42%]">
             <img
               src="/images/outdoor-class.webp"
               alt={t({
@@ -133,14 +125,14 @@ export default function Newsletter() {
                 fr: 'Une femme souriante lors d’un cours collectif en plein air',
               })}
               loading="lazy"
-              className="block h-full w-full object-cover object-[50%_30%]"
+              className="block h-full w-full object-cover object-[50%_30%] md:absolute md:inset-0"
             />
           </div>
-          <div className="flex min-w-0 flex-1 flex-col justify-center bg-seafoam p-6 md:p-10 lg:p-12">
-            <h2 className="text-[clamp(38px,4.6vw,64px)] leading-[0.98] tracking-[-0.03em] text-deep">
+          <div className="flex min-w-0 flex-1 flex-col justify-center p-4 pb-5 md:p-8">
+            <h2 className="text-[clamp(38px,4.2vw,60px)] leading-[1.02] tracking-[-0.035em]">
               <Title {...COPY.weekendList} />
             </h2>
-            <p className="mb-6 mt-4 max-w-[36em] text-[16px] leading-relaxed text-deep/90">{t(COPY.weekendText)}</p>
+            <p className="mb-6 mt-4 max-w-[36em] text-[16px] leading-relaxed text-deep">{t(COPY.weekendText)}</p>
             <form onSubmit={submit} className="flex flex-wrap gap-3">
               <input
                 type="email"
@@ -150,20 +142,20 @@ export default function Newsletter() {
                 aria-label={t(COPY.email)}
                 placeholder={t(COPY.email)}
                 autoComplete="email"
-                className="h-[48px] min-w-0 flex-[1_1_220px] rounded-full border-2 border-deep bg-white px-5 text-deep placeholder:text-deep/55 focus:shadow-[3px_3px_0_#0F3D4A] focus:outline-none"
+                className="h-[56px] min-w-0 flex-[1_1_220px] rounded-full border-2 border-deep bg-white px-5 placeholder:text-deep/60"
               />
               <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-              <button type="submit" disabled={state === 'sending'} className="btn h-[48px]">
+              <button type="submit" disabled={state === 'sending'} className="btn min-h-[56px] px-7 text-[17px]">
                 {t(state === 'sending' ? COPY.sending : COPY.signUp)}
               </button>
             </form>
             <StatusLine state={state} done={COPY.signedUp} />
-            <div className="mt-4 border-t-2 border-dashed border-deep/20 pt-4">
+            <div className="mt-2">
               <a
                 href={CLUBHAUS_NEWS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-deep underline decoration-2 underline-offset-4 transition-opacity hover:opacity-75"
+                className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-deep underline decoration-[3px] underline-offset-4 transition-opacity hover:opacity-75"
               >
                 {t({
                   vi: 'Đọc tất cả bản tin tại The Clubhaus',
@@ -179,11 +171,20 @@ export default function Newsletter() {
           </div>
         </div>
 
+          <div className="flex flex-col justify-between gap-7 rounded-[36px] bg-run p-7 md:p-9">
+            <div>
+              <h2 className="text-balance text-[clamp(34px,3.2vw,48px)] leading-[1.03] tracking-[-0.035em]"><Title {...COPY.addTitle} /></h2>
+              <p className="mt-4 text-[17px] leading-relaxed">{t(COPY.addText)}</p>
+            </div>
+            <Go to={{ kind: 'add', lang }} className="btn self-start">{t(COPY.addEvent)}</Go>
+          </div>
+        </div>
+
         {/* Merged highlighted news from https://theclubhaus.vn/tin-tuc */}
         <div className="mt-14 md:mt-16">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h3 className="font-serif text-[clamp(32px,3.6vw,48px)] font-medium leading-none tracking-[-0.025em] text-deep">
+              <h2 className="text-balance text-[clamp(36px,4.8vw,66px)] leading-[1.03] tracking-[-0.035em]">
                 {t({
                   vi: 'Tin nổi bật',
                   en: 'Highlighted news',
@@ -192,7 +193,7 @@ export default function Newsletter() {
                   es: 'Noticias destacadas',
                   fr: 'Actualités à la une',
                 })}
-              </h3>
+              </h2>
             </div>
             <Go to={{ kind: 'stories', lang }} className="btn-line">
               {t({
@@ -207,13 +208,13 @@ export default function Newsletter() {
           </div>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {HIGHLIGHT_NEWS.map((item) => (
-              <a key={item.id} href={item.url} target="_blank" rel="noopener noreferrer" className={NEWS_CARD}>
+            {HIGHLIGHT_NEWS.map((item, i) => (
+              <a key={item.id} href={item.url} target="_blank" rel="noopener noreferrer" className={`${NEWS_CARD} ${NEWS_TONES[i]}`}>
                 <NewsCard image={item.image} title={t(item.title)} label={`${t(item.date)} · The Clubhaus`} summary={t(item.summary)} external />
               </a>
             ))}
-            {OWN_STORIES.map((story) => (
-              <Go key={story.id} to={{ kind: 'story', lang, id: story.id }} className={NEWS_CARD}>
+            {OWN_STORIES.map((story, i) => (
+              <Go key={story.id} to={{ kind: 'story', lang, id: story.id }} className={`${NEWS_CARD} ${NEWS_TONES[i + 2]}`}>
                 <NewsCard image={story.image} focus={story.focus} title={`${t(story.title.plain)} ${t(story.title.italic)}`} label={`${t(story.topic)} · Việt Well`} summary={t(story.summary)} />
               </Go>
             ))}

@@ -69,7 +69,7 @@ export const DISCIPLINES: Discipline[] = [
       fr: 'Voir toutes les courses',
     },
     guideRoute: (lang) => ({ kind: 'sport', lang, id: 'running' }),
-    accent: 'bg-sun',
+    accent: 'bg-run',
   },
   {
     id: 'pilates-yoga',
@@ -129,7 +129,7 @@ export const DISCIPLINES: Discipline[] = [
       fr: 'Une femme s’étire sur une planche dans une lumière chaude',
     },
     guideFocus: '50% 25%',
-    accent: 'bg-sun',
+    accent: 'bg-lilac',
   },
   {
     id: 'hybrid-hyrox',
@@ -179,7 +179,7 @@ export const DISCIPLINES: Discipline[] = [
       fr: 'Se préparer pour HYROX Hanoï',
     },
     guideRoute: (lang) => ({ kind: 'story', lang, id: 'hyrox' }),
-    accent: 'bg-aqua',
+    accent: 'bg-sun',
   },
   {
     id: 'pickleball',
@@ -229,6 +229,6 @@ export const DISCIPLINES: Discipline[] = [
       fr: 'Votre première partie de pickleball',
     },
     guideRoute: (lang) => ({ kind: 'story', lang, id: 'pickleball' }),
-    accent: 'bg-seafoam',
+    accent: 'bg-pool',
   },
 ];

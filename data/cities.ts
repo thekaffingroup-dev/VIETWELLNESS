@@ -13,7 +13,7 @@ export interface City {
 
 export const CITIES: City[] = [
   {
-    id: 'ho-chi-minh', tone: 'bg-aqua',
+    id: 'ho-chi-minh', tone: 'bg-sun',
     name: {
       vi: 'TP. Hồ Chí Minh',
       en: 'Ho Chi Minh City',
@@ -64,7 +64,7 @@ export const CITIES: City[] = [
     ],
   },
   {
-    id: 'ha-noi', tone: 'bg-seafoam',
+    id: 'ha-noi', tone: 'bg-lilac',
     name: { vi: 'Hà Nội', en: 'Hà Nội', ko: '하노이', zh: '河内', es: 'Hanói', fr: 'Hanoï' },
     line: {
       vi: 'Chạy sớm quanh những hồ nước',
@@ -108,7 +108,7 @@ export const CITIES: City[] = [
     ],
   },
   {
-    id: 'da-nang', tone: 'bg-foam',
+    id: 'da-nang', tone: 'bg-pool',
     name: { vi: 'Đà Nẵng', en: 'Đà Nẵng', ko: '다낭', zh: '岘港', es: 'Đà Nẵng', fr: 'Đà Nẵng' },
     line: {
       vi: 'Buổi sáng trên biển và giải marathon tháng 3',
@@ -152,7 +152,7 @@ export const CITIES: City[] = [
     ],
   },
   {
-    id: 'lam-dong', tone: 'bg-sun',
+    id: 'lam-dong', tone: 'bg-leaf',
     name: { vi: 'Lâm Đồng', en: 'Lâm Đồng', ko: '럼동 (달랏)', zh: '林同 (大叻)', es: 'Lâm Đồng', fr: 'Lâm Đồng' },
     line: {
       vi: 'Đường mòn cao nguyên và không khí mát lành',

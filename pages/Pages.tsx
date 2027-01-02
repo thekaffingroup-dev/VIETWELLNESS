@@ -1,30 +1,23 @@
 import React, { useEffect, useState } from 'react';
 import Calendar, { EventSocialLinks, KIND_THEME, placeOf } from '../components/Calendar';
 import { sendForm, SendState, StatusLine } from '../components/forms';
+import { EventCard, TentativeBadge } from '../components/EventCard';
 import Newsletter from '../components/Newsletter';
 import PartnerMarquee from '../components/PartnerMarquee';
 import { Go, PageHeader, Title, useLang } from '../components/Site';
-import { CityTile, StoryRow } from '../components/Tiles';
+import { CityBand, StoryRow } from '../components/Tiles';
 import { CITIES } from '../data/cities';
 import { COPY } from '../data/copy';
 import { DISCIPLINES } from '../data/disciplines';
-import { eventImage, EVENTS, KINDS } from '../data/events';
+import { EVENTS, KINDS } from '../data/events';
 import { GUIDES } from '../data/guides';
 import { STORIES } from '../data/stories';
 import { dateRange, toDay, today } from '../utils/dates';
 import type { SportId } from '../utils/routes';
 
-const TONES = ['bg-foam', 'bg-sun', 'bg-aqua', 'bg-seafoam'];
-const h2 = 'text-[clamp(34px,4vw,52px)] leading-[1.05] tracking-[-0.025em]';
+const TONES = ['bg-sun', 'bg-lilac', 'bg-pool', 'bg-leaf'];
+const h2 = 'text-balance text-[clamp(36px,4.8vw,66px)] leading-[1.03] tracking-[-0.035em]';
 const SAVED_KEY = 'vietwell-saved-events';
-
-function HeartIcon({ filled }: { filled: boolean }) {
-  return (
-    <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" aria-hidden="true" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.9">
-      <path d="M12 20.5C4 15 3 11 3 8.5A4.7 4.7 0 0 1 12 6.5 4.7 4.7 0 0 1 21 8.5C21 11 20 15 12 20.5Z" />
-    </svg>
-  );
-}
 
 export function LearnPage() {
   const { lang, t } = useLang();
@@ -43,11 +36,7 @@ export function LearnPage() {
               role="tab"
               aria-selected={activeGuide === 'all'}
               onClick={() => setActiveGuide('all')}
-              className={`min-h-[40px] whitespace-nowrap rounded-full border-2 border-deep px-5 text-[13px] font-semibold transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none ${
-                activeGuide === 'all'
-                  ? 'bg-deep text-sand shadow-[3px_3px_0_#2F7280]'
-                  : 'bg-white text-deep hover:bg-foam'
-              }`}
+              className={`chip ${activeGuide === 'all' ? 'bg-deep text-white ring-deep' : 'chip-off'}`}
             >
               {t(COPY.allActivities)}
             </button>
@@ -60,11 +49,7 @@ export function LearnPage() {
                   role="tab"
                   aria-selected={on}
                   onClick={() => setActiveGuide(g.id)}
-                  className={`min-h-[40px] whitespace-nowrap rounded-full border-2 border-deep px-4 text-[13px] font-semibold transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none ${
-                    on
-                      ? `${g.tone} text-deep shadow-[3px_3px_0_#0F3D4A]`
-                      : 'bg-white text-deep hover:bg-foam'
-                  }`}
+                  className={`chip ${on ? `chip-on ${g.tone}` : 'chip-off'}`}
                 >
                   {t(g.name)}
                 </button>
@@ -79,12 +64,12 @@ export function LearnPage() {
                 <section
                   key={g.id}
                   id={g.id}
-                  className="overflow-hidden rounded-3xl border-2 border-deep bg-white shadow-[6px_6px_0_#0F3D4A]"
+                  className="overflow-hidden rounded-[32px] bg-white"
                 >
-                  <div className={`flex flex-wrap items-end justify-between gap-4 border-b-2 border-deep px-6 py-6 md:px-9 md:py-7 ${g.tone}`}>
+                  <div className={`flex flex-wrap items-end justify-between gap-4 px-6 py-6 md:px-9 md:py-7 ${g.tone}`}>
                     <div>
                       <h2 className={h2}>{t(g.name)}</h2>
-                      <p className="mt-2 max-w-[38em] text-[17px] text-deep/90">{t(g.line)}</p>
+                      <p className="mt-2 max-w-[38em] text-[17px] text-deep">{t(g.line)}</p>
                     </div>
                     {story && (
                       <Go to={{ kind: 'story', lang, id: story.id }} className="btn">
@@ -94,9 +79,9 @@ export function LearnPage() {
                   </div>
                   <div className="grid gap-6 p-6 md:grid-cols-3 md:gap-8 md:p-9">
                     {([[COPY.why, g.why], [COPY.firstTime, g.first], [COPY.inVietnamTip, g.local]] as const).map(([label, text]) => (
-                      <div key={label.en} className="border-t-2 border-dashed border-deep/20 pt-4">
+                      <div key={label.en} className="border-t border-deep/15 pt-4">
                         <h3 className="text-[23px] leading-tight text-deep">{t(label)}</h3>
-                        <p className="mt-2.5 text-[15.5px] leading-relaxed text-deep/85">{t(text)}</p>
+                        <p className="mt-2.5 text-[17px] leading-relaxed text-deep">{t(text)}</p>
                       </div>
                     ))}
                   </div>
@@ -105,7 +90,7 @@ export function LearnPage() {
             })}
           </div>
 
-          <div className="mt-10 rounded-2xl border-2 border-dashed border-deep/25 bg-white px-6 py-5 text-[15px] leading-relaxed text-deep/85">
+          <div className="mt-10 rounded-[22px] bg-white px-6 py-5 text-[15px] leading-relaxed text-deep">
             {t(COPY.careNote)}
           </div>
         </div>
@@ -148,7 +133,7 @@ export function SportPage({ id }: { id: SportId }) {
 
   return (
     <>
-      <PageHeader intro={t(sport.intro)}>{t(sport.label)}</PageHeader>
+      <PageHeader intro={t(sport.intro)} tone={sport.accent} sport={sport.id}>{t(sport.label)}</PageHeader>
       <main id="content" className="bg-mist">
         <div className="mx-auto max-w-[1380px] px-5 py-10 md:px-8 md:py-14">
           {/* Quick switcher across all four dedicated sport pages */}
@@ -160,11 +145,7 @@ export function SportPage({ id }: { id: SportId }) {
                   key={item.id}
                   to={{ kind: 'sport', lang, id: item.id }}
                   aria-current={active ? 'page' : undefined}
-                  className={`inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full border-2 border-deep px-4 text-[13px] font-semibold transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none ${
-                    active
-                      ? `${item.accent} text-deep shadow-[3px_3px_0_#0F3D4A]`
-                      : 'bg-white text-deep hover:bg-foam'
-                  }`}
+                  className={`chip ${active ? `chip-on ${item.accent}` : 'chip-off'}`}
                 >
                   {t(item.label)}
                 </Go>
@@ -174,16 +155,16 @@ export function SportPage({ id }: { id: SportId }) {
 
           {/* Featured sport visual card */}
           {!failedImages[sport.image] && (
-            <div className="mb-12 overflow-hidden rounded-3xl border-2 border-deep bg-white shadow-[7px_7px_0_#0F3D4A]">
-              <div className={`flex flex-wrap items-center justify-between gap-2 border-b-2 border-deep px-6 py-3 ${sport.accent}`}>
-                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-deep">{t(sport.kicker)}</span>
-                <span className="text-[12px] font-semibold text-deep/80">
+            <div className="mb-12 overflow-hidden rounded-[32px] bg-white">
+              <div className={`flex flex-wrap items-center justify-between gap-2 px-6 py-3 ${sport.accent}`}>
+                <span className="text-[16px] font-semibold text-deep">{t(sport.kicker)}</span>
+                <span className="text-[16px] font-semibold text-deep">
                   {events.length}{' '}
                   {t({ vi: 'sự kiện sắp tới', en: 'upcoming events', ko: '다가오는 일정', zh: '场即将举办', es: 'eventos próximos', fr: 'événements à venir' })}
                 </span>
               </div>
-              <div className="p-3.5 md:p-5">
-                <div className="aspect-[16/9] max-h-[460px] w-full overflow-hidden rounded-2xl border-2 border-deep bg-deep/10">
+              <div className="p-3">
+                <div className="aspect-[16/9] max-h-[460px] w-full overflow-hidden rounded-[22px] bg-deep/10">
                   <img
                     src={sport.image}
                     alt={t(sport.imageAlt)}
@@ -209,100 +190,21 @@ export function SportPage({ id }: { id: SportId }) {
             </div>
 
             {events.length > 0 ? (
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {events.map((e) => {
-                  const poster = eventImage(e);
-                  const isSaved = saved.includes(e.id);
-                  const theme = KIND_THEME[e.kind];
-                  return (
-                    <article
-                      key={e.id}
-                      className="flex flex-col overflow-hidden rounded-3xl border-2 border-deep bg-white shadow-[5px_5px_0_#0F3D4A]"
-                    >
-                      <div className={`flex items-center justify-between gap-2 border-b-2 border-deep px-5 py-2.5 ${theme.bg}`}>
-                        <span className="truncate text-[11px] font-bold uppercase tracking-[0.08em] text-deep">
-                          {dateRange(e, lang)}
-                        </span>
-                        <span className="shrink-0 text-[11px] font-bold uppercase tracking-[0.06em] text-deep/80">
-                          {t(KINDS[e.kind])}
-                        </span>
-                      </div>
-
-                      <div className="p-4 pb-0">
-                        <div className={`aspect-[16/10] w-full overflow-hidden rounded-2xl border-2 border-deep ${poster && !failedImages[poster.src] ? 'bg-deep/10' : theme.soft}`}>
-                          {poster && !failedImages[poster.src] ? (
-                            <img
-                              src={poster.src}
-                              alt={t(poster.alt)}
-                              loading="lazy"
-                              referrerPolicy="no-referrer"
-                              style={{ objectPosition: poster.focus }}
-                              onError={() => setFailedImages((prev) => ({ ...prev, [poster.src]: true }))}
-                              className="block h-full w-full object-cover"
-                            />
-                          ) : (
-                            <div className="flex h-full w-full flex-col items-center justify-center p-5 text-center text-deep">
-                              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-sea">{t(KINDS[e.kind])}</span>
-                              <span className="mt-1.5 text-balance font-serif text-[24px] font-medium leading-tight">{e.short || e.name}</span>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-
-                      <div className="relative my-4 flex items-center" aria-hidden="true">
-                        <span className="absolute -left-2.5 h-5 w-5 rounded-full border-2 border-deep bg-mist" />
-                        <div className="w-full border-t-2 border-dashed border-deep/20" />
-                        <span className="absolute -right-2.5 h-5 w-5 rounded-full border-2 border-deep bg-mist" />
-                      </div>
-
-                      <div className="flex flex-1 flex-col justify-between px-5 pb-5">
-                        <div>
-                          <p className="text-[12px] font-bold uppercase tracking-[0.06em] text-sea">
-                            {placeOf(e, lang)}
-                            {e.tentative && (
-                              <span className="ml-2 inline-block rounded-full border border-deep bg-white px-2 py-px text-[10px] font-bold normal-case tracking-normal text-deep">
-                                {t(COPY.tentative)}
-                              </span>
-                            )}
-                          </p>
-                          <h3 className="mt-1 font-serif text-[26px] font-medium leading-[1.1] tracking-[-0.015em] text-deep">
-                            {e.name}
-                          </h3>
-                          <p className="mt-2.5 text-[15px] leading-relaxed text-deep/85">{t(e.about)}</p>
-                        </div>
-
-                        <div className="mt-5 space-y-3">
-                          <div className="flex flex-wrap gap-2 text-[13px]">
-                            {e.url && (
-                              <a href={e.url} target="_blank" rel="noopener noreferrer" className="btn">
-                                {t(COPY.official)}
-                              </a>
-                            )}
-                            {!e.url && e.listing && (
-                              <a href={e.listing} target="_blank" rel="noopener noreferrer" className="btn-line">
-                                {t(COPY.seeListing)}
-                              </a>
-                            )}
-                            <button
-                              type="button"
-                              aria-pressed={isSaved}
-                              onClick={() => toggleSave(e.id)}
-                              className={isSaved ? 'btn-sun' : 'btn-line'}
-                            >
-                              <HeartIcon filled={isSaved} />
-                              {t(isSaved ? COPY.saved : COPY.save)}
-                            </button>
-                          </div>
-                          {e.socials && e.socials.length > 0 && <EventSocialLinks socials={e.socials} />}
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-3">
+                {events.map((e) => (
+                  <EventCard key={e.id} event={e} place={placeOf(e, lang)} saved={saved.includes(e.id)} onSave={() => toggleSave(e.id)}>
+                    <p className="mt-3 text-[16px] leading-relaxed">{t(e.about)}</p>
+                    <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                      {e.url && <a href={e.url} target="_blank" rel="noopener noreferrer" className="btn">{t(COPY.official)}</a>}
+                      {!e.url && e.listing && <a href={e.listing} target="_blank" rel="noopener noreferrer" className="btn">{t(COPY.seeListing)}</a>}
+                      {e.socials && e.socials.length > 0 && <EventSocialLinks socials={e.socials} />}
+                    </div>
+                  </EventCard>
+                ))}
               </div>
             ) : (
-              <div className="rounded-3xl border-2 border-dashed border-deep/30 bg-white p-8 text-center shadow-[4px_4px_0_#0F3D4A]">
-                <p className="text-[16px] text-deep/85">{t(COPY.noneYet)}</p>
+              <div className="rounded-[32px] bg-white p-8 text-center">
+                <p className="text-[16px] text-deep">{t(COPY.noneYet)}</p>
                 <div className="mt-5 flex flex-wrap justify-center gap-3">
                   <Go to={{ kind: 'events', lang }} className="btn">{t(COPY.seeCalendar)}</Go>
                   <Go to={{ kind: 'add', lang }} className="btn-sun">{t(COPY.addEvent)}</Go>
@@ -313,14 +215,14 @@ export function SportPage({ id }: { id: SportId }) {
 
           {/* Beginner guide for this discipline */}
           {guide && (
-            <section className="mt-14 overflow-hidden rounded-3xl border-2 border-deep bg-white shadow-[6px_6px_0_#0F3D4A]">
-              <div className={`flex flex-wrap items-end justify-between gap-4 border-b-2 border-deep px-6 py-6 md:px-9 md:py-7 ${guide.tone}`}>
+            <section className="mt-14 overflow-hidden rounded-[32px] bg-white">
+              <div className={`flex flex-wrap items-end justify-between gap-4 px-6 py-6 md:px-9 md:py-7 ${guide.tone}`}>
                 <div>
-                  <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.12em] text-deep/75">
+                  <p className="mb-1 text-[16px] font-semibold text-deep">
                     {t(COPY.learn)}
                   </p>
                   <h2 className={h2}>{t(guide.name)}</h2>
-                  <p className="mt-2 max-w-[38em] text-[17px] text-deep/90">{t(guide.line)}</p>
+                  <p className="mt-2 max-w-[38em] text-[17px] text-deep">{t(guide.line)}</p>
                 </div>
                 <Go to={{ kind: 'learn', lang }} hash={guide.id} className="btn">
                   {t(COPY.readGuide)}
@@ -328,9 +230,9 @@ export function SportPage({ id }: { id: SportId }) {
               </div>
               <div className="grid gap-6 p-6 md:grid-cols-3 md:gap-8 md:p-9">
                 {([[COPY.why, guide.why], [COPY.firstTime, guide.first], [COPY.inVietnamTip, guide.local]] as const).map(([label, text]) => (
-                  <div key={label.en} className="border-t-2 border-dashed border-deep/20 pt-4">
+                  <div key={label.en} className="border-t border-deep/15 pt-4">
                     <h3 className="text-[23px] leading-tight text-deep">{t(label)}</h3>
-                    <p className="mt-2.5 text-[15.5px] leading-relaxed text-deep/85">{t(text)}</p>
+                    <p className="mt-2.5 text-[17px] leading-relaxed text-deep">{t(text)}</p>
                   </div>
                 ))}
               </div>
@@ -340,7 +242,7 @@ export function SportPage({ id }: { id: SportId }) {
 
         {/* Related editorial story */}
         {story && (
-          <section className="border-t-2 border-deep/15 bg-sand py-14 md:py-20">
+          <section className="bg-white py-14 md:py-20">
             <div className="mx-auto max-w-[1380px] px-5 md:px-8">
               <h2 className={`mb-8 ${h2}`}><Title {...COPY.moreStories} /></h2>
               <StoryRow story={story} tone={sport.accent} />
@@ -362,7 +264,7 @@ export function ClubsPage() {
       name: 'The Clubhaus',
       area: { vi: 'TP. Hồ Chí Minh', en: 'Ho Chi Minh City', ko: '호찌민시', zh: '胡志明市', es: 'Ciudad Ho Chi Minh', fr: 'Hô Chi Minh-Ville' },
       kind: { vi: 'Thể thao & Wellness', en: 'Social sports & wellness', ko: '소셜 스포츠 & 웰니스', zh: '社交运动与健康', es: 'Deporte social y bienestar', fr: 'Sport social & bien-être' },
-      tone: 'bg-seafoam',
+      tone: 'bg-aqua',
       url: 'https://theclubhaus.vn',
       image: '/images/clubhaus/bulky-myth.webp',
       about: {
@@ -402,26 +304,22 @@ export function ClubsPage() {
             {communities.map((club) => (
               <article
                 key={club.id}
-                className="flex flex-col overflow-hidden rounded-3xl border-2 border-deep bg-white shadow-[6px_6px_0_#0F3D4A]"
+                className="flex flex-col overflow-hidden rounded-[32px] bg-white"
               >
-                <div className={`flex flex-wrap items-center justify-between gap-2 border-b-2 border-deep px-6 py-3 ${club.tone}`}>
-                  <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-deep">{t(club.kind)}</span>
-                  <span className="text-[12px] font-semibold text-deep/80">{t(club.area)}</span>
+                <div className={`flex flex-wrap items-center justify-between gap-2 px-6 py-3 ${club.tone}`}>
+                  <span className="text-[16px] font-semibold text-deep">{t(club.kind)}</span>
+                  <span className="text-[16px] font-semibold text-deep">{t(club.area)}</span>
                 </div>
-                <div className="p-5 pb-0">
-                  <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl border-2 border-deep bg-deep/10">
+                <div className="p-3 pb-0">
+                  <div className="aspect-[16/10] w-full overflow-hidden rounded-[22px] bg-deep/10">
                     <img src={club.image} alt={club.name} className="block h-full w-full object-cover object-center" />
                   </div>
                 </div>
-                <div className="relative my-5 flex items-center" aria-hidden="true">
-                  <span className="absolute -left-3 h-6 w-6 rounded-full border-2 border-deep bg-mist" />
-                  <div className="w-full border-t-2 border-dashed border-deep/25" />
-                  <span className="absolute -right-3 h-6 w-6 rounded-full border-2 border-deep bg-mist" />
-                </div>
+                <div className="h-4" aria-hidden="true" />
                 <div className="flex flex-1 flex-col justify-between px-6 pb-6">
                   <div>
-                    <h2 className="font-serif text-[32px] font-medium leading-tight tracking-[-0.02em] text-deep">{club.name}</h2>
-                    <p className="mt-3 text-[15.5px] leading-relaxed text-deep/85">{t(club.about)}</p>
+                    <h2 className="font-display text-[32px] font-extrabold leading-tight tracking-[-0.02em] text-deep">{club.name}</h2>
+                    <p className="mt-3 text-[17px] leading-relaxed text-deep">{t(club.about)}</p>
                   </div>
                   <div className="mt-5">
                     <a href={club.url} target="_blank" rel="noopener noreferrer" className="btn">
@@ -433,8 +331,8 @@ export function ClubsPage() {
             ))}
           </div>
 
-          <div className="mt-10 overflow-hidden rounded-3xl border-2 border-dashed border-deep/35 bg-white p-7 text-center shadow-[4px_4px_0_#0F3D4A] md:p-10">
-            <h2 className="font-serif text-[clamp(26px,3vw,36px)] font-medium leading-tight text-deep">
+          <div className="mt-10 overflow-hidden rounded-[32px] bg-white p-7 text-center md:p-10">
+            <h2 className="font-display text-[clamp(26px,3vw,36px)] font-extrabold leading-tight text-deep">
               {t({
                 vi: 'Bạn đang dẫn dắt một câu lạc bộ tại Việt Nam?',
                 en: 'Running a club in Việt Nam?',
@@ -444,7 +342,7 @@ export function ClubsPage() {
                 fr: 'Vous animez un club au Vietnam ?',
               })}
             </h2>
-            <p className="mx-auto mt-3 max-w-[42em] text-[15.5px] leading-relaxed text-deep/80">
+            <p className="mx-auto mt-3 max-w-[42em] text-[17px] leading-relaxed text-deep">
               {t({
                 vi: 'Gửi tên câu lạc bộ, bộ môn, thành phố và đường dẫn chính thức để chúng tôi cập nhật vào danh bạ cộng đồng.',
                 en: 'Share your club name, sport, city, and official link so we can add your community to the directory.',
@@ -481,14 +379,14 @@ export function CoachesPage() {
             {GUIDES.map((g) => (
               <div
                 key={g.id}
-                className="flex flex-col overflow-hidden rounded-3xl border-2 border-deep bg-white shadow-[5px_5px_0_#0F3D4A]"
+                className="flex flex-col overflow-hidden rounded-[32px] bg-white"
               >
-                <div className={`border-b-2 border-deep px-5 py-4 ${g.tone}`}>
-                  <h2 className="font-serif text-[28px] font-medium leading-tight text-deep">{t(g.name)}</h2>
+                <div className={`px-5 py-4 ${g.tone}`}>
+                  <h2 className="font-display text-[28px] font-extrabold leading-tight text-deep">{t(g.name)}</h2>
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-5">
-                  <p className="text-[15px] leading-relaxed text-deep/85">{t(g.line)}</p>
-                  <Go to={{ kind: 'learn', lang }} hash={g.id} className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-deep underline decoration-2 underline-offset-4 hover:text-sea">
+                  <p className="text-[15px] leading-relaxed text-deep">{t(g.line)}</p>
+                  <Go to={{ kind: 'learn', lang }} hash={g.id} className="mt-5 inline-flex items-center gap-1.5 text-[16px] font-semibold text-deep underline decoration-[3px] underline-offset-4 hover:text-sea">
                     {t(COPY.readGuide)}
                   </Go>
                 </div>
@@ -496,14 +394,14 @@ export function CoachesPage() {
             ))}
           </div>
 
-          <div className="mt-10 overflow-hidden rounded-3xl border-2 border-deep bg-white shadow-[8px_8px_0_#0F3D4A]">
-            <div className="border-b-2 border-deep bg-sun px-6 py-3.5 md:px-10">
-              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-deep">
+          <div className="mt-10 overflow-hidden rounded-[32px] bg-white">
+            <div className="bg-sun px-6 py-3.5 md:px-10">
+              <p className="text-[16px] font-semibold text-deep">
                 {t({ vi: 'DANH BẠ ĐANG MỞ', en: 'DIRECTORY OPEN', ko: '디렉터리 모집 중', zh: '名录开放收录', es: 'DIRECTORIO ABIERTO', fr: 'ANNUAIRE OUVERT' })}
               </p>
             </div>
             <div className="p-7 md:p-10">
-              <h2 className="font-serif text-[clamp(28px,3.4vw,42px)] font-medium leading-[1.08] tracking-[-0.02em] text-deep">
+              <h2 className="font-display text-[clamp(28px,3.4vw,42px)] font-extrabold leading-[1.08] tracking-[-0.02em] text-deep">
                 {t({
                   vi: 'Danh bạ huấn luyện viên đang được tuyển chọn',
                   en: 'Our coach directory is currently being curated',
@@ -513,7 +411,7 @@ export function CoachesPage() {
                   fr: 'Notre annuaire de coachs est en cours de sélection',
                 })}
               </h2>
-              <p className="mt-3 max-w-[48em] text-[16px] leading-relaxed text-deep/85">
+              <p className="mt-3 max-w-[48em] text-[16px] leading-relaxed text-deep">
                 {t({
                   vi: 'Chúng tôi chỉ giới thiệu huấn luyện viên thật đã được xác minh tại Việt Nam. Nếu bạn đang huấn luyện chạy bộ, thể lực, HYROX, pickleball hay pilates và muốn đồng hành cùng cộng đồng Việt Well, hãy gửi thông tin cho chúng tôi.',
                   en: 'We only feature real, verified coaches working in Việt Nam. If you coach running, strength, HYROX, pickleball, or pilates and would like to be listed for the Việt Well community, send us your details.',
@@ -565,28 +463,28 @@ export function StoryPage({ id }: { id: string }) {
       <PageHeader intro={t(story.summary)}><Title {...story.title} /></PageHeader>
       <main id="content" className="bg-mist">
         <div className="mx-auto max-w-[960px] px-5 pt-12 md:px-8 md:pt-16">
-          <div className="overflow-hidden rounded-3xl border-2 border-deep bg-white p-3 shadow-[8px_8px_0_#0F3D4A] md:p-4">
+          <div className="overflow-hidden rounded-[32px] bg-white p-3 md:p-4">
             <img
               src={story.image}
               alt={t(story.imageAlt)}
-              className="mx-auto block h-auto max-h-[680px] w-full rounded-2xl border-2 border-deep object-cover"
+              className="mx-auto block h-auto max-h-[680px] w-full rounded-[22px] object-cover"
               style={{ objectPosition: story.focus }}
             />
           </div>
         </div>
 
         <article className="mx-auto max-w-[780px] px-5 py-10 md:px-8 md:py-14">
-          <div className="rounded-3xl border-2 border-deep bg-white p-6 text-lg leading-relaxed shadow-[6px_6px_0_#0F3D4A] md:p-11">
+          <div className="rounded-[32px] bg-white p-6 text-lg leading-relaxed md:p-11">
             {story.body.map((part, i) => (
-              <section key={i} className={i > 0 ? 'mt-8 border-t-2 border-dashed border-deep/15 pt-8' : ''}>
+              <section key={i} className={i > 0 ? 'mt-8 border-t border-deep/15 pt-8' : ''}>
                 {part.heading && <h2 className="mb-3 text-[32px] leading-[1.15] tracking-[-0.015em] text-deep">{t(part.heading)}</h2>}
-                <p className={i === 0 ? 'font-serif text-[25px] leading-[1.42] text-deep md:text-[27px]' : 'text-[17px] leading-[1.7] text-deep/90'}>{t(part.text)}</p>
+                <p className={i === 0 ? 'font-display font-bold tracking-[-0.015em] text-[25px] leading-[1.32] md:text-[29px]' : 'text-[17px] leading-[1.7] text-deep'}>{t(part.text)}</p>
               </section>
             ))}
           </div>
         </article>
 
-        <section className="border-t-2 border-deep/15 bg-sand py-14 md:py-20">
+        <section className="bg-white py-14 md:py-20">
           <div className="mx-auto max-w-[1380px] px-5 md:px-8">
             <h2 className={`mb-8 ${h2}`}><Title {...COPY.moreStories} /></h2>
             <div className="space-y-8">
@@ -605,11 +503,7 @@ export function CitiesPage() {
     <>
       <PageHeader intro={t(COPY.inTownText)}><Title {...COPY.inTown} /></PageHeader>
       <main id="content" className="bg-mist">
-        <div className="mx-auto max-w-[1380px] px-5 py-14 md:px-8 md:py-20">
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {CITIES.map((c) => <CityTile key={c.id} city={c} />)}
-          </div>
-        </div>
+        {CITIES.map((c) => <CityBand key={c.id} city={c} />)}
         <Newsletter />
       </main>
     </>
@@ -622,7 +516,7 @@ export function CityPage({ id }: { id: string }) {
   const events = EVENTS.filter((e) => e.city === id && toDay(e.end) >= today());
   return (
     <>
-      <PageHeader intro={t(city.intro)}>{t(city.name)}</PageHeader>
+      <PageHeader intro={t(city.intro)} tone={city.tone}>{t(city.name)}</PageHeader>
       <main id="content">
         <section className="bg-mist py-14 md:py-20">
           <div className="mx-auto max-w-[1380px] px-5 md:px-8">
@@ -631,45 +525,45 @@ export function CityPage({ id }: { id: string }) {
               {city.spots.map((s) => (
                 <div
                   key={s.name.en}
-                  className="overflow-hidden rounded-3xl border-2 border-deep bg-white shadow-[5px_5px_0_#0F3D4A]"
+                  className="overflow-hidden rounded-[32px] bg-white"
                 >
-                  <div className={`border-b-2 border-deep px-6 py-4 ${city.tone}`}>
+                  <div className={`px-6 py-4 ${city.tone}`}>
                     <h3 className="text-[28px] leading-tight text-deep">{t(s.name)}</h3>
                   </div>
-                  <p className="p-6 text-[16px] leading-relaxed text-deep/85">{t(s.text)}</p>
+                  <p className="p-6 text-[16px] leading-relaxed text-deep">{t(s.text)}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="border-t-2 border-deep/15 bg-sand py-14 md:py-20">
+        <section className="bg-white py-14 md:py-20">
           <div className="mx-auto max-w-[1380px] px-5 md:px-8">
             <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
               <h2 className={h2}><Title {...COPY.comingUp} /></h2>
               <Go to={{ kind: 'events', lang }} className="btn">{t(COPY.calendar)}</Go>
             </div>
-            <div className="rounded-3xl border-2 border-deep bg-white p-5 shadow-[6px_6px_0_#0F3D4A] md:p-7">
+            <div className="rounded-[32px] bg-white p-5 md:p-7">
               <ul className="space-y-3">
                 {events.map((e) => {
                   const theme = KIND_THEME[e.kind];
                   return (
                     <li
                       key={e.id}
-                      className="flex flex-wrap items-stretch overflow-hidden rounded-2xl border-2 border-deep bg-white"
+                      className="flex flex-wrap items-stretch overflow-hidden rounded-[22px] bg-mist"
                     >
-                      <span className={`flex min-w-[150px] items-center justify-center border-b-2 border-dashed border-deep/25 px-4 py-3 text-[13px] font-bold uppercase tracking-[0.06em] text-deep sm:border-b-0 sm:border-r-2 ${theme.bg}`}>
+                      <span className={`flex min-w-[150px] items-center justify-center px-4 py-3 text-[17px] font-bold text-deep ${theme.bg}`}>
                         {dateRange(e, lang)}
                       </span>
                       <span className="flex flex-1 flex-wrap items-center justify-between gap-x-6 gap-y-1 px-5 py-3.5">
-                        <span className="font-serif text-[24px] font-medium leading-tight text-deep">{e.name}</span>
-                        <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-sea">{t(KINDS[e.kind])}</span>
+                        <span className="font-display text-[24px] font-extrabold leading-tight text-deep">{e.name}</span>
+                        <span className="text-[16px] font-semibold text-sea">{t(KINDS[e.kind])}</span>
                       </span>
                     </li>
                   );
                 })}
                 {events.length === 0 && (
-                  <li className="rounded-2xl border-2 border-dashed border-deep/25 bg-mist/60 p-8 text-center text-[15px] text-deep/80">
+                  <li className="rounded-[22px] bg-mist p-8 text-center text-[15px] text-deep">
                     {t(COPY.noCityEvents)}
                   </li>
                 )}
@@ -684,7 +578,7 @@ export function CityPage({ id }: { id: string }) {
 }
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return <label className="block"><span className="mb-1.5 block text-[14px] font-semibold text-deep">{label}</span>{children}</label>;
+  return <label className="block"><span className="mb-1.5 block text-[16px] font-semibold text-deep">{label}</span>{children}</label>;
 }
 
 export function AddEventPage() {
@@ -704,9 +598,9 @@ export function AddEventPage() {
       <PageHeader intro={t(COPY.addText)}><Title {...COPY.addTitle} /></PageHeader>
       <main id="content" className="bg-mist py-14 md:py-20">
         <div className="mx-auto max-w-[780px] px-5 md:px-8">
-          <div className="overflow-hidden rounded-3xl border-2 border-deep bg-white shadow-[8px_8px_0_#0F3D4A]">
-            <div className="border-b-2 border-deep bg-sun px-6 py-4 md:px-10">
-              <p className="text-[12px] font-bold uppercase tracking-[0.1em] text-deep">
+          <div className="overflow-hidden rounded-[32px] bg-white">
+            <div className="bg-sun px-6 py-4 md:px-10">
+              <p className="text-[16px] font-semibold text-deep">
                 {t(COPY.addEvent)}
               </p>
             </div>
@@ -727,7 +621,7 @@ export function AddEventPage() {
               <Field label={t(COPY.details)}><textarea name="details" rows={5} maxLength={2000} className="field" /></Field>
               <Field label={t(COPY.yourEmail)}><input type="email" name="email" required maxLength={200} autoComplete="email" className="field" /></Field>
               <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-              <div className="border-t-2 border-dashed border-deep/15 pt-5">
+              <div className="border-t border-deep/15 pt-5">
                 <button type="submit" disabled={state === 'sending'} className="btn">{t(state === 'sending' ? COPY.sending : COPY.sendEvent)}</button>
                 <StatusLine state={state} done={COPY.eventSent} />
               </div>
@@ -746,14 +640,14 @@ export function AboutPage() {
       <PageHeader><Title {...COPY.aboutTitle} /></PageHeader>
       <main id="content" className="bg-mist">
         <div className="mx-auto max-w-[800px] px-5 py-14 md:px-8 md:py-20">
-          <div className="rounded-3xl border-2 border-deep bg-white p-7 text-lg leading-relaxed shadow-[6px_6px_0_#0F3D4A] md:p-12">
+          <div className="rounded-[32px] bg-white p-7 text-lg leading-relaxed md:p-12">
             {COPY.aboutBody.map((p, i) => (
               <p
                 key={i}
                 className={
                   i === 0
-                    ? 'mb-8 border-b-2 border-dashed border-deep/15 pb-8 font-serif text-[28px] leading-[1.35] text-deep md:text-[32px]'
-                    : 'mb-6 text-[17px] leading-[1.7] text-deep/90 last:mb-0'
+                    ? 'mb-8 border-b border-deep/15 pb-8 font-display font-bold tracking-[-0.02em] text-[28px] leading-[1.25] md:text-[36px]'
+                    : 'mb-6 text-[17px] leading-[1.7] text-deep last:mb-0'
                 }
               >
                 {t(p)}
@@ -775,7 +669,7 @@ export function NotFoundPage() {
       <PageHeader intro={t(COPY.notFoundText)}><Title {...COPY.notFound} /></PageHeader>
       <main id="content" className="bg-mist py-14 md:py-20">
         <div className="mx-auto max-w-[680px] px-5">
-          <div className="flex flex-wrap justify-center gap-3 rounded-3xl border-2 border-deep bg-white p-8 shadow-[6px_6px_0_#0F3D4A]">
+          <div className="flex flex-wrap justify-center gap-3 rounded-[32px] bg-white p-8 ">
             <Go to={{ kind: 'home', lang }} className="btn">{t(COPY.home)}</Go>
             <Go to={{ kind: 'events', lang }} className="btn-line">{t(COPY.events)}</Go>
           </div>

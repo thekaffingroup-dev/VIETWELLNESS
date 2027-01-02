@@ -4,33 +4,29 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
-  body { @apply bg-mist text-deep font-sans antialiased; font-size: 17px; line-height: 1.55; }
-  .font-serif { font-stretch: 87.5%; }
-  h1, h2, h3 { @apply font-serif font-medium; }
-  :focus-visible { outline: 3px solid #0F3D4A; outline-offset: 3px; }
-  header :focus-visible { outline-color: #FBEBB5; }
+  body { @apply bg-white text-deep font-sans antialiased; font-size: 17px; line-height: 1.55; }
+  h1, h2, h3 { @apply font-display font-extrabold; }
+  em { font-style: normal; }
+  :lang(ko) { word-break: keep-all; }
+  :focus-visible { outline: 3px solid #0F2F3A; outline-offset: 3px; }
+  footer :focus-visible { outline-color: #FFC928; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 }
 
 @layer components {
-  .pad { padding-inline: clamp(20px, 4vw, 56px); }
-  .card-ink {
-    @apply rounded-3xl border-2 border-deep bg-white shadow-[6px_6px_0_#0F3D4A];
+  .btn, .btn-sun, .btn-line, .btn-fruit {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 text-[15px] font-bold transition-colors duration-150 motion-reduce:transition-none;
   }
-  .card-ticket {
-    @apply rounded-3xl border-2 border-deep bg-white shadow-[5px_5px_0_#0F3D4A] transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#0F3D4A] motion-reduce:transition-none;
-  }
-  .btn {
-    @apply inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-deep bg-deep px-6 text-[14px] font-semibold text-sand shadow-[3px_3px_0_#2F7280] transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0.5 motion-reduce:transition-none;
-  }
-  .btn-sun {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-deep bg-sun px-5 text-[14px] font-semibold text-deep shadow-[4px_4px_0_#0F3D4A] transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#0F3D4A] active:translate-y-0.5 active:shadow-[2px_2px_0_#0F3D4A] motion-reduce:transition-none;
-  }
-  .btn-line {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-deep bg-white px-5 text-[14px] font-semibold text-deep shadow-[3px_3px_0_#0F3D4A] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-sun active:translate-y-0.5 motion-reduce:transition-none;
-  }
+  .btn { @apply bg-deep text-white hover:bg-sea; }
+  .btn-sun { @apply bg-sun text-deep hover:bg-deep hover:text-white; }
+  .btn-line { @apply bg-white text-deep ring-2 ring-inset ring-deep hover:bg-deep hover:text-white; }
+  .btn-fruit { @apply bg-fruit text-deep hover:bg-deep hover:text-white; }
+  .chip { @apply inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-5 text-[15px] font-semibold text-deep ring-1 ring-inset transition-colors duration-150 motion-reduce:transition-none; }
+  .chip-off { @apply bg-white ring-deep/25 hover:bg-mist hover:ring-deep; }
+  .chip-on { @apply ring-deep; }
+  .round-btn { @apply grid h-12 w-12 shrink-0 place-items-center rounded-full bg-deep text-white transition-colors duration-150 hover:bg-sea disabled:cursor-not-allowed disabled:bg-deep/15 disabled:text-deep/40 motion-reduce:transition-none; }
   .field {
-    @apply w-full rounded-2xl border-2 border-deep bg-white px-4 py-3 text-deep placeholder:text-deep/45 transition-shadow duration-150 focus:shadow-[3px_3px_0_#0F3D4A] focus:outline-none;
+    @apply w-full rounded-2xl border-2 border-deep/30 bg-white px-4 py-3 text-deep placeholder:text-deep/60 focus:border-deep focus:outline-none;
   }
 }
 

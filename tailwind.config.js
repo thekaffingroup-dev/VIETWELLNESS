@@ -4,19 +4,23 @@ export default {
   theme: {
     extend: {
       colors: {
-        deep: '#0F3D4A',
-        sea: '#2F7280',
-        lagoon: '#7FB6BC',
-        aqua: '#A9D5D8',
-        seafoam: '#BBDDD3',
-        foam: '#DCEFED',
-        mist: '#EDF7F6',
-        sun: '#FBEBB5',
-        creme: '#FBEFC4',
-        sand: '#F8F5E2',
+        // Ink, used for all text and dark buttons
+        deep: '#0F2F3A',
+        // Sky and water
+        sea: '#086A7D',
+        aqua: '#8FE3EC',
+        mist: '#E8F7F9',
+        // Sport colours. Dark ink text is readable on every one.
+        run: '#FF8A3D',
+        leaf: '#9BDB4D',
+        lilac: '#C9B6FF',
+        sun: '#FFC928',
+        pool: '#3CCBDA',
+        // Main action colour
+        fruit: '#FF4F7B',
       },
       fontFamily: {
-        serif: ['Playfair', '"Playfair Display"', 'Georgia', 'serif'],
+        display: ['"Bricolage Grotesque"', '"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
         sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
       },
     },
